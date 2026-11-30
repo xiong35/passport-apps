@@ -1,16 +1,26 @@
-# 参考仓库与文档
+# 来源与参考
 
-核对日期：2026-11-27。以下为设计依据，没有复制代码、凭据、图片或音频。
+核对日期：2026-11-27。
 
-| 来源 | 参考内容 | 适用边界 |
-| --- | --- | --- |
-| [FoloToy/ai-passport（Gitee）](https://gitee.com/FoloToy/ai-passport) / [GitHub](https://github.com/FoloToy/ai-passport) | 屏幕、按键、音频、网络能力与板级支持层 | `main` 是硬件测试基线，不是现成语音 App |
-| [官方 Wi-Fi 配网指南](https://github.com/FoloToy/ai-passport/blob/main/docs/development/engineering/wifi-provisioning.zh_CN.md) | 蓝牙传递 Wi-Fi 配置、联网参考分支 | 不代表我们的配置入口或联网已经实现 |
-| [方舟鉴权](https://docs.volcengine.com/docs/ark/base-url-and-authentication?lang=zh) | API Key、Access Key、Base URL | 不用于推断语音产品权限 |
-| [方舟 API Key](https://docs.volcengine.com/docs/ark/api-key?lang=zh) | 模型访问凭据与权限范围 | 密钥由用户运行时配置 |
-| [Responses API 使用说明](https://console.volcengine.com/ark/region%3Acn-beijing/docs/responses-api-text-generation) | 对话响应、暂存期限与 `previous_response_id` | 有时限、有模型和上下文限制，不是永久记忆 |
-| [方舟上下文管理](https://docs.volcengine.com/docs/ark/context-management?lang=zh) | 无状态 Chat 与响应 ID 引用的区别 | 本 App 选择响应 ID 路径 |
-| [ESP32-C3 HTTP/S 客户端](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-reference/protocols/esp_http_client.html) | HTTPS 请求、连接和流式读取能力 | 具体 SDK 版本与资源占用仍需验证 |
-| [火山语音互动配置](https://docs.volcengine.com/docs/real-time-communication/update-voice-chat?lang=zh) | 语音识别、LLM 与语音合成是可区分的服务能力 | 仅用于理解能力/鉴权边界，尚未选用该 RTC 方案，且本 App 不做 TTS |
+## 实际复用
 
-需求来自本项目已确定的 App 1 范围；未将任何示例当作可直接刷入的最终实现。
+- [FoloToy/ai-passport 固定快照](https://github.com/FoloToy/ai-passport/tree/c1edee11d69904eb9ff5040f368ad4980f40eeb5)：BSP、锁定依赖、基础工具、测试和开发文档已复制到 `firmware/`，保留 MIT [许可证](../../../firmware/LICENSE)。下载的 main 快照已逐文件与该提交归档比对一致。不是 Git submodule，也没有修改上游仓库。
+- 该快照的 [AGENTS](https://github.com/FoloToy/ai-passport/blob/c1edee11d69904eb9ff5040f368ad4980f40eeb5/AGENTS.md)、[AI 开发规范](https://github.com/FoloToy/ai-passport/blob/c1edee11d69904eb9ff5040f368ad4980f40eeb5/docs/development/ai-guide.md)、[硬件指南](https://github.com/FoloToy/ai-passport/blob/c1edee11d69904eb9ff5040f368ad4980f40eeb5/docs/hardware-design/AI_HARDWARE_DEVELOPMENT_GUIDE.md)、[构建与测试](https://github.com/FoloToy/ai-passport/blob/c1edee11d69904eb9ff5040f368ad4980f40eeb5/docs/development/engineering/build-and-test.md)、[分区规则](https://github.com/FoloToy/ai-passport/blob/c1edee11d69904eb9ff5040f368ad4980f40eeb5/docs/development/engineering/firmware-layout.md)、[中文字库](https://github.com/FoloToy/ai-passport/blob/c1edee11d69904eb9ff5040f368ad4980f40eeb5/docs/development/engineering/lvgl-chinese-fonts.md)约束了本实现。
+- [passport-develop](https://github.com/FoloToy/ai-passport/blob/c1edee11d69904eb9ff5040f368ad4980f40eeb5/skills/passport-develop/SKILL.md)、[passport-setup](https://github.com/FoloToy/ai-passport/blob/c1edee11d69904eb9ff5040f368ad4980f40eeb5/skills/passport-setup/SKILL.md)、[passport-build](https://github.com/FoloToy/ai-passport/blob/c1edee11d69904eb9ff5040f368ad4980f40eeb5/skills/passport-build/SKILL.md)用于开发、环境准备、验证；五个官方技能均已安装为本地相对链接。
+- [Noto Sans CJK SC](https://github.com/notofonts/noto-cjk/blob/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf)，SIL OFL 1.1，用于生成动态中文字体；[来源、哈希、生成命令](../../../firmware/docs/chat-font.zh_CN.md)。
+
+## 接口依据
+
+- [方舟鉴权](https://docs.volcengine.com/docs/ark/base-url-and-authentication?lang=zh)、[API Key](https://docs.volcengine.com/docs/ark/api-key?lang=zh)：设备配置使用方舟 API Key。
+- [Responses 使用说明](https://console.volcengine.com/ark/region%3Acn-beijing/docs/responses-api-text-generation)、[上下文管理](https://docs.volcengine.com/docs/ark/context-management?lang=zh)、[音频上下文格式](https://docs.volcengine.com/docs/ark/get-response-context-api?lang=en)：当前音频输入与 response ID 路径；最终请求形状也依据用户成功的本地 Web 测试。
+- [ESP-IDF 5.5.3 HTTP/S 客户端](https://docs.espressif.com/projects/esp-idf/en/v5.5.3/esp32c3/api-reference/protocols/esp_http_client.html)：有长度的分块写入和有界响应读取。
+- [ESP-IDF 5.5.3 I2S](https://docs.espressif.com/projects/esp-idf/en/v5.5.3/esp32c3/api-reference/peripherals/i2s.html#iram-safe)：Flash 写入期间的 IRAM 中断约束。
+- [官方 Wi-Fi 配网参考](https://github.com/FoloToy/ai-passport/blob/c1edee11d69904eb9ff5040f368ad4980f40eeb5/docs/development/engineering/wifi-provisioning.zh_CN.md)：作为能力参考；本版为便于输入 Key 自行实现 SoftAP 网页配置，没有复用 BLUFI/微信配网界面。
+
+没有复制 Pocket Reef 的代码或美术；深海 App 仍为独立计划。旧文档中的“需要单独 ASR”和“不保存回答”已由本次直接音频问答及 10 条阅读记录方案取代。
+
+## Cubee 角色资产
+
+- [Bible Strong Avatar Lab](https://avatars.bible-strong.app/)；[Cubee 原始模型](https://avatars.bible-strong.app/characters/cubee.avatar.json)。
+- [@bible-strong/avatar-core 1.2.0](https://www.npmjs.com/package/@bible-strong/avatar-core/v/1.2.0)，MIT：实际使用其模型与投影渲染，不是手绘仿制。许可证保留在 `firmware/assets/images/cubee/LICENSE`。
+- [@resvg/resvg-js 2.6.2](https://www.npmjs.com/package/@resvg/resvg-js/v/2.6.2)：将导出的 SVG 离线转换为 96×96 PNG/ARGB8888。可编辑模型、SVG 与生成器保留在仓库，设备只加载静态像素。
