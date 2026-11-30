@@ -361,3 +361,19 @@ reef_position_t reef_project(reef_camera_t camera,reef_position_t position,unsig
     position.y=REEF_CENTER_Y+(position.y-y)*zoom/256;
     return position;
 }
+
+uint8_t reef_deep_reveal(uint8_t previous,bool focused,int zoom,int near_zoom,unsigned elapsed_ms) {
+    int target=0;
+    if(focused && near_zoom>REEF_FAR) {
+        int half_range=(near_zoom-REEF_FAR)/2;
+        int start=REEF_FAR+(half_range<24?half_range:24);
+        if(zoom>=near_zoom) target=255;
+        else if(zoom>start) target=(zoom-start)*255/(near_zoom-start);
+    }
+    /* Carry the previous focus's color through the first part of a camera move. */
+    enum { FADE_MS=240 };
+    int step=elapsed_ms>=FADE_MS?255:(int)(elapsed_ms*255+FADE_MS-1)/FADE_MS;
+    if(target>(int)previous+step) return previous+step;
+    if(target<(int)previous-step) return previous-step;
+    return target;
+}

@@ -90,3 +90,4 @@ int reef_near_zoom(int width, int height);
 reef_camera_t reef_camera_blend(reef_camera_t from, reef_camera_t to, unsigned progress);
 reef_camera_t reef_camera_fit(reef_camera_t camera);
 reef_position_t reef_project(reef_camera_t camera, reef_position_t position, unsigned depth);
+uint8_t reef_deep_reveal(uint8_t previous, bool focused, int zoom, int near_zoom, unsigned elapsed_ms);

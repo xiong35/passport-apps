@@ -13,6 +13,8 @@ typedef struct {
     uint8_t scale;
     bool bottom;
     struct { uint8_t x,y,w,h; } thumb;
+    const lv_image_dsc_t *dimmed;
+    const lv_image_dsc_t *dimmed_mirrored;
 } reef_species_asset_t;
 
 extern const reef_species_asset_t reef_species[REEF_SPECIES];

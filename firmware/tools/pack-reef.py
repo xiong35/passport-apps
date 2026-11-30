@@ -16,6 +16,8 @@ manifest = json.loads((args.library/'manifest.json').read_text())
 catalogue = args.catalogue.read_text()
 # Keep old catalogue IDs stable while leaving retired assets out of the firmware.
 retired_ids = {28}
+# The species that use the deep-water foreground treatment. IDs are catalogue IDs.
+deep_ids = {9, 10, 12, 18, 19, 20, 26, 27}
 habitats = ['temperate-rocky', 'surface-margin', 'deep-seafloor']
 intros = [
     '它常住在热带浅礁的海葵旁。遇到危险时，海葵能为它提供庇护。',
@@ -86,6 +88,56 @@ def sprite(rows, width, height):
     return descriptor('sprite',width,height,color+alpha,'LV_COLOR_FORMAT_RGB565A8',2,stride)
 
 
+def mirror_sprite(rows):
+    return [b''.join(row[k:k+4] for k in range(len(row)-4,-1,-4)) for row in rows]
+
+
+def luma(r,g,b):
+    return (54*r+183*g+19*b+128)//256
+
+
+def highlight_strength(atlas):
+    # One threshold per atlas keeps colors from pulsing between frame changes.
+    lit = sorted(luma(r,g,b) for r,g,b,a in struct.iter_unpack('4B',atlas) if a>=128)
+    q80 = lit[(len(lit)-1)*4//5]
+    low = max(52,min(152,q80-24))
+    values = []
+    for level in range(256):
+        t = max(0,min(1,(level-low)/82))
+        values.append(0.022+0.59*t*t*(3-2*t))
+    return values
+
+
+def dimmed_sprite(rows, width, height, strengths):
+    """A luminance-weighted alpha mask, tinted once by LVGL at draw time."""
+    # Pad one pixel to let the softened fringe extend beyond the original
+    # shape while keeping its centre aligned with the full-colour frame.
+    padded = [[0]*(width+2)]
+    padded += [[0]+[round(a*strengths[luma(r,g,b)]) for r,g,b,a in struct.iter_unpack('4B',row)]+[0]
+               for row in rows]
+    padded.append([0]*(width+2))
+    filtered = []
+    for y in range(height+2):
+        row = bytearray()
+        for x in range(width+2):
+            coverage = padded[y][x]*32
+            for dy,wy in [(-1,1),(0,2),(1,1)]:
+                if not 0 <= y+dy < height+2:
+                    continue
+                for dx,wx in [(-1,1),(0,2),(1,1)]:
+                    if 0 <= x+dx < width+2:
+                        coverage += padded[y+dy][x+dx]*wx*wy
+            row.append((coverage+24)//48)
+        filtered.append(row)
+    return filtered
+
+
+def pack_a8(name, rows, width, height):
+    stride = (width+3)&~3
+    data = b''.join(row.ljust(stride,b'\x00') for row in rows)
+    return descriptor(name,width,height,data,'LV_COLOR_FORMAT_A8',1,stride)
+
+
 def light_mask(key, rgba, w, h):
     # Only opacity is sampled from the source. Hue is supplied at render time.
     # Expand to device pixels here to avoid resampling a translucent RGB image.
@@ -120,10 +172,11 @@ for i, animal in enumerate(manifest['animals']):
         raise ValueError(f'{animal["name"]}: no catalogue entry')
     w,h = animal['cell']
     atlas = pixels(args.library/animal['sprite'],w*3,h*2)
+    strengths = highlight_strength(atlas) if i+1 in deep_ids else None
     boxes = animal['output_boxes']
     x0,y0 = min(b['x'] for b in boxes),min(b['y'] for b in boxes)
     x1,y1 = max(b['x']+b['w'] for b in boxes),max(b['y']+b['h'] for b in boxes)
-    frames, mirrors = [], []
+    frames, mirrors, dimmed, dimmed_mirrors = [], [], [], []
     width, height = x1-x0, y1-y0
     # Directional atlases need a mirrored set because LVGL image zoom is unsigned.
     directional = i < 22 or i == 28
@@ -132,13 +185,24 @@ for i, animal in enumerate(manifest['animals']):
         rows = [atlas[(row*w*3+x)*4:(row*w*3+x+width)*4] for row in range(y,y+height)]
         frames.append(sprite(rows,width,height))
         if directional:
-            flipped = [b''.join(row[k:k+4] for k in range(len(row)-4,-1,-4)) for row in rows]
-            mirrors.append(sprite(flipped,width,height))
+            mirrors.append(sprite(mirror_sprite(rows),width,height))
+        if strengths is not None:
+            filtered = dimmed_sprite(rows,width,height,strengths)
+            dimmed.append(pack_a8('dimmed',filtered,width+2,height+2))
+            if directional:
+                dimmed_mirrors.append(pack_a8('dimmed', [row[::-1] for row in filtered],width+2,height+2))
     frame_name = f'frames_{i+1:02d}'
     mirror_name = f'mirror_{i+1:02d}' if directional else 'NULL'
     definitions.append(f'static const lv_image_dsc_t {frame_name}[6] = {{\n    '+',\n    '.join(frames)+'\n};')
     if directional:
         definitions.append(f'static const lv_image_dsc_t {mirror_name}[6] = {{\n    '+',\n    '.join(mirrors)+'\n};')
+    dimmed_name, dimmed_mirror_name = 'NULL', 'NULL'
+    if dimmed:
+        dimmed_name = f'dimmed_{i+1:02d}'
+        definitions.append(f'static const lv_image_dsc_t {dimmed_name}[6] = {{\n    '+',\n    '.join(dimmed)+'\n};')
+    if dimmed_mirrors:
+        dimmed_mirror_name = f'dimmed_mirror_{i+1:02d}'
+        definitions.append(f'static const lv_image_dsc_t {dimmed_mirror_name}[6] = {{\n    '+',\n    '.join(dimmed_mirrors)+'\n};')
     # Tiny alpha-only silhouettes are cheaper to draw than tinted ARGB atlases.
     mask_name = f'silhouette_{i+1:02d}'
     shrink = max(1, (max(width,height)+33)//34)
@@ -159,7 +223,8 @@ for i, animal in enumerate(manifest['animals']):
     first = boxes[0]
     thumb = ','.join(map(str,(first['x']-x0,first['y']-y0,first['w'],first['h'])))
     species_defs.append(f'    [{i}]={{{string(animal["name"])}, {string(intros[i])}, '
-                        f'{frame_name}, {mirror_name}, {mask_name}, {{{duration}}}, {animal["scale"]}, {str(animal["bottom"]).lower()}, {{{thumb}}}}}')
+                        f'{frame_name}, {mirror_name}, {mask_name}, {{{duration}}}, {animal["scale"]}, '
+                        f'{str(animal["bottom"]).lower()}, {{{thumb}}}, {dimmed_name}, {dimmed_mirror_name}}}')
 
 envs = {entry['id']:entry for entry in manifest['environments']}
 bg, lights = [], []

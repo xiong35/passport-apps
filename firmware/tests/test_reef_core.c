@@ -104,9 +104,28 @@ static void test_encounter_weights(void) {
     assert(day>0 && night>day*3);
 }
 
+static void test_deep_reveal(void) {
+    const int near_zoom=reef_near_zoom(90,48);
+    uint8_t opacity=0;
+    for(int zoom=REEF_FAR;zoom<=near_zoom;zoom++) {
+        uint8_t next=reef_deep_reveal(opacity,true,zoom,near_zoom,20);
+        assert(next>=opacity);
+        opacity=next;
+    }
+    assert(opacity==255);
+    assert(reef_deep_reveal(0,false,near_zoom,near_zoom,240)==0);
+    assert(reef_deep_reveal(0,true,REEF_FAR,near_zoom,240)==0);
+    assert(reef_deep_reveal(0,true,REEF_FAR+24,near_zoom,240)==0);
+    assert(reef_deep_reveal(0,true,300,300,240)==255);
+    uint8_t faded=reef_deep_reveal(255,false,near_zoom,near_zoom,45);
+    assert(faded>0 && faded<255);
+    assert(reef_deep_reveal(faded,false,REEF_FAR,REEF_FAR,240)==0);
+}
+
 int main(void) {
     test_swimming();
     test_camera();
+    test_deep_reveal();
     test_encounter_weights();
     reef_window_t reef;
     reef_window_init(&reef,NULL);
@@ -159,5 +178,5 @@ int main(void) {
     assert(reef_next_catalogue_page(26)==28);
     assert(reef_next_discovered(5,0,1)==2 && reef_next_discovered(5,2,1)==0);
     assert(reef_game_minute(0)==0 && reef_game_minute(720)==0 && reef_game_minute(360)==720);
-    puts("Reef core: PASS (three scenes, save migration, weighted encounters, paging, swimming, camera)");
+    puts("Reef core: PASS (three scenes, save migration, weighted encounters, paging, swimming, camera, deep reveal)");
 }

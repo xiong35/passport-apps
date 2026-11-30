@@ -164,407 +164,533 @@ static const lv_image_dsc_t silhouette_08[] = {{.header={.magic=LV_IMAGE_HEADER_
 
 static const lv_image_dsc_t frames_09[6] = {
     {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+338088},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+339288},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+340488},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+341688},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+342888},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+344088}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+339864},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+341640},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+343416},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+345192},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+346968}
 };
 
 static const lv_image_dsc_t mirror_09[6] = {
     {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+338688},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+339888},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+341088},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+342288},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+343488},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+344688}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+340464},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+342240},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+344016},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+345792},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=10,.stride=40},.data_size=600,.data=reef_images_bin_start+347568}
 };
 
-static const lv_image_dsc_t silhouette_09[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=10,.stride=20},.data_size=200,.data=reef_images_bin_start+345288}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=10,.stride=20},.data_size=200,.data=reef_images_bin_start+345488}};
+static const lv_image_dsc_t dimmed_09[6] = {
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=12,.stride=24},.data_size=288,.data=reef_images_bin_start+339288},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=12,.stride=24},.data_size=288,.data=reef_images_bin_start+341064},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=12,.stride=24},.data_size=288,.data=reef_images_bin_start+342840},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=12,.stride=24},.data_size=288,.data=reef_images_bin_start+344616},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=12,.stride=24},.data_size=288,.data=reef_images_bin_start+346392},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=12,.stride=24},.data_size=288,.data=reef_images_bin_start+348168}
+};
+
+static const lv_image_dsc_t dimmed_mirror_09[6] = {
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=12,.stride=24},.data_size=288,.data=reef_images_bin_start+339576},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=12,.stride=24},.data_size=288,.data=reef_images_bin_start+341352},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=12,.stride=24},.data_size=288,.data=reef_images_bin_start+343128},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=12,.stride=24},.data_size=288,.data=reef_images_bin_start+344904},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=12,.stride=24},.data_size=288,.data=reef_images_bin_start+346680},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=12,.stride=24},.data_size=288,.data=reef_images_bin_start+348456}
+};
+
+static const lv_image_dsc_t silhouette_09[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=10,.stride=20},.data_size=200,.data=reef_images_bin_start+348744}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=10,.stride=20},.data_size=200,.data=reef_images_bin_start+348944}};
 
 static const lv_image_dsc_t frames_10[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+345688},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+347368},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+349048},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+350728},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+352408},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+354088}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+349144},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+351592},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+354040},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+356488},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+358936},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+361384}
 };
 
 static const lv_image_dsc_t mirror_10[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+346528},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+348208},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+349888},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+351568},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+353248},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+354928}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+349984},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+352432},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+354880},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+357328},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+359776},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=14,.stride=40},.data_size=840,.data=reef_images_bin_start+362224}
 };
 
-static const lv_image_dsc_t silhouette_10[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=14,.stride=20},.data_size=280,.data=reef_images_bin_start+355768}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=14,.stride=20},.data_size=280,.data=reef_images_bin_start+356048}};
+static const lv_image_dsc_t dimmed_10[6] = {
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=16,.stride=24},.data_size=384,.data=reef_images_bin_start+350824},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=16,.stride=24},.data_size=384,.data=reef_images_bin_start+353272},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=16,.stride=24},.data_size=384,.data=reef_images_bin_start+355720},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=16,.stride=24},.data_size=384,.data=reef_images_bin_start+358168},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=16,.stride=24},.data_size=384,.data=reef_images_bin_start+360616},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=16,.stride=24},.data_size=384,.data=reef_images_bin_start+363064}
+};
+
+static const lv_image_dsc_t dimmed_mirror_10[6] = {
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=16,.stride=24},.data_size=384,.data=reef_images_bin_start+351208},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=16,.stride=24},.data_size=384,.data=reef_images_bin_start+353656},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=16,.stride=24},.data_size=384,.data=reef_images_bin_start+356104},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=16,.stride=24},.data_size=384,.data=reef_images_bin_start+358552},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=16,.stride=24},.data_size=384,.data=reef_images_bin_start+361000},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=22,.h=16,.stride=24},.data_size=384,.data=reef_images_bin_start+363448}
+};
+
+static const lv_image_dsc_t silhouette_10[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=14,.stride=20},.data_size=280,.data=reef_images_bin_start+363832}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=14,.stride=20},.data_size=280,.data=reef_images_bin_start+364112}};
 
 static const lv_image_dsc_t frames_11[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+356328},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+383400},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+410472},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+437544},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+464616},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+491688}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+364392},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+391464},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+418536},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+445608},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+472680},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+499752}
 };
 
 static const lv_image_dsc_t mirror_11[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+369864},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+396936},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+424008},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+451080},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+478152},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+505224}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+377928},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+405000},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+432072},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+459144},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+486216},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=47,.stride=192},.data_size=13536,.data=reef_images_bin_start+513288}
 };
 
-static const lv_image_dsc_t silhouette_11[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=32,.h=16,.stride=32},.data_size=512,.data=reef_images_bin_start+518760}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=32,.h=16,.stride=32},.data_size=512,.data=reef_images_bin_start+519272}};
+static const lv_image_dsc_t silhouette_11[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=32,.h=16,.stride=32},.data_size=512,.data=reef_images_bin_start+526824}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=32,.h=16,.stride=32},.data_size=512,.data=reef_images_bin_start+527336}};
 
 static const lv_image_dsc_t frames_12[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+519784},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+534760},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+549736},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+564712},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+579688},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+594664}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+527848},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+548424},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+569000},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+589576},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+610152},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+630728}
 };
 
 static const lv_image_dsc_t mirror_12[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+527272},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+542248},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+557224},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+572200},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+587176},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+602152}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+535336},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+555912},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+576488},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+597064},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+617640},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=26,.stride=192},.data_size=7488,.data=reef_images_bin_start+638216}
 };
 
-static const lv_image_dsc_t silhouette_12[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=32,.h=9,.stride=32},.data_size=288,.data=reef_images_bin_start+609640}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=32,.h=9,.stride=32},.data_size=288,.data=reef_images_bin_start+609928}};
+static const lv_image_dsc_t dimmed_12[6] = {
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=98,.h=28,.stride=100},.data_size=2800,.data=reef_images_bin_start+542824},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=98,.h=28,.stride=100},.data_size=2800,.data=reef_images_bin_start+563400},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=98,.h=28,.stride=100},.data_size=2800,.data=reef_images_bin_start+583976},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=98,.h=28,.stride=100},.data_size=2800,.data=reef_images_bin_start+604552},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=98,.h=28,.stride=100},.data_size=2800,.data=reef_images_bin_start+625128},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=98,.h=28,.stride=100},.data_size=2800,.data=reef_images_bin_start+645704}
+};
+
+static const lv_image_dsc_t dimmed_mirror_12[6] = {
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=98,.h=28,.stride=100},.data_size=2800,.data=reef_images_bin_start+545624},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=98,.h=28,.stride=100},.data_size=2800,.data=reef_images_bin_start+566200},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=98,.h=28,.stride=100},.data_size=2800,.data=reef_images_bin_start+586776},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=98,.h=28,.stride=100},.data_size=2800,.data=reef_images_bin_start+607352},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=98,.h=28,.stride=100},.data_size=2800,.data=reef_images_bin_start+627928},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=98,.h=28,.stride=100},.data_size=2800,.data=reef_images_bin_start+648504}
+};
+
+static const lv_image_dsc_t silhouette_12[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=32,.h=9,.stride=32},.data_size=288,.data=reef_images_bin_start+651304}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=32,.h=9,.stride=32},.data_size=288,.data=reef_images_bin_start+651592}};
 
 static const lv_image_dsc_t frames_13[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+610216},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+622744},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+635272},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+647800},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+660328},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+672856}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+651880},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+664408},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+676936},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+689464},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+701992},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+714520}
 };
 
 static const lv_image_dsc_t mirror_13[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+616480},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+629008},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+641536},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+654064},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+666592},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+679120}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+658144},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+670672},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+683200},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+695728},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+708256},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=72,.h=29,.stride=144},.data_size=6264,.data=reef_images_bin_start+720784}
 };
 
-static const lv_image_dsc_t silhouette_13[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=24,.h=10,.stride=24},.data_size=240,.data=reef_images_bin_start+685384}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=24,.h=10,.stride=24},.data_size=240,.data=reef_images_bin_start+685624}};
+static const lv_image_dsc_t silhouette_13[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=24,.h=10,.stride=24},.data_size=240,.data=reef_images_bin_start+727048}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=24,.h=10,.stride=24},.data_size=240,.data=reef_images_bin_start+727288}};
 
 static const lv_image_dsc_t frames_14[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+685864},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+692584},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+699304},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+706024},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+712744},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+719464}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+727528},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+734248},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+740968},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+747688},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+754408},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+761128}
 };
 
 static const lv_image_dsc_t mirror_14[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+689224},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+695944},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+702664},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+709384},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+716104},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+722824}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+730888},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+737608},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+744328},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+751048},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+757768},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=28,.stride=80},.data_size=3360,.data=reef_images_bin_start+764488}
 };
 
-static const lv_image_dsc_t silhouette_14[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=14,.stride=20},.data_size=280,.data=reef_images_bin_start+726184}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=14,.stride=20},.data_size=280,.data=reef_images_bin_start+726464}};
+static const lv_image_dsc_t silhouette_14[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=14,.stride=20},.data_size=280,.data=reef_images_bin_start+767848}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=14,.stride=20},.data_size=280,.data=reef_images_bin_start+768128}};
 
 static const lv_image_dsc_t frames_15[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+726744},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+734184},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+741624},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+749064},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+756504},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+763944}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+768408},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+775848},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+783288},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+790728},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+798168},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+805608}
 };
 
 static const lv_image_dsc_t mirror_15[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+730464},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+737904},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+745344},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+752784},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+760224},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+767664}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+772128},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+779568},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+787008},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+794448},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+801888},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=31,.stride=80},.data_size=3720,.data=reef_images_bin_start+809328}
 };
 
-static const lv_image_dsc_t silhouette_15[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=16,.stride=20},.data_size=320,.data=reef_images_bin_start+771384}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=16,.stride=20},.data_size=320,.data=reef_images_bin_start+771704}};
+static const lv_image_dsc_t silhouette_15[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=16,.stride=20},.data_size=320,.data=reef_images_bin_start+813048}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=16,.stride=20},.data_size=320,.data=reef_images_bin_start+813368}};
 
 static const lv_image_dsc_t frames_16[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+772024},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+773464},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+774904},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+776344},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+777784},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+779224}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+813688},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+815128},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+816568},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+818008},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+819448},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+820888}
 };
 
 static const lv_image_dsc_t mirror_16[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+772744},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+774184},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+775624},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+777064},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+778504},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+779944}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+814408},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+815848},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+817288},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+818728},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+820168},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=40,.h=6,.stride=80},.data_size=720,.data=reef_images_bin_start+821608}
 };
 
-static const lv_image_dsc_t silhouette_16[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=3,.stride=20},.data_size=60,.data=reef_images_bin_start+780664}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=3,.stride=20},.data_size=60,.data=reef_images_bin_start+780724}};
+static const lv_image_dsc_t silhouette_16[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=3,.stride=20},.data_size=60,.data=reef_images_bin_start+822328}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=3,.stride=20},.data_size=60,.data=reef_images_bin_start+822388}};
 
 static const lv_image_dsc_t frames_17[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+780784},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+801520},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+822256},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+842992},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+863728},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+884464}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+822448},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+843184},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+863920},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+884656},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+905392},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+926128}
 };
 
 static const lv_image_dsc_t mirror_17[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+791152},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+811888},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+832624},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+853360},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+874096},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+894832}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+832816},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+853552},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+874288},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+895024},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+915760},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=96,.h=36,.stride=192},.data_size=10368,.data=reef_images_bin_start+936496}
 };
 
-static const lv_image_dsc_t silhouette_17[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=32,.h=12,.stride=32},.data_size=384,.data=reef_images_bin_start+905200}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=32,.h=12,.stride=32},.data_size=384,.data=reef_images_bin_start+905584}};
+static const lv_image_dsc_t silhouette_17[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=32,.h=12,.stride=32},.data_size=384,.data=reef_images_bin_start+946864}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=32,.h=12,.stride=32},.data_size=384,.data=reef_images_bin_start+947248}};
 
 static const lv_image_dsc_t frames_18[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+905968},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+913408},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+920848},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+928288},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+935728},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+943168}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+947632},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+957888},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+968144},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+978400},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+988656},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+998912}
 };
 
 static const lv_image_dsc_t mirror_18[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+909688},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+917128},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+924568},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+932008},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+939448},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+946888}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+951352},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+961608},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+971864},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+982120},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+992376},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=62,.h=20,.stride=124},.data_size=3720,.data=reef_images_bin_start+1002632}
 };
 
-static const lv_image_dsc_t silhouette_18[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=31,.h=10,.stride=32},.data_size=320,.data=reef_images_bin_start+950608}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=31,.h=10,.stride=32},.data_size=320,.data=reef_images_bin_start+950928}};
+static const lv_image_dsc_t dimmed_18[6] = {
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=64,.h=22,.stride=64},.data_size=1408,.data=reef_images_bin_start+955072},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=64,.h=22,.stride=64},.data_size=1408,.data=reef_images_bin_start+965328},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=64,.h=22,.stride=64},.data_size=1408,.data=reef_images_bin_start+975584},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=64,.h=22,.stride=64},.data_size=1408,.data=reef_images_bin_start+985840},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=64,.h=22,.stride=64},.data_size=1408,.data=reef_images_bin_start+996096},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=64,.h=22,.stride=64},.data_size=1408,.data=reef_images_bin_start+1006352}
+};
+
+static const lv_image_dsc_t dimmed_mirror_18[6] = {
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=64,.h=22,.stride=64},.data_size=1408,.data=reef_images_bin_start+956480},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=64,.h=22,.stride=64},.data_size=1408,.data=reef_images_bin_start+966736},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=64,.h=22,.stride=64},.data_size=1408,.data=reef_images_bin_start+976992},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=64,.h=22,.stride=64},.data_size=1408,.data=reef_images_bin_start+987248},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=64,.h=22,.stride=64},.data_size=1408,.data=reef_images_bin_start+997504},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=64,.h=22,.stride=64},.data_size=1408,.data=reef_images_bin_start+1007760}
+};
+
+static const lv_image_dsc_t silhouette_18[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=31,.h=10,.stride=32},.data_size=320,.data=reef_images_bin_start+1009168}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=31,.h=10,.stride=32},.data_size=320,.data=reef_images_bin_start+1009488}};
 
 static const lv_image_dsc_t frames_19[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+951248},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+959528},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+967808},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+976088},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+984368},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+992648}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+1009808},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+1021160},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+1032512},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+1043864},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+1055216},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+1066568}
 };
 
 static const lv_image_dsc_t mirror_19[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+955388},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+963668},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+971948},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+980228},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+988508},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+996788}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+1013948},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+1025300},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+1036652},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+1048004},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+1059356},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=46,.h=30,.stride=92},.data_size=4140,.data=reef_images_bin_start+1070708}
 };
 
-static const lv_image_dsc_t silhouette_19[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=23,.h=15,.stride=24},.data_size=360,.data=reef_images_bin_start+1000928}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=23,.h=15,.stride=24},.data_size=360,.data=reef_images_bin_start+1001288}};
+static const lv_image_dsc_t dimmed_19[6] = {
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=48,.h=32,.stride=48},.data_size=1536,.data=reef_images_bin_start+1018088},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=48,.h=32,.stride=48},.data_size=1536,.data=reef_images_bin_start+1029440},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=48,.h=32,.stride=48},.data_size=1536,.data=reef_images_bin_start+1040792},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=48,.h=32,.stride=48},.data_size=1536,.data=reef_images_bin_start+1052144},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=48,.h=32,.stride=48},.data_size=1536,.data=reef_images_bin_start+1063496},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=48,.h=32,.stride=48},.data_size=1536,.data=reef_images_bin_start+1074848}
+};
+
+static const lv_image_dsc_t dimmed_mirror_19[6] = {
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=48,.h=32,.stride=48},.data_size=1536,.data=reef_images_bin_start+1019624},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=48,.h=32,.stride=48},.data_size=1536,.data=reef_images_bin_start+1030976},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=48,.h=32,.stride=48},.data_size=1536,.data=reef_images_bin_start+1042328},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=48,.h=32,.stride=48},.data_size=1536,.data=reef_images_bin_start+1053680},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=48,.h=32,.stride=48},.data_size=1536,.data=reef_images_bin_start+1065032},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=48,.h=32,.stride=48},.data_size=1536,.data=reef_images_bin_start+1076384}
+};
+
+static const lv_image_dsc_t silhouette_19[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=23,.h=15,.stride=24},.data_size=360,.data=reef_images_bin_start+1077920}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=23,.h=15,.stride=24},.data_size=360,.data=reef_images_bin_start+1078280}};
 
 static const lv_image_dsc_t frames_20[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1001648},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1006344},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1011040},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1015736},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1020432},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1025128}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1078640},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1085136},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1091632},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1098128},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1104624},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1111120}
 };
 
 static const lv_image_dsc_t mirror_20[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1003996},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1008692},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1013388},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1018084},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1022780},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1027476}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1080988},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1087484},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1093980},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1100476},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1106972},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=33,.h=23,.stride=68},.data_size=2346,.data=reef_images_bin_start+1113468}
 };
 
-static const lv_image_dsc_t silhouette_20[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=33,.h=23,.stride=36},.data_size=828,.data=reef_images_bin_start+1029824}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=33,.h=23,.stride=36},.data_size=828,.data=reef_images_bin_start+1030652}};
+static const lv_image_dsc_t dimmed_20[6] = {
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=35,.h=25,.stride=36},.data_size=900,.data=reef_images_bin_start+1083336},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=35,.h=25,.stride=36},.data_size=900,.data=reef_images_bin_start+1089832},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=35,.h=25,.stride=36},.data_size=900,.data=reef_images_bin_start+1096328},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=35,.h=25,.stride=36},.data_size=900,.data=reef_images_bin_start+1102824},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=35,.h=25,.stride=36},.data_size=900,.data=reef_images_bin_start+1109320},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=35,.h=25,.stride=36},.data_size=900,.data=reef_images_bin_start+1115816}
+};
+
+static const lv_image_dsc_t dimmed_mirror_20[6] = {
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=35,.h=25,.stride=36},.data_size=900,.data=reef_images_bin_start+1084236},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=35,.h=25,.stride=36},.data_size=900,.data=reef_images_bin_start+1090732},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=35,.h=25,.stride=36},.data_size=900,.data=reef_images_bin_start+1097228},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=35,.h=25,.stride=36},.data_size=900,.data=reef_images_bin_start+1103724},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=35,.h=25,.stride=36},.data_size=900,.data=reef_images_bin_start+1110220},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=35,.h=25,.stride=36},.data_size=900,.data=reef_images_bin_start+1116716}
+};
+
+static const lv_image_dsc_t silhouette_20[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=33,.h=23,.stride=36},.data_size=828,.data=reef_images_bin_start+1117616}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=33,.h=23,.stride=36},.data_size=828,.data=reef_images_bin_start+1118444}};
 
 static const lv_image_dsc_t frames_21[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1031480},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1032800},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1034120},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1035440},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1036760},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1038080}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1119272},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1120592},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1121912},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1123232},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1124552},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1125872}
 };
 
 static const lv_image_dsc_t mirror_21[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1032140},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1033460},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1034780},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1036100},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1037420},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1038740}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1119932},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1121252},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1122572},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1123892},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1125212},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=20,.h=11,.stride=40},.data_size=660,.data=reef_images_bin_start+1126532}
 };
 
-static const lv_image_dsc_t silhouette_21[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=11,.stride=20},.data_size=220,.data=reef_images_bin_start+1039400}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=11,.stride=20},.data_size=220,.data=reef_images_bin_start+1039620}};
+static const lv_image_dsc_t silhouette_21[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=11,.stride=20},.data_size=220,.data=reef_images_bin_start+1127192}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=20,.h=11,.stride=20},.data_size=220,.data=reef_images_bin_start+1127412}};
 
 static const lv_image_dsc_t frames_22[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1039840},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1042144},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1044448},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1046752},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1049056},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1051360}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1127632},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1129936},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1132240},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1134544},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1136848},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1139152}
 };
 
 static const lv_image_dsc_t mirror_22[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1040992},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1043296},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1045600},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1047904},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1050208},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1052512}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1128784},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1131088},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1133392},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1135696},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1138000},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=32,.h=12,.stride=64},.data_size=1152,.data=reef_images_bin_start+1140304}
 };
 
-static const lv_image_dsc_t silhouette_22[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=32,.h=12,.stride=32},.data_size=384,.data=reef_images_bin_start+1053664}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=32,.h=12,.stride=32},.data_size=384,.data=reef_images_bin_start+1054048}};
+static const lv_image_dsc_t silhouette_22[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=32,.h=12,.stride=32},.data_size=384,.data=reef_images_bin_start+1141456}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=32,.h=12,.stride=32},.data_size=384,.data=reef_images_bin_start+1141840}};
 
 static const lv_image_dsc_t frames_23[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=17,.h=20,.stride=36},.data_size=1080,.data=reef_images_bin_start+1054432},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=17,.h=20,.stride=36},.data_size=1080,.data=reef_images_bin_start+1055512},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=17,.h=20,.stride=36},.data_size=1080,.data=reef_images_bin_start+1056592},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=17,.h=20,.stride=36},.data_size=1080,.data=reef_images_bin_start+1057672},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=17,.h=20,.stride=36},.data_size=1080,.data=reef_images_bin_start+1058752},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=17,.h=20,.stride=36},.data_size=1080,.data=reef_images_bin_start+1059832}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=17,.h=20,.stride=36},.data_size=1080,.data=reef_images_bin_start+1142224},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=17,.h=20,.stride=36},.data_size=1080,.data=reef_images_bin_start+1143304},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=17,.h=20,.stride=36},.data_size=1080,.data=reef_images_bin_start+1144384},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=17,.h=20,.stride=36},.data_size=1080,.data=reef_images_bin_start+1145464},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=17,.h=20,.stride=36},.data_size=1080,.data=reef_images_bin_start+1146544},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=17,.h=20,.stride=36},.data_size=1080,.data=reef_images_bin_start+1147624}
 };
 
-static const lv_image_dsc_t silhouette_23[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=17,.h=20,.stride=20},.data_size=400,.data=reef_images_bin_start+1060912}};
+static const lv_image_dsc_t silhouette_23[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=17,.h=20,.stride=20},.data_size=400,.data=reef_images_bin_start+1148704}};
 
 static const lv_image_dsc_t frames_24[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=12,.h=6,.stride=24},.data_size=216,.data=reef_images_bin_start+1061312},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=12,.h=6,.stride=24},.data_size=216,.data=reef_images_bin_start+1061528},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=12,.h=6,.stride=24},.data_size=216,.data=reef_images_bin_start+1061744},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=12,.h=6,.stride=24},.data_size=216,.data=reef_images_bin_start+1061960},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=12,.h=6,.stride=24},.data_size=216,.data=reef_images_bin_start+1062176},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=12,.h=6,.stride=24},.data_size=216,.data=reef_images_bin_start+1062392}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=12,.h=6,.stride=24},.data_size=216,.data=reef_images_bin_start+1149104},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=12,.h=6,.stride=24},.data_size=216,.data=reef_images_bin_start+1149320},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=12,.h=6,.stride=24},.data_size=216,.data=reef_images_bin_start+1149536},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=12,.h=6,.stride=24},.data_size=216,.data=reef_images_bin_start+1149752},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=12,.h=6,.stride=24},.data_size=216,.data=reef_images_bin_start+1149968},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=12,.h=6,.stride=24},.data_size=216,.data=reef_images_bin_start+1150184}
 };
 
-static const lv_image_dsc_t silhouette_24[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=12,.h=6,.stride=12},.data_size=72,.data=reef_images_bin_start+1062608}};
+static const lv_image_dsc_t silhouette_24[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=12,.h=6,.stride=12},.data_size=72,.data=reef_images_bin_start+1150400}};
 
 static const lv_image_dsc_t frames_25[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=60,.stride=48},.data_size=4320,.data=reef_images_bin_start+1062680},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=60,.stride=48},.data_size=4320,.data=reef_images_bin_start+1067000},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=60,.stride=48},.data_size=4320,.data=reef_images_bin_start+1071320},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=60,.stride=48},.data_size=4320,.data=reef_images_bin_start+1075640},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=60,.stride=48},.data_size=4320,.data=reef_images_bin_start+1079960},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=60,.stride=48},.data_size=4320,.data=reef_images_bin_start+1084280}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=60,.stride=48},.data_size=4320,.data=reef_images_bin_start+1150472},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=60,.stride=48},.data_size=4320,.data=reef_images_bin_start+1154792},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=60,.stride=48},.data_size=4320,.data=reef_images_bin_start+1159112},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=60,.stride=48},.data_size=4320,.data=reef_images_bin_start+1163432},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=60,.stride=48},.data_size=4320,.data=reef_images_bin_start+1167752},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=60,.stride=48},.data_size=4320,.data=reef_images_bin_start+1172072}
 };
 
-static const lv_image_dsc_t silhouette_25[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=12,.h=30,.stride=12},.data_size=360,.data=reef_images_bin_start+1088600}};
+static const lv_image_dsc_t silhouette_25[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=12,.h=30,.stride=12},.data_size=360,.data=reef_images_bin_start+1176392}};
 
 static const lv_image_dsc_t frames_26[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=16,.h=20,.stride=32},.data_size=960,.data=reef_images_bin_start+1088960},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=16,.h=20,.stride=32},.data_size=960,.data=reef_images_bin_start+1089920},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=16,.h=20,.stride=32},.data_size=960,.data=reef_images_bin_start+1090880},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=16,.h=20,.stride=32},.data_size=960,.data=reef_images_bin_start+1091840},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=16,.h=20,.stride=32},.data_size=960,.data=reef_images_bin_start+1092800},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=16,.h=20,.stride=32},.data_size=960,.data=reef_images_bin_start+1093760}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=16,.h=20,.stride=32},.data_size=960,.data=reef_images_bin_start+1176752},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=16,.h=20,.stride=32},.data_size=960,.data=reef_images_bin_start+1178152},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=16,.h=20,.stride=32},.data_size=960,.data=reef_images_bin_start+1179552},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=16,.h=20,.stride=32},.data_size=960,.data=reef_images_bin_start+1180952},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=16,.h=20,.stride=32},.data_size=960,.data=reef_images_bin_start+1182352},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=16,.h=20,.stride=32},.data_size=960,.data=reef_images_bin_start+1183752}
 };
 
-static const lv_image_dsc_t silhouette_26[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=16,.h=20,.stride=16},.data_size=320,.data=reef_images_bin_start+1094720}};
+static const lv_image_dsc_t dimmed_26[6] = {
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=18,.h=22,.stride=20},.data_size=440,.data=reef_images_bin_start+1177712},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=18,.h=22,.stride=20},.data_size=440,.data=reef_images_bin_start+1179112},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=18,.h=22,.stride=20},.data_size=440,.data=reef_images_bin_start+1180512},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=18,.h=22,.stride=20},.data_size=440,.data=reef_images_bin_start+1181912},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=18,.h=22,.stride=20},.data_size=440,.data=reef_images_bin_start+1183312},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=18,.h=22,.stride=20},.data_size=440,.data=reef_images_bin_start+1184712}
+};
+
+static const lv_image_dsc_t silhouette_26[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=16,.h=20,.stride=16},.data_size=320,.data=reef_images_bin_start+1185152}};
 
 static const lv_image_dsc_t frames_27[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=43,.h=124,.stride=88},.data_size=16368,.data=reef_images_bin_start+1095040},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=43,.h=124,.stride=88},.data_size=16368,.data=reef_images_bin_start+1111408},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=43,.h=124,.stride=88},.data_size=16368,.data=reef_images_bin_start+1127776},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=43,.h=124,.stride=88},.data_size=16368,.data=reef_images_bin_start+1144144},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=43,.h=124,.stride=88},.data_size=16368,.data=reef_images_bin_start+1160512},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=43,.h=124,.stride=88},.data_size=16368,.data=reef_images_bin_start+1176880}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=43,.h=124,.stride=88},.data_size=16368,.data=reef_images_bin_start+1185472},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=43,.h=124,.stride=88},.data_size=16368,.data=reef_images_bin_start+1207888},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=43,.h=124,.stride=88},.data_size=16368,.data=reef_images_bin_start+1230304},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=43,.h=124,.stride=88},.data_size=16368,.data=reef_images_bin_start+1252720},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=43,.h=124,.stride=88},.data_size=16368,.data=reef_images_bin_start+1275136},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=43,.h=124,.stride=88},.data_size=16368,.data=reef_images_bin_start+1297552}
 };
 
-static const lv_image_dsc_t silhouette_27[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=11,.h=31,.stride=12},.data_size=372,.data=reef_images_bin_start+1193248}};
+static const lv_image_dsc_t dimmed_27[6] = {
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=45,.h=126,.stride=48},.data_size=6048,.data=reef_images_bin_start+1201840},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=45,.h=126,.stride=48},.data_size=6048,.data=reef_images_bin_start+1224256},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=45,.h=126,.stride=48},.data_size=6048,.data=reef_images_bin_start+1246672},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=45,.h=126,.stride=48},.data_size=6048,.data=reef_images_bin_start+1269088},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=45,.h=126,.stride=48},.data_size=6048,.data=reef_images_bin_start+1291504},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=45,.h=126,.stride=48},.data_size=6048,.data=reef_images_bin_start+1313920}
+};
+
+static const lv_image_dsc_t silhouette_27[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=11,.h=31,.stride=12},.data_size=372,.data=reef_images_bin_start+1319968}};
 
 static const lv_image_dsc_t frames_29[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1193620},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1195204},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1196788},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1198372},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1199956},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1201540}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1320340},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1321924},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1323508},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1325092},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1326676},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1328260}
 };
 
 static const lv_image_dsc_t mirror_29[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1194412},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1195996},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1197580},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1199164},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1200748},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1202332}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1321132},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1322716},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1324300},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1325884},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1327468},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=11,.stride=48},.data_size=792,.data=reef_images_bin_start+1329052}
 };
 
-static const lv_image_dsc_t silhouette_29[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=24,.h=11,.stride=24},.data_size=264,.data=reef_images_bin_start+1203124}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=24,.h=11,.stride=24},.data_size=264,.data=reef_images_bin_start+1203388}};
+static const lv_image_dsc_t silhouette_29[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=24,.h=11,.stride=24},.data_size=264,.data=reef_images_bin_start+1329844}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=24,.h=11,.stride=24},.data_size=264,.data=reef_images_bin_start+1330108}};
 
 static const lv_image_dsc_t frames_30[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=13,.stride=48},.data_size=936,.data=reef_images_bin_start+1203652},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=13,.stride=48},.data_size=936,.data=reef_images_bin_start+1204588},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=13,.stride=48},.data_size=936,.data=reef_images_bin_start+1205524},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=13,.stride=48},.data_size=936,.data=reef_images_bin_start+1206460},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=13,.stride=48},.data_size=936,.data=reef_images_bin_start+1207396},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=13,.stride=48},.data_size=936,.data=reef_images_bin_start+1208332}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=13,.stride=48},.data_size=936,.data=reef_images_bin_start+1330372},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=13,.stride=48},.data_size=936,.data=reef_images_bin_start+1331308},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=13,.stride=48},.data_size=936,.data=reef_images_bin_start+1332244},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=13,.stride=48},.data_size=936,.data=reef_images_bin_start+1333180},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=13,.stride=48},.data_size=936,.data=reef_images_bin_start+1334116},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=24,.h=13,.stride=48},.data_size=936,.data=reef_images_bin_start+1335052}
 };
 
-static const lv_image_dsc_t silhouette_30[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=24,.h=13,.stride=24},.data_size=312,.data=reef_images_bin_start+1209268}};
+static const lv_image_dsc_t silhouette_30[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=24,.h=13,.stride=24},.data_size=312,.data=reef_images_bin_start+1335988}};
 
 const reef_species_asset_t reef_species[REEF_SPECIES] = {
-    [0]={"公子小丑鱼", "它常住在热带浅礁的海葵旁。遇到危险时，海葵能为它提供庇护。", frames_01, mirror_01, silhouette_01, {145, 145, 145, 145, 145, 145}, 1, false, {0,0,20,12}},
-    [1]={"叶海龙", "它生活在澳大利亚南部的凉水里。身上的叶片帮它藏进海藻。", frames_02, mirror_02, silhouette_02, {155, 155, 155, 155, 155, 155}, 1, false, {0,0,24,14}},
-    [2]={"邦盖天竺鲷", "它在印度尼西亚邦盖群岛附近的浅水生活。育幼时，雄鱼会护着鱼卵。", frames_03, mirror_03, silhouette_03, {185, 180, 180, 180, 190, 185}, 1, false, {0,0,20,17}},
-    [3]={"太平洋沙丁鱼", "银亮的鱼常成群巡游。整群一起转弯时，水里会掠过一片银光。", frames_04, mirror_04, silhouette_04, {135, 130, 130, 150, 135, 140}, 1, false, {0,0,24,7}},
-    [4]={"翻车鱼", "它常在开阔海域活动。高背鳍和臀鳍协同摆动，能主动游动和下潜。", frames_05, mirror_05, silhouette_05, {320, 320, 320, 320, 320, 320}, 1, false, {0,0,28,40}},
-    [5]={"鲸鲨", "它在热带外海和近岸水域滤食。皮肤上的斑纹有助于分辨个体。", frames_06, mirror_06, silhouette_06, {260, 260, 260, 260, 260, 260}, 2, false, {0,0,96,35}},
-    [6]={"路氏双髻鲨", "它生活在温暖的海域。头部前缘有起伏，这是识别它的线索。", frames_07, mirror_07, silhouette_07, {210, 210, 210, 210, 210, 210}, 2, false, {0,0,72,32}},
-    [7]={"巨型蝠鲼", "它在温暖外海靠胸鳍振荡前进。头旁两片头鳍把含有食物的水导向嘴边。", frames_08, mirror_08, silhouette_08, {440, 440, 440, 440, 440, 440}, 3, false, {0,0,68,19}},
-    [8]={"小口管眼鱼", "它在北太平洋中层水域缓慢悬停。透明头罩里的管状眼能转动。", frames_09, mirror_09, silhouette_09, {245, 245, 245, 245, 255, 255}, 1, false, {0,0,20,9}},
-    [9]={"约氏黑角鮟鱇", "图中是成年雌鱼。它独自在暗水活动，吻部的诱饵把猎物引到嘴边。", frames_10, mirror_10, silhouette_10, {235, 235, 235, 235, 235, 235}, 1, false, {0,0,19,14}},
-    [10]={"座头鲸", "它会在不同海域之间迁徙。水里的食物包括磷虾和小鱼。", frames_11, mirror_11, silhouette_11, {260, 250, 250, 260, 250, 250}, 2, false, {0,6,96,41}},
-    [11]={"抹香鲸", "它会潜入深水觅食。即使在最深处，也需要回到海面换气。", frames_12, mirror_12, silhouette_12, {290, 290, 290, 290, 290, 290}, 2, false, {1,1,95,25}},
-    [12]={"宽吻海豚", "它会在沿岸或外海捕食鱼类。尾鳍上下摆动，需要到海面呼吸。", frames_13, mirror_13, silhouette_13, {155, 145, 145, 155, 145, 145}, 2, false, {1,0,70,29}},
-    [13]={"绿海龟", "成年绿海龟常在浅水海草床活动。鳍肢划动后，它会轻轻滑行。", frames_14, mirror_14, silhouette_14, {220, 145, 170, 240, 250, 250}, 1, false, {0,0,40,18}},
-    [14]={"棱皮龟", "它能够深潜，也会长距离迁徙。旅途中会取食水母等胶质动物。", frames_15, mirror_15, silhouette_15, {225, 185, 190, 285, 260, 255}, 1, false, {0,0,40,18}},
-    [15]={"黄唇扁尾海蛇", "它在暖水岛礁下觅食。入水靠扁尾游动，上岸后会休息。", frames_16, mirror_16, silhouette_16, {135, 135, 135, 135, 135, 135}, 1, false, {0,0,39,6}},
-    [16]={"北太平洋巨型章鱼", "它常躲在冷水岩礁的缝隙里。腕足贴着底面移动，也能变色伪装。", frames_17, mirror_17, silhouette_17, {225, 260, 230, 250, 270, 245}, 1, true, {0,0,96,36}},
-    [17]={"洪堡鱿鱼", "它生活在东太平洋。夜间常到较浅的水层活动，白天往往下潜。", frames_18, mirror_18, silhouette_18, {170, 150, 150, 230, 250, 220}, 1, false, {0,0,62,19}},
-    [18]={"吸血乌贼", "它常在含氧很低的深水生活。细丝能收集缓缓下沉的食物碎屑。", frames_19, mirror_19, silhouette_19, {220, 205, 200, 230, 225, 215}, 1, false, {0,0,46,30}},
-    [19]={"鹦鹉螺", "它住在较深的热带礁坡。壳内的气室帮它调节浮力，也会喷流移动。", frames_20, mirror_20, silhouette_20, {200, 210, 235, 205, 180, 180}, 1, false, {0,0,33,23}},
-    [20]={"夏威夷短尾鱿", "它白天常藏在浅海的沙里。夜里出游时，腹侧微光能帮它伪装。", frames_21, mirror_21, silhouette_21, {150, 125, 110, 125, 140, 150}, 1, false, {0,0,20,10}},
-    [21]={"欧洲乌贼", "它常在沙泥底附近游动。两侧的鳍会起伏，体色也能随环境改变。", frames_22, mirror_22, silhouette_22, {160, 160, 160, 160, 160, 160}, 1, false, {0,0,32,12}},
-    [22]={"北方裸海蝶", "它在冷水中用翼足轻拍前进。虽然像水母，其实是没有壳的海螺。", frames_23, NULL, silhouette_23, {125, 125, 130, 125, 130, 125}, 1, false, {0,0,17,20}},
-    [23]={"大西洋海神海蛞蝓", "它倒悬在海面下，跟着水流漂移。蓝色的腹面朝向天空。", frames_24, NULL, silhouette_24, {260, 240, 280, 250, 230, 260}, 1, false, {0,0,12,6}},
-    [24]={"太平洋海荨麻水母", "它常见于东北太平洋沿岸。伞部的收缩带动身体，触手随后飘动。", frames_25, NULL, silhouette_25, {230, 165, 125, 170, 205, 235}, 1, false, {1,0,23,59}},
-    [25]={"血腹栉水母", "它用栉板上的纤毛游动。观察灯照过来时，栉板可能折出彩色光泽。", frames_26, NULL, silhouette_26, {135, 135, 135, 135, 135, 135}, 1, false, {0,0,16,20}},
-    [26]={"巨型幽灵水母", "深水中曾记录到它的身影。四条带状口腕会随伞部缓慢飘动。", frames_27, NULL, silhouette_27, {360, 260, 220, 300, 355, 420}, 1, false, {1,6,41,111}},
-    [28]={"雀尾螳螂虾", "它常在热带礁区的洞口探头。显眼的眼柄和捕捉附肢都长在前部。", frames_29, mirror_29, silhouette_29, {190, 110, 160, 125, 140, 175}, 1, true, {0,1,24,10}},
-    [29]={"蓝指海星", "它用腕下的管足贴住礁石爬行。移动很慢，常见的是五条细长腕。", frames_30, NULL, silhouette_30, {320, 360, 330, 360, 330, 380}, 1, true, {0,0,23,13}}
+    [0]={"公子小丑鱼", "它常住在热带浅礁的海葵旁。遇到危险时，海葵能为它提供庇护。", frames_01, mirror_01, silhouette_01, {145, 145, 145, 145, 145, 145}, 1, false, {0,0,20,12}, NULL, NULL},
+    [1]={"叶海龙", "它生活在澳大利亚南部的凉水里。身上的叶片帮它藏进海藻。", frames_02, mirror_02, silhouette_02, {155, 155, 155, 155, 155, 155}, 1, false, {0,0,24,14}, NULL, NULL},
+    [2]={"邦盖天竺鲷", "它在印度尼西亚邦盖群岛附近的浅水生活。育幼时，雄鱼会护着鱼卵。", frames_03, mirror_03, silhouette_03, {185, 180, 180, 180, 190, 185}, 1, false, {0,0,20,17}, NULL, NULL},
+    [3]={"太平洋沙丁鱼", "银亮的鱼常成群巡游。整群一起转弯时，水里会掠过一片银光。", frames_04, mirror_04, silhouette_04, {135, 130, 130, 150, 135, 140}, 1, false, {0,0,24,7}, NULL, NULL},
+    [4]={"翻车鱼", "它常在开阔海域活动。高背鳍和臀鳍协同摆动，能主动游动和下潜。", frames_05, mirror_05, silhouette_05, {320, 320, 320, 320, 320, 320}, 1, false, {0,0,28,40}, NULL, NULL},
+    [5]={"鲸鲨", "它在热带外海和近岸水域滤食。皮肤上的斑纹有助于分辨个体。", frames_06, mirror_06, silhouette_06, {260, 260, 260, 260, 260, 260}, 2, false, {0,0,96,35}, NULL, NULL},
+    [6]={"路氏双髻鲨", "它生活在温暖的海域。头部前缘有起伏，这是识别它的线索。", frames_07, mirror_07, silhouette_07, {210, 210, 210, 210, 210, 210}, 2, false, {0,0,72,32}, NULL, NULL},
+    [7]={"巨型蝠鲼", "它在温暖外海靠胸鳍振荡前进。头旁两片头鳍把含有食物的水导向嘴边。", frames_08, mirror_08, silhouette_08, {440, 440, 440, 440, 440, 440}, 3, false, {0,0,68,19}, NULL, NULL},
+    [8]={"小口管眼鱼", "它在北太平洋中层水域缓慢悬停。透明头罩里的管状眼能转动。", frames_09, mirror_09, silhouette_09, {245, 245, 245, 245, 255, 255}, 1, false, {0,0,20,9}, dimmed_09, dimmed_mirror_09},
+    [9]={"约氏黑角鮟鱇", "图中是成年雌鱼。它独自在暗水活动，吻部的诱饵把猎物引到嘴边。", frames_10, mirror_10, silhouette_10, {235, 235, 235, 235, 235, 235}, 1, false, {0,0,19,14}, dimmed_10, dimmed_mirror_10},
+    [10]={"座头鲸", "它会在不同海域之间迁徙。水里的食物包括磷虾和小鱼。", frames_11, mirror_11, silhouette_11, {260, 250, 250, 260, 250, 250}, 2, false, {0,6,96,41}, NULL, NULL},
+    [11]={"抹香鲸", "它会潜入深水觅食。即使在最深处，也需要回到海面换气。", frames_12, mirror_12, silhouette_12, {290, 290, 290, 290, 290, 290}, 2, false, {1,1,95,25}, dimmed_12, dimmed_mirror_12},
+    [12]={"宽吻海豚", "它会在沿岸或外海捕食鱼类。尾鳍上下摆动，需要到海面呼吸。", frames_13, mirror_13, silhouette_13, {155, 145, 145, 155, 145, 145}, 2, false, {1,0,70,29}, NULL, NULL},
+    [13]={"绿海龟", "成年绿海龟常在浅水海草床活动。鳍肢划动后，它会轻轻滑行。", frames_14, mirror_14, silhouette_14, {220, 145, 170, 240, 250, 250}, 1, false, {0,0,40,18}, NULL, NULL},
+    [14]={"棱皮龟", "它能够深潜，也会长距离迁徙。旅途中会取食水母等胶质动物。", frames_15, mirror_15, silhouette_15, {225, 185, 190, 285, 260, 255}, 1, false, {0,0,40,18}, NULL, NULL},
+    [15]={"黄唇扁尾海蛇", "它在暖水岛礁下觅食。入水靠扁尾游动，上岸后会休息。", frames_16, mirror_16, silhouette_16, {135, 135, 135, 135, 135, 135}, 1, false, {0,0,39,6}, NULL, NULL},
+    [16]={"北太平洋巨型章鱼", "它常躲在冷水岩礁的缝隙里。腕足贴着底面移动，也能变色伪装。", frames_17, mirror_17, silhouette_17, {225, 260, 230, 250, 270, 245}, 1, true, {0,0,96,36}, NULL, NULL},
+    [17]={"洪堡鱿鱼", "它生活在东太平洋。夜间常到较浅的水层活动，白天往往下潜。", frames_18, mirror_18, silhouette_18, {170, 150, 150, 230, 250, 220}, 1, false, {0,0,62,19}, dimmed_18, dimmed_mirror_18},
+    [18]={"吸血乌贼", "它常在含氧很低的深水生活。细丝能收集缓缓下沉的食物碎屑。", frames_19, mirror_19, silhouette_19, {220, 205, 200, 230, 225, 215}, 1, false, {0,0,46,30}, dimmed_19, dimmed_mirror_19},
+    [19]={"鹦鹉螺", "它住在较深的热带礁坡。壳内的气室帮它调节浮力，也会喷流移动。", frames_20, mirror_20, silhouette_20, {200, 210, 235, 205, 180, 180}, 1, false, {0,0,33,23}, dimmed_20, dimmed_mirror_20},
+    [20]={"夏威夷短尾鱿", "它白天常藏在浅海的沙里。夜里出游时，腹侧微光能帮它伪装。", frames_21, mirror_21, silhouette_21, {150, 125, 110, 125, 140, 150}, 1, false, {0,0,20,10}, NULL, NULL},
+    [21]={"欧洲乌贼", "它常在沙泥底附近游动。两侧的鳍会起伏，体色也能随环境改变。", frames_22, mirror_22, silhouette_22, {160, 160, 160, 160, 160, 160}, 1, false, {0,0,32,12}, NULL, NULL},
+    [22]={"北方裸海蝶", "它在冷水中用翼足轻拍前进。虽然像水母，其实是没有壳的海螺。", frames_23, NULL, silhouette_23, {125, 125, 130, 125, 130, 125}, 1, false, {0,0,17,20}, NULL, NULL},
+    [23]={"大西洋海神海蛞蝓", "它倒悬在海面下，跟着水流漂移。蓝色的腹面朝向天空。", frames_24, NULL, silhouette_24, {260, 240, 280, 250, 230, 260}, 1, false, {0,0,12,6}, NULL, NULL},
+    [24]={"太平洋海荨麻水母", "它常见于东北太平洋沿岸。伞部的收缩带动身体，触手随后飘动。", frames_25, NULL, silhouette_25, {230, 165, 125, 170, 205, 235}, 1, false, {1,0,23,59}, NULL, NULL},
+    [25]={"血腹栉水母", "它用栉板上的纤毛游动。观察灯照过来时，栉板可能折出彩色光泽。", frames_26, NULL, silhouette_26, {135, 135, 135, 135, 135, 135}, 1, false, {0,0,16,20}, dimmed_26, NULL},
+    [26]={"巨型幽灵水母", "深水中曾记录到它的身影。四条带状口腕会随伞部缓慢飘动。", frames_27, NULL, silhouette_27, {360, 260, 220, 300, 355, 420}, 1, false, {1,6,41,111}, dimmed_27, NULL},
+    [28]={"雀尾螳螂虾", "它常在热带礁区的洞口探头。显眼的眼柄和捕捉附肢都长在前部。", frames_29, mirror_29, silhouette_29, {190, 110, 160, 125, 140, 175}, 1, true, {0,1,24,10}, NULL, NULL},
+    [29]={"蓝指海星", "它用腕下的管足贴住礁石爬行。移动很慢，常见的是五条细长腕。", frames_30, NULL, silhouette_30, {320, 360, 330, 360, 330, 380}, 1, true, {0,0,23,13}, NULL, NULL}
 };
 const lv_image_dsc_t reef_backgrounds[REEF_HABITATS] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1209580},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1247980},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1286380}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1336300},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1374700},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1413100}
 };
 const reef_light_asset_t reef_lights[2] = {
-    {.image={.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=155,.h=214,.stride=156},.data_size=33384,.data=reef_images_bin_start+1324780},.x=1,.y=0},
-    {.image={.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=140,.h=166,.stride=140},.data_size=23240,.data=reef_images_bin_start+1358164},.x=56,.y=74}
+    {.image={.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=155,.h=214,.stride=156},.data_size=33384,.data=reef_images_bin_start+1451500},.x=1,.y=0},
+    {.image={.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=140,.h=166,.stride=140},.data_size=23240,.data=reef_images_bin_start+1484884},.x=56,.y=74}
 };
