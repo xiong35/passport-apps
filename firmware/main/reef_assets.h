@@ -15,6 +15,7 @@ typedef struct {
     struct { uint8_t x,y,w,h; } thumb;
     const lv_image_dsc_t *dimmed;
     const lv_image_dsc_t *dimmed_mirrored;
+    const char *size_display;
 } reef_species_asset_t;
 
 extern const reef_species_asset_t reef_species[REEF_SPECIES];

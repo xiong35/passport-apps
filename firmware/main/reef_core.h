@@ -9,7 +9,7 @@ enum { REEF_GRID_COLUMNS = 4, REEF_GRID_ROWS = 4, REEF_GRID_COUNT = REEF_GRID_CO
 /* Keep the retired species' stored ID out of the display order. */
 enum { REEF_RETIRED_SPIDER_CRAB = 27, REEF_CATALOGUE_COUNT = REEF_SPECIES-1 };
 enum { REEF_AWAY_SEC = 180, REEF_HABITAT_SEC = 1800, REEF_DISCOVERY_MS = 2000 };
-typedef enum { REEF_VIEW, REEF_CATALOGUE, REEF_DETAIL } reef_page_t;
+typedef enum { REEF_VIEW, REEF_CATALOGUE, REEF_DETAIL, REEF_MENU, REEF_CONFIRM_EXIT } reef_page_t;
 typedef enum { REEF_RESUME, REEF_REFRESH, REEF_FIRST, REEF_ROTATE } reef_arrival_t;
 
 typedef struct {

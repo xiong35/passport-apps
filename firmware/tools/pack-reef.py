@@ -181,6 +181,45 @@ def light_mask(key, rgba, w, h):
     return f'{{.image={image},.x={x0},.y={y0}}}'
 
 
+size_metrics = {
+    'source reported body length': '体长', 'body length': '体长',
+    'total body length': '全长', 'total length': '全长',
+    'fork length': '叉长', 'standard length': '标准体长',
+    'standard length excluding fin-ray extensions': '标准体长',
+    'disc width': '盘宽', 'disc diameter': '盘径',
+    'mantle length': '胴长', 'dorsal mantle length': '背胴长',
+    'bell diameter': '伞径', 'arm tip diameter 2r': '腕展',
+    'upright height': '直立高度', 'carapace width': '甲宽',
+    'standard carapace length': '标准甲长', 'shell length': '壳长',
+    'shell height': '壳高', 'outer diameter': '外径',
+    'total specimen length': '全长', 'field-observed length': '体长',
+    'float crest height': '浮囊冠高', 'float length': '浮囊长',
+    'bill-to-tail length': '吻尾长', 'zooid body length': '单体体长',
+    'colony length': '群体长度', 'trunk length': '躯干长',
+    'adult height without equipment': '身高',
+    'hull length': '艇长', 'hull overall length': '艇全长',
+    'bottle length': '瓶长', 'husk length': '带壳长度',
+    '壳直径': '壳径',
+}
+
+
+def detail_size(animal):
+    if animal.get('size_display'):
+        return animal['size_display']
+    metric = animal['size_metric'].split('（', 1)[0].replace('_', ' ').lower()
+    caption = size_metrics.get(metric, metric)
+    if not re.fullmatch(r'[\u4e00-\u9fff]+', caption):
+        raise ValueError(f'{animal["name"]}: no Chinese caption for {metric}')
+    meters = animal['size_m']
+    if meters < 0.01:
+        amount, unit = meters * 1000, '毫米'
+    elif meters < 1:
+        amount, unit = meters * 100, '厘米'
+    else:
+        amount, unit = meters, '米'
+    return f'参考{caption} · {amount:g} {unit}'
+
+
 # The previous library kept a placeholder row for ID 28. The new one omits it.
 entries = [a for a in manifest['animals'] if a['id'] not in retired_ids]
 ids = [a['id'] for a in entries]
@@ -196,8 +235,7 @@ for animal in entries:
         if i >= len(intros) or not re.search(rf'^### {i+1:02d} · {re.escape(animal["name"])}', catalogue,re.M):
             raise ValueError(f'{animal["name"]}: no catalogue description')
         intro = intros[i]
-    if animal.get('size_display'):
-        intro = animal['size_display']+'\n'+intro
+    size = detail_size(animal)
     w,h = animal['cell']
     atlas = pixels(args.library/animal['sprite'],w*3,h*2)
     far = pixels(args.library/animal['far_sprite'],w*3,h*2) if animal.get('far_sprite') else None
@@ -257,7 +295,7 @@ for animal in entries:
     thumb = ','.join(map(str,(first['x']-x0,first['y']-y0,first['w'],first['h'])))
     species_defs.append(f'    [{i}]={{{string(animal["name"])}, {string(intro)}, '
                         f'{frame_name}, {mirror_name}, {mask_name}, {{{duration}}}, {animal["scale"]}, '
-                        f'{str(animal["bottom"]).lower()}, {{{thumb}}}, {dimmed_name}, {dimmed_mirror_name}}}')
+                        f'{str(animal["bottom"]).lower()}, {{{thumb}}}, {dimmed_name}, {dimmed_mirror_name}, {string(size)}}}')
 
 envs = {entry['id']:entry for entry in manifest['environments']}
 bg, lights = [], []
