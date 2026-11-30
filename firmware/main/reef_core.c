@@ -4,45 +4,47 @@
 #define ALL_HABITATS ((1u << REEF_HABITATS) - 1u)
 #define RETIRED_SPECIES (UINT32_C(1) << REEF_RETIRED_SPIDER_CRAB)
 #define ALL_SPECIES (((UINT32_C(1) << REEF_SPECIES) - 1u) & ~RETIRED_SPECIES)
-#define REGION_SLOTS 3
 
-/* Different regional populations may share artwork. Each observation uses one pool. */
-static const uint32_t pools[REEF_HABITATS][REGION_SLOTS] = {
-    {SPECIES(1)|SPECIES(3)|SPECIES(14)|SPECIES(16)|SPECIES(29)|SPECIES(30),
-     SPECIES(14)|SPECIES(21)},
-    {SPECIES(2), SPECIES(17)|SPECIES(25), SPECIES(22)},
-    {SPECIES(4)|SPECIES(5)|SPECIES(11), SPECIES(6)|SPECIES(7)|SPECIES(8)|SPECIES(15),
-     SPECIES(11)|SPECIES(23)},
-    {SPECIES(13)|SPECIES(24)|SPECIES(14)},
-    {SPECIES(9)|SPECIES(12)|SPECIES(18)|SPECIES(26)|SPECIES(27),
-     SPECIES(10)|SPECIES(12)|SPECIES(19)},
-    {SPECIES(20)},
+/* One candidate pool per scene. Green turtles can visit nearshore and open sea. */
+static const uint32_t pools[REEF_HABITATS] = {
+    [REEF_NEARSHORE]=SPECIES(1)|SPECIES(2)|SPECIES(3)|SPECIES(14)|SPECIES(16)|SPECIES(17)|
+                     SPECIES(21)|SPECIES(22)|SPECIES(25)|SPECIES(29)|SPECIES(30),
+    [REEF_OPEN_SEA]=SPECIES(4)|SPECIES(5)|SPECIES(6)|SPECIES(7)|SPECIES(8)|SPECIES(11)|
+                    SPECIES(13)|SPECIES(14)|SPECIES(15)|SPECIES(23)|SPECIES(24),
+    [REEF_DEEP_SEA]=SPECIES(9)|SPECIES(10)|SPECIES(12)|SPECIES(18)|SPECIES(19)|
+                    SPECIES(20)|SPECIES(26)|SPECIES(27),
 };
 
-static unsigned region_count(unsigned habitat) {
-    unsigned n = 0;
-    while (n < REGION_SLOTS && pools[habitat][n]) n++;
-    return n;
+uint32_t reef_habitat_species(unsigned habitat) {
+    return habitat<REEF_HABITATS?pools[habitat]:0;
 }
 
-uint32_t reef_region_species(unsigned habitat, unsigned region) {
-    if (habitat >= REEF_HABITATS || region >= region_count(habitat)) return 0;
-    return pools[habitat][region];
+void reef_saved_migrate(reef_saved_t *out,const reef_saved_v1_t *old) {
+    *out=(reef_saved_t){.discovered=old->discovered,.habitat=REEF_NONE,.visitors={.last=REEF_NONE}};
+    if(old->habitat>=2*REEF_HABITATS) return;
+    out->habitat=old->habitat/2;
+    out->entered_at=old->entered_at;
+    out->left_at=old->left_at;
+    for(unsigned habitat=0;habitat<REEF_HABITATS;habitat++) {
+        unsigned old_pair=3u<<(2*habitat);
+        if((old->bag&old_pair)==old_pair) out->bag|=1u<<habitat;
+    }
 }
 
-void reef_window_init(reef_window_t *window, const reef_saved_t *saved) {
-    *window = (reef_window_t){0};
-    window->saved.habitat = REEF_NONE;
-    if (!saved) return;
-    window->saved.discovered = saved->discovered & ALL_SPECIES;
-    unsigned region=saved->region;
-    /* Former North Pacific seafloor pool contained only species 28. */
-    if(saved->habitat==5 && region==1) region=0;
-    if (!reef_region_species(saved->habitat,region)) return;
-    window->saved = *saved;
-    window->saved.region=region;
-    window->saved.discovered &= ALL_SPECIES;
-    window->saved.bag &= ALL_HABITATS & ~(1u << saved->habitat);
+void reef_window_init(reef_window_t *window,const reef_saved_t *saved) {
+    *window=(reef_window_t){0};
+    window->saved.habitat=REEF_NONE;
+    window->saved.visitors.last=REEF_NONE;
+    if(!saved) return;
+    window->saved.discovered=saved->discovered&ALL_SPECIES;
+    uint32_t pool=reef_habitat_species(saved->habitat);
+    if(!pool) return;
+    window->saved=*saved;
+    window->saved.discovered&=ALL_SPECIES;
+    window->saved.bag&=ALL_HABITATS&~(1u<<saved->habitat);
+    window->saved.visitors.remaining&=pool;
+    if(saved->visitors.last>=REEF_SPECIES || !(pool&(UINT32_C(1)<<saved->visitors.last)))
+        window->saved.visitors.last=REEF_NONE;
 }
 
 static bool aged(int64_t now_ms, int64_t before_ms, bool same_boot,
@@ -64,8 +66,7 @@ reef_arrival_t reef_window_open(reef_window_t *w, int64_t now_ms, uint32_t epoch
     bool mature = aged(now_ms,w->entered_ms,w->entered_this_boot,
                        epoch,w->saved.entered_at,REEF_HABITAT_SEC);
     if (first) {
-        w->saved.habitat = 0;
-        w->saved.region = 0;
+        w->saved.habitat = REEF_NEARSHORE;
         w->saved.bag = ALL_HABITATS & ~1u;
         arrival = REEF_FIRST;
     } else if (away && mature) {
@@ -78,12 +79,12 @@ reef_arrival_t reef_window_open(reef_window_t *w, int64_t now_ms, uint32_t epoch
         }
         /* If this starts a new bag, put the old habitat back for later in this bag. */
         w->saved.bag = (w->saved.bag ? w->saved.bag : ALL_HABITATS) & ~(1u << w->saved.habitat);
-        w->saved.region = (random >> 16) % region_count(w->saved.habitat);
         arrival = REEF_ROTATE;
     } else if (away) {
         arrival = REEF_REFRESH;
     }
     if (first || arrival == REEF_ROTATE) {
+        w->saved.visitors=(reef_rotation_t){.last=REEF_NONE};
         w->entered_ms = now_ms;
         w->saved.entered_at = epoch;
     } else if (!w->entered_this_boot) {
@@ -111,36 +112,59 @@ uint16_t reef_game_minute(unsigned local_minutes) {
     return (uint16_t)((2u * (local_minutes % 1440u)) % 1440u);
 }
 
-static unsigned visitor_weight(unsigned id, uint32_t bit, uint32_t discovered,
-                               uint32_t recent, unsigned minute) {
-    bool dark = minute < 300 || minute >= 1140;
-    bool twilight = (minute >= 300 && minute < 420) || (minute >= 1020 && minute < 1140);
-    unsigned weight = (discovered & bit) ? 4 : 6;
-    if (recent & bit) weight /= 2;
-    /* Night behavior is limited to entries with catalogue evidence. */
-    if ((id == 16 || id == 21) && (dark || twilight)) weight *= 2;
-    if (id == 21 && !dark && !twilight) weight = 1;
+/* Relative encounter weights, in catalogue order. Common fish stay common
+ * even when the variety adjustment is active. Slot 28 is retired. */
+static const uint8_t encounter_weight[REEF_SPECIES]={
+    14,7,12,16,6,3,7,4,5,4,4,3,7,8,5,8,5,8,5,5,8,6,8,6,12,7,2,0,7,10,
+};
+
+static unsigned visitor_weight(unsigned id,uint32_t bit,const reef_rotation_t *rotation,
+                               uint32_t discovered,unsigned minute) {
+    unsigned weight=encounter_weight[id]*(discovered&bit?4u:5u);
+    weight*=rotation->remaining&bit?4u:3u;
+    if(id==rotation->last) weight=(weight+3)/4;
+    /* Sea kraits and bobtail squid are more active around twilight or at night. */
+    if(minute<1440 && (id==15 || id==20)) {
+        bool low_light=minute<420 || minute>=1020;
+        if(low_light) weight*=2;
+        else if(id==20) weight=(weight+3)/4;
+    }
     return weight;
 }
 
-uint8_t reef_choose_species(uint32_t eligible, uint32_t discovered, uint32_t recent,
-                            unsigned minute, uint32_t random) {
-    eligible&=ALL_SPECIES;
-    unsigned count = 0;
-    for (unsigned i=0; i<REEF_SPECIES; i++) {
-        uint32_t bit = UINT32_C(1)<<i;
-        if (eligible & bit) count += visitor_weight(i+1,bit,discovered,recent,minute);
+uint8_t reef_draw_species(reef_rotation_t *rotation,uint32_t pool,uint32_t eligible,
+                          uint32_t discovered,unsigned minute,uint32_t random) {
+    pool&=ALL_SPECIES;
+    eligible&=pool;
+    if(!eligible) return REEF_NONE;
+    rotation->remaining&=pool;
+    if(!rotation->remaining) rotation->remaining=pool;
+    unsigned weight=0;
+    for(unsigned id=0;id<REEF_SPECIES;id++) {
+        uint32_t bit=UINT32_C(1)<<id;
+        if(eligible&bit) weight+=visitor_weight(id,bit,rotation,discovered,minute);
     }
-    if (!count) return REEF_NONE;
-    unsigned choice = random % count;
-    for (unsigned i=0; i<REEF_SPECIES; i++) {
-        uint32_t bit = UINT32_C(1)<<i;
-        if (!(eligible & bit)) continue;
-        unsigned w = visitor_weight(i+1,bit,discovered,recent,minute);
-        if (choice < w) return i;
-        choice -= w;
+    if(!weight) return REEF_NONE;
+    unsigned choice=random%weight;
+    for(unsigned id=0;id<REEF_SPECIES;id++) {
+        uint32_t bit=UINT32_C(1)<<id;
+        if(!(eligible&bit)) continue;
+        unsigned w=visitor_weight(id,bit,rotation,discovered,minute);
+        if(choice<w) {
+            rotation->remaining&=~bit;
+            rotation->last=id;
+            return id;
+        }
+        choice-=w;
     }
     return REEF_NONE;
+}
+
+unsigned reef_next_catalogue_page(unsigned index) {
+    unsigned base=index-index%REEF_GRID_COUNT+REEF_GRID_COUNT;
+    if(base>=REEF_CATALOGUE_COUNT) base=0;
+    unsigned selected=base+index%REEF_GRID_COUNT;
+    return selected<REEF_CATALOGUE_COUNT?selected:REEF_CATALOGUE_COUNT-1;
 }
 
 unsigned reef_catalogue_id(unsigned index) {

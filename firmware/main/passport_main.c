@@ -120,6 +120,8 @@ void app_main(void) {
                 if(app==APP_REEF) reef_app_wake(now);
                 bsp_display_backlight(75);
             }
+            if(app==APP_REEF && key.button==BSP_BTN_DOWN && key.event==BSP_BTN_RELEASE)
+                (void)reef_app_key(key.button,key.event,now);
             int action=passport_press_event(&press,key.button,key.event,waking);
             if(action!=PASSPORT_KEY_IGNORE) {
                 key.event=(bsp_btn_ev_t)action;

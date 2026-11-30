@@ -159,3 +159,5 @@ AI 只用于离线制作形象和动作稿：一份定稿角色 → 一致动作
 - [Pocket Reef](https://github.com/gmchenn-sys/pocket-reef)：此前记录的自然游动观赏灵感，本轮未重新核对其最新代码、未复制源码/资产；不把本项目新增玩法归因给上游。
 - [FoloToy AI Passport 固定提交](https://github.com/FoloToy/ai-passport/tree/c1edee11d69904eb9ff5040f368ad4980f40eeb5)：设备 BSP 与资源约束；本轮依据本地已接入版本设计。
 - 三张概念图由内置 ImageGen 根据本项目原创设计简报生成，未使用第三方生物素材。它们属于概念探索，不是经过生物学核对的图鉴插画。
+
+设备版图鉴短按上下逐个选物种，长按下键按页快速翻动，松手停止。场景池与概率见[场景与遭遇](environment-switching.md)。

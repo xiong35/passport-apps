@@ -3,7 +3,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-enum { REEF_HABITATS = 6, REEF_SPECIES = 30, REEF_SLOTS = 3, REEF_NONE = 255 };
+typedef enum { REEF_NEARSHORE, REEF_OPEN_SEA, REEF_DEEP_SEA, REEF_HABITATS } reef_habitat_t;
+enum { REEF_SPECIES = 30, REEF_SLOTS = 3, REEF_NONE = 255, REEF_GRID_COUNT = 9 };
 /* Keep the retired species' stored ID out of the display order. */
 enum { REEF_RETIRED_SPIDER_CRAB = 27, REEF_CATALOGUE_COUNT = REEF_SPECIES-1 };
 enum { REEF_AWAY_SEC = 180, REEF_HABITAT_SEC = 1800, REEF_DISCOVERY_MS = 2000 };
@@ -18,6 +19,20 @@ typedef struct {
     uint8_t bag;
     uint8_t region;
     uint8_t reserved;
+} reef_saved_v1_t;
+
+typedef struct {
+    uint32_t remaining;
+    uint8_t last;
+} reef_rotation_t;
+
+typedef struct {
+    uint32_t discovered;
+    uint32_t entered_at;
+    uint32_t left_at;
+    reef_rotation_t visitors;
+    uint8_t habitat;
+    uint8_t bag;
 } reef_saved_t;
 
 typedef struct {
@@ -28,14 +43,16 @@ typedef struct {
     bool left_this_boot;
 } reef_window_t;
 
+void reef_saved_migrate(reef_saved_t *out, const reef_saved_v1_t *old);
 void reef_window_init(reef_window_t *window, const reef_saved_t *saved);
 reef_arrival_t reef_window_open(reef_window_t *window, int64_t now_ms,
                                uint32_t epoch, uint32_t random);
 void reef_window_close(reef_window_t *window, int64_t now_ms, uint32_t epoch);
 uint16_t reef_game_minute(unsigned local_minutes);
-uint32_t reef_region_species(unsigned habitat, unsigned region);
-uint8_t reef_choose_species(uint32_t eligible, uint32_t discovered, uint32_t recent,
-                            unsigned minute, uint32_t random);
+uint32_t reef_habitat_species(unsigned habitat);
+uint8_t reef_draw_species(reef_rotation_t *rotation, uint32_t pool, uint32_t eligible,
+                          uint32_t discovered, unsigned minute, uint32_t random);
+unsigned reef_next_catalogue_page(unsigned index);
 unsigned reef_catalogue_id(unsigned index);
 unsigned reef_catalogue_index(unsigned species);
 uint8_t reef_next_discovered(uint32_t mask, unsigned current, int direction);

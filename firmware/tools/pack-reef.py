@@ -16,7 +16,7 @@ manifest = json.loads((args.library/'manifest.json').read_text())
 catalogue = args.catalogue.read_text()
 # Keep old catalogue IDs stable while leaving retired assets out of the firmware.
 retired_ids = {28}
-habitats = ['tropical-reef', 'temperate-rocky', 'open-ocean', 'surface-margin', 'deep-midwater', 'deep-seafloor']
+habitats = ['temperate-rocky', 'surface-margin', 'deep-seafloor']
 intros = [
     '它常住在热带浅礁的海葵旁。遇到危险时，海葵能为它提供庇护。',
     '它生活在澳大利亚南部的凉水里。身上的叶片帮它藏进海藻。',
@@ -181,4 +181,4 @@ args.output.mkdir(exist_ok=True,parents=True)
     +'const lv_image_dsc_t reef_backgrounds[REEF_HABITATS] = {\n    '+',\n    '.join(bg)+'\n};\n'
     +'const reef_light_asset_t reef_lights[2] = {\n    '+',\n    '.join(lights)+'\n};\n',
     encoding='utf-8')
-print(f'Packed {len(species_defs)} species, 8 layers, {len(binary):,} bytes')
+print(f'Packed {len(species_defs)} species, {len(bg)+len(lights)} layers, {len(binary):,} bytes')

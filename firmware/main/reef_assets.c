@@ -562,12 +562,9 @@ const reef_species_asset_t reef_species[REEF_SPECIES] = {
 const lv_image_dsc_t reef_backgrounds[REEF_HABITATS] = {
     {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1209580},
     {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1247980},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1286380},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1324780},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1363180},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1401580}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1286380}
 };
 const reef_light_asset_t reef_lights[2] = {
-    {.image={.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=155,.h=214,.stride=156},.data_size=33384,.data=reef_images_bin_start+1439980},.x=1,.y=0},
-    {.image={.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=140,.h=166,.stride=140},.data_size=23240,.data=reef_images_bin_start+1473364},.x=56,.y=74}
+    {.image={.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=155,.h=214,.stride=156},.data_size=33384,.data=reef_images_bin_start+1324780},.x=1,.y=0},
+    {.image={.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=140,.h=166,.stride=140},.data_size=23240,.data=reef_images_bin_start+1358164},.x=56,.y=74}
 };
