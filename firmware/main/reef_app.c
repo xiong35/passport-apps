@@ -32,7 +32,6 @@ typedef struct {
 } silhouette_t;
 typedef struct { uint8_t r,g,b,opacity,sun; } reef_tone_t;
 enum { MENU_OBSERVE, MENU_CATALOGUE, MENU_EXIT, MENU_COUNT };
-enum { EXIT_CANCEL, EXIT_CONFIRM, EXIT_COUNT };
 
 static const char *const names[] = {
     "近岸礁区", "外海", "深海"
@@ -688,30 +687,26 @@ static void make_detail(int64_t now_ms) {
     refresh_detail(now_ms);
 }
 
-static void paint_menu_selection(unsigned count) {
-    for(unsigned i=0;i<count;i++) {
+static void paint_menu_selection(void) {
+    for(unsigned i=0;i<MENU_COUNT;i++) {
         bool active=i==s.menu_selected;
         lv_obj_set_style_bg_color(s.menu_card[i],lv_color_hex(active?0x88d9c8:0x122533),0);
         lv_obj_set_style_text_color(s.menu_label[i],lv_color_hex(active?0x0d161f:0xd8edf1),0);
     }
 }
 
-static void make_menu(bool confirm) {
+static void make_menu(void) {
     static const char *const actions[]={"继续观察","打开图鉴","退出应用"};
-    static const char *const exit_actions[]={"取消","确认退出"};
-    const char *const *labels=confirm?exit_actions:actions;
-    unsigned count=confirm?EXIT_COUNT:MENU_COUNT;
     lv_obj_t *p=s.screen;
-    text(p,15,34,210,0x88d9c8,confirm?"退出海洋观察窗？":"海洋菜单");
-    if(confirm) text(p,15,68,210,0xa5c5cb,"返回 Passport 启动器");
-    for(unsigned i=0;i<count;i++) {
-        lv_obj_t *card=box(p,18,(confirm?118:82)+i*54,204,44,0x122533);
+    text(p,15,34,210,0x88d9c8,"海洋菜单");
+    for(unsigned i=0;i<MENU_COUNT;i++) {
+        lv_obj_t *card=box(p,18,82+i*54,204,44,0x122533);
         lv_obj_set_style_radius(card,8,0);
         s.menu_card[i]=card;
-        s.menu_label[i]=text(card,0,0,204,0xd8edf1,labels[i]);
+        s.menu_label[i]=text(card,0,0,204,0xd8edf1,actions[i]);
         lv_obj_center(s.menu_label[i]);
     }
-    paint_menu_selection(count);
+    paint_menu_selection();
     passport_keybar_t bar=passport_keybar_create(p,0x1b3140,0xf4fbf9,0x86b1bc);
     passport_keybar_slot(&bar,0,"↑↓","选择",0);
     passport_keybar_slot(&bar,1,"●","确认",0);
@@ -723,14 +718,13 @@ static bool redraw(reef_page_t page,int64_t now_ms,bool arrival) {
     lv_obj_t *old=lv_screen_active();
     s.screen=box(NULL,0,0,VIEW_WIDTH,VIEW_HEIGHT,0x0d161f);
     if(s.page==REEF_VIEW && page!=REEF_VIEW) s.visible_since=-1;
-    if(page==REEF_MENU) s.menu_selected=s.page==REEF_CONFIRM_EXIT?MENU_EXIT:MENU_OBSERVE;
-    if(page==REEF_CONFIRM_EXIT) s.menu_selected=EXIT_CANCEL;
+    if(page==REEF_MENU) s.menu_selected=MENU_OBSERVE;
     s.page=page;
     s.fast_turn_at=0;
     if(page==REEF_VIEW) make_view(now_ms,arrival);
     else if(page==REEF_CATALOGUE) make_catalogue();
     else if(page==REEF_DETAIL) make_detail(now_ms);
-    else make_menu(page==REEF_CONFIRM_EXIT);
+    else make_menu();
     lv_screen_load(s.screen);
     if(old) lv_obj_delete(old);
     bsp_lvgl_unlock();
@@ -1020,32 +1014,24 @@ void reef_app_tick(int64_t now_ms) {
 }
 
 static bool menu_key(bsp_btn_t button,bsp_btn_ev_t event,int64_t now_ms) {
-    bool confirm=s.page==REEF_CONFIRM_EXIT;
     if(event==BSP_BTN_LONG && button==BSP_BTN_UP) {
-        (void)redraw(confirm?REEF_MENU:s.menu_from,now_ms,false);
+        (void)redraw(s.menu_from,now_ms,false);
         return false;
     }
     if(event!=BSP_BTN_CLICK) return false;
-    if(button!=BSP_BTN_OK) {
-        unsigned count=confirm?EXIT_COUNT:MENU_COUNT;
-        if(bsp_lvgl_lock(50)) {
-            s.menu_selected=(s.menu_selected+(button==BSP_BTN_UP?count-1:1))%count;
-            paint_menu_selection(count);
-            bsp_lvgl_unlock();
-        }
-    } else if(confirm) {
-        if(s.menu_selected==EXIT_CONFIRM) return true;
-        (void)redraw(REEF_MENU,now_ms,false);
-    } else if(s.menu_selected==MENU_EXIT) {
-        (void)redraw(REEF_CONFIRM_EXIT,now_ms,false);
-    } else {
+    if(button==BSP_BTN_OK) {
+        if(s.menu_selected==MENU_EXIT) return true;
         (void)redraw(s.menu_selected==MENU_CATALOGUE?REEF_CATALOGUE:REEF_VIEW,now_ms,false);
+    } else if(bsp_lvgl_lock(50)) {
+        s.menu_selected=(s.menu_selected+(button==BSP_BTN_UP?MENU_COUNT-1:1))%MENU_COUNT;
+        paint_menu_selection();
+        bsp_lvgl_unlock();
     }
     return false;
 }
 
 bool reef_app_key(bsp_btn_t button,bsp_btn_ev_t event,int64_t now_ms) {
-    if(s.page==REEF_MENU || s.page==REEF_CONFIRM_EXIT) return menu_key(button,event,now_ms);
+    if(s.page==REEF_MENU) return menu_key(button,event,now_ms);
     if(button==BSP_BTN_DOWN && event==BSP_BTN_RELEASE) s.fast_turn_at=0;
     if(event==BSP_BTN_LONG) {
         if(s.page==REEF_CATALOGUE && button==BSP_BTN_DOWN) {
