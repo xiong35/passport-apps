@@ -87,19 +87,12 @@ static void show_home_notice(const char *notice) {
 
 static void show_history(void) {
     s_page = HISTORY;
-    char status[80];
-    snprintf(status, sizeof(status), "第 %d / %u 条，最新在前", s_history.count ? s_selected + 1 : 0, (unsigned)s_history.count);
-    chat_ui_show("最近回答", status,
-        s_history.count ? s_history.answers[s_history.count - 1 - s_selected].text : "这里会留着以后想回看的回答。",
-        "上下切换   确定看全文   长按上回问答");
+    chat_ui_history(s_selected, (int)s_history.count,
+        s_history.count ? s_history.answers[s_history.count - 1 - s_selected].text : "这里会留着以后想回看的回答。");
 }
 static void show_menu(void) {
     s_page = MENU;
-    char body[220];
-    snprintf(body,sizeof(body),"%s 回到问答\n%s 换一句想法\n%s 新对话\n%s 返回启动器",
-        s_selected==MENU_HOME?">":" ",s_selected==MENU_THOUGHT?">":" ",
-        s_selected==MENU_NEW_CHAT?">":" ",s_selected==MENU_EXIT?">":" ");
-    chat_ui_show("问答菜单","",body,"上下选择   确定进入   长按上回问答");
+    chat_ui_menu(s_selected);
 }
 static const char *connect_for_ark(void) {
     esp_err_t e=passport_net_connect();

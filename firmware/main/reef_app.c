@@ -57,8 +57,9 @@ static struct {
     visitor_t visitors[REEF_SLOTS];
     silhouette_t silhouettes[SILHOUETTE_COUNT];
     lv_obj_t *screen, *background, *light, *light_clip;
-    lv_obj_t *sprite[FOREGROUND_COUNT], *shadow[SILHOUETTE_COUNT], *marker, *stamp, *caption, *scale, *detail;
-    lv_obj_t *cell[GRID_COUNT], *thumb[GRID_COUNT], *grid_name, *detail_name, *detail_intro;
+    lv_obj_t *sprite[FOREGROUND_COUNT], *shadow[SILHOUETTE_COUNT], *marker, *reticle[8], *stamp, *caption, *scale, *detail;
+    lv_obj_t *cell[GRID_COUNT], *thumb[GRID_COUNT], *grid_name, *grid_status;
+    lv_obj_t *detail_bg, *detail_meta, *detail_name, *detail_intro;
     uint8_t grid_start, grid_selected;
     reef_tone_t drawn_tone;
     int light_x,light_opacity;
@@ -420,15 +421,32 @@ static void update_camera(int64_t now_ms) {
     s.camera=reef_camera_fit(s.camera);
 }
 
+static unsigned species_habitat(unsigned id) {
+    uint32_t bit=UINT32_C(1)<<id;
+    for(unsigned h=0;h<REEF_HABITATS;h++) {
+        if(reef_habitat_species(h)&bit) return h;
+    }
+    return REEF_NEARSHORE;
+}
+
 static void show_stamp(int64_t now_ms) {
     unsigned minute=game_time();
-    if(minute==NO_CLOCK) lv_label_set_text_fmt(s.stamp,"%s\n时间待校准",names[s.window.saved.habitat]);
-    else lv_label_set_text_fmt(s.stamp,"%s\n游戏时间 %02u:%02u  %s",names[s.window.saved.habitat],
+    if(minute==NO_CLOCK) lv_label_set_text_fmt(s.stamp,"%s  时间待校准",names[s.window.saved.habitat]);
+    else lv_label_set_text_fmt(s.stamp,"%s  %02u:%02u %s",names[s.window.saved.habitat],
                                minute/60,minute%60,phase_names[phase(minute)]);
     s.stamp_until=now_ms+3000;
 }
 
 static void paint_scene(int64_t now_ms);
+
+static void make_scrim(lv_obj_t *parent,int y,int h,lv_opa_t top_opa,lv_opa_t bot_opa) {
+    lv_obj_t *scrim=box(parent,0,y,VIEW_WIDTH,h,0x060e16);
+    lv_obj_set_style_bg_opa(scrim,LV_OPA_COVER,0);
+    lv_obj_set_style_bg_grad_dir(scrim,LV_GRAD_DIR_VER,0);
+    lv_obj_set_style_bg_grad_color(scrim,lv_color_hex(0x060e16),0);
+    lv_obj_set_style_bg_main_opa(scrim,top_opa,0);
+    lv_obj_set_style_bg_grad_opa(scrim,bot_opa,0);
+}
 
 static void make_view(int64_t now_ms,bool arrival) {
     lv_obj_t *p=s.screen;
@@ -456,27 +474,27 @@ static void make_view(int64_t now_ms,bool arrival) {
         lv_obj_set_style_image_opa(s.shadow[i],(lv_opa_t)(88+i*10),0);
     }
     for(unsigned i=0;i<FOREGROUND_COUNT;i++) s.sprite[i]=image(p);
-    s.marker=box(p,0,0,16,16,0xabf6e5);
-    lv_obj_set_style_radius(s.marker,LV_RADIUS_CIRCLE,0);
+
+    /* Cinema C4 top & bottom vertical gradient scrims (no heavy HUD boxes) */
+    make_scrim(p,0,48,LV_OPA_50,LV_OPA_TRANSP);
+    make_scrim(p,244,76,LV_OPA_TRANSP,LV_OPA_80);
+
+    /* Delicate 4-corner L-tick reticle */
+    s.marker=box(p,0,0,28,28,0);
     lv_obj_set_style_bg_opa(s.marker,LV_OPA_TRANSP,0);
-    lv_obj_set_style_border_color(s.marker,lv_color_hex(0xabf6e5),0);
-    lv_obj_set_style_border_width(s.marker,1,0);
+    for(unsigned i=0;i<8;i++) s.reticle[i]=box(s.marker,0,0,2,2,0x9bf5e4);
     visible(s.marker,false);
-    s.stamp=text(p,24,23,192,0xe7f7f4,"");
-    s.caption=text(p,24,215,192,0xe5f4f5,"");
-    s.scale=text(p,26,28,LV_SIZE_CONTENT,0xd3f0ed,"");
-    lv_obj_set_width(s.caption,LV_SIZE_CONTENT);
-    lv_obj_set_style_max_width(s.caption,192,0);
-    for(unsigned i=0;i<3;i++) {
-        lv_obj_t *label=i==0?s.stamp:i==1?s.caption:s.scale;
-        lv_obj_set_style_bg_color(label,lv_color_hex(0x102331),0);
-        lv_obj_set_style_bg_opa(label,LV_OPA_80,0);
-        lv_obj_set_style_pad_all(label,6,0);
-        lv_obj_set_style_radius(label,5,0);
-        visible(label,false);
-    }
-    passport_footer(p,0x102331,0xd5ecef,
-                    "上近看   下远看   确定换目标   长按确定看图鉴   长按上回启动器");
+
+    s.stamp=text(p,13,10,174,0xeefcf9,"");
+    s.scale=text(p,182,10,46,0x9bf5e4,"");
+    lv_obj_set_style_text_font(s.scale,&lv_font_montserrat_14,0);
+    lv_obj_set_style_text_align(s.scale,LV_TEXT_ALIGN_RIGHT,0);
+    s.caption=text(p,13,266,214,0xffffff,"");
+    visible(s.stamp,false);
+    visible(s.caption,false);
+    visible(s.scale,false);
+
+    passport_keybar(p,0,0xd4eeea,"上下 缩放   确定 换目标   长按图鉴");
     if(arrival) show_stamp(now_ms);
     else s.stamp_until=0;
     s.last_light=-1000;
@@ -484,8 +502,9 @@ static void make_view(int64_t now_ms,bool arrival) {
 }
 
 static void grid_cell_style(unsigned slot,bool selected) {
-    lv_obj_set_style_bg_color(s.cell[slot],lv_color_hex(selected?0x254d58:0x142f40),0);
-    lv_obj_set_style_outline_width(s.cell[slot],selected?1:0,0);
+    lv_obj_set_style_bg_color(s.cell[slot],lv_color_hex(selected?0x1a4252:0x112331),0);
+    lv_obj_set_style_border_color(s.cell[slot],lv_color_hex(selected?0x88d9c8:0x1c3546),0);
+    lv_obj_set_style_border_width(s.cell[slot],selected?2:1,0);
 }
 
 static void refresh_catalogue(void) {
@@ -518,29 +537,37 @@ static void refresh_catalogue(void) {
     s.grid_selected=selected;
     bool known=(s.window.saved.discovered & (UINT32_C(1)<<s.selected))!=0;
     lv_label_set_text(s.grid_name,known?reef_species[s.selected].name:"尚未相遇");
+    lv_label_set_text(s.grid_status,known?"详情 >":"未解锁");
 }
 
 static void make_catalogue(void) {
     lv_obj_t *p=s.screen;
-    text(p,22,20,155,0xe3f5fa,"海洋图鉴");
-    lv_obj_t *count=text(p,163,20,56,0x9edbd7,"");
+    lv_obj_t *title=text(p,14,11,130,0x88d9c8,"REEF DEX");
+    lv_obj_set_style_text_font(title,&lv_font_montserrat_14,0);
+    lv_obj_t *count=text(p,154,11,72,0x9edbd7,"");
+    lv_obj_set_style_text_font(count,&lv_font_montserrat_14,0);
+    lv_obj_set_style_text_align(count,LV_TEXT_ALIGN_RIGHT,0);
     lv_label_set_text_fmt(count,"%u / %u",reef_seen_count(s.window.saved.discovered),REEF_CATALOGUE_COUNT);
+
     for(unsigned i=0;i<GRID_COUNT;i++) {
-        lv_obj_t *cell=box(p,18+(i%3)*70,62+(i/3)*60,GRID_W,GRID_H,0x142f40);
-        lv_obj_set_style_radius(cell,6,0);
-        lv_obj_set_style_outline_color(cell,lv_color_hex(0x8bd4cb),0);
+        lv_obj_t *cell=box(p,14+(i%3)*73,38+(i/3)*62,GRID_W,GRID_H,0x112331);
+        lv_obj_set_style_radius(cell,7,0);
         s.cell[i]=cell;
         lv_obj_t *picture=image(cell);
-        lv_obj_set_style_image_recolor(picture,lv_color_hex(0x7095a3),0);
+        lv_obj_set_style_image_recolor(picture,lv_color_hex(0x6c909e),0);
         s.thumb[i]=picture;
     }
-    s.grid_name=text(p,20,243,200,0xd2e9ed,"");
-    lv_obj_set_style_text_align(s.grid_name,LV_TEXT_ALIGN_CENTER,0);
+
+    lv_obj_t *bar=box(p,14,232,212,38,0x122533);
+    lv_obj_set_style_radius(bar,7,0);
+    s.grid_name=text(bar,11,9,134,0xeefaf7,"");
+    s.grid_status=text(bar,142,9,60,0x88d9c8,"");
+    lv_obj_set_style_text_align(s.grid_status,LV_TEXT_ALIGN_RIGHT,0);
+
     s.grid_start=REEF_NONE;
     s.grid_selected=REEF_NONE;
     refresh_catalogue();
-    passport_footer(p,0x102331,0xc4e3e8,
-                    "上下选物种   长按下快翻   确定看详情   长按上或确定回海洋");
+    passport_keybar(p,0x1b3140,0x86b1bc,"上下 移动   长下 翻页   确定 查看");
 }
 
 static void turn_catalogue_page(int64_t now_ms) {
@@ -552,25 +579,46 @@ static void turn_catalogue_page(int64_t now_ms) {
 
 static void refresh_detail(int64_t now_ms) {
     const reef_species_asset_t *a=&reef_species[s.selected];
+    unsigned h=species_habitat(s.selected);
+    lv_image_set_src(s.detail_bg,&reef_backgrounds[h]);
+    lv_label_set_text_fmt(s.detail_meta,"%s  #%02u",names[h],reef_catalogue_index(s.selected)+1);
     lv_label_set_text(s.detail_name,a->name);
     lv_label_set_text(s.detail_intro,a->introduction);
     s.focused_at=now_ms;
 }
 
 static void make_detail(int64_t now_ms) {
-    s.detail_name=text(s.screen,23,23,194,0xe6f3ef,"");
-    s.detail=image(s.screen);
-    box(s.screen,21,159,198,1,0x275064);
-    s.detail_intro=text(s.screen,22,169,196,0xc9e1e7,"");
-    passport_footer(s.screen,0x102331,0xc4e3e8,
-                    "上下换物种   确定重播   长按上或确定回图鉴");
+    lv_obj_t *p=s.screen;
+    /* Variant D2: Real habitat pixel backdrop + smooth vertical cinema dark scrim */
+    s.detail_bg=image(p);
+    lv_image_set_scale(s.detail_bg,512);
+    lv_obj_set_style_image_recolor(s.detail_bg,lv_color_hex(0x060f18),0);
+    lv_obj_set_style_image_recolor_opa(s.detail_bg,LV_OPA_40,0);
+
+    make_scrim(p,0,46,LV_OPA_60,LV_OPA_TRANSP);
+    make_scrim(p,118,90,LV_OPA_TRANSP,LV_OPA_90);
+    lv_obj_t *solid=box(p,0,208,VIEW_WIDTH,112,0x060e16);
+    lv_obj_set_style_bg_opa(solid,LV_OPA_90,0);
+
+    s.detail_meta=text(p,14,10,160,0xcceee9,"");
+    lv_obj_t *tag=text(p,176,10,50,0x8ad4c7,"REEF");
+    lv_obj_set_style_text_font(tag,&lv_font_montserrat_14,0);
+    lv_obj_set_style_text_align(tag,LV_TEXT_ALIGN_RIGHT,0);
+
+    s.detail=image(p);
+    s.detail_name=text(p,15,156,210,0xffffff,"");
+    box(p,15,182,42,2,0x88d9c8);
+    s.detail_intro=text(p,15,192,210,0xd8edf1,"");
+    lv_obj_set_style_text_line_space(s.detail_intro,1,0);
+
+    passport_keybar(p,0,0xd4eeea,"上下 换物种   确定 重播   长上 图鉴");
     refresh_detail(now_ms);
 }
 
 static bool redraw(reef_page_t page,int64_t now_ms,bool arrival) {
     if(!bsp_lvgl_lock(1000)) return false;
     lv_obj_t *old=lv_screen_active();
-    s.screen=box(NULL,0,0,VIEW_WIDTH,VIEW_HEIGHT,0x0a202d);
+    s.screen=box(NULL,0,0,VIEW_WIDTH,VIEW_HEIGHT,0x0d161f);
     s.page=page;
     s.fast_turn_at=0;
     if(page==REEF_VIEW) make_view(now_ms,arrival);
@@ -739,10 +787,21 @@ static void paint_marker(int64_t now_ms) {
         shown=(selected||early) && point.x>=10 && point.x<=VIEW_WIDTH-10 &&
               point.y>=REEF_WATER_TOP && point.y<REEF_WATER_BOTTOM;
         if(shown) {
-            int radius=selected?limit(width/2+4,9,22):10;
-            lv_obj_set_size(s.marker,2*radius,2*radius);
+            int radius=selected?limit(width/2+6,12,24):12;
+            int size=2*radius;
+            int tick=7;
+            lv_obj_set_size(s.marker,size,size);
             lv_obj_set_pos(s.marker,point.x-radius,point.y-radius);
-            lv_obj_set_style_opa(s.marker,selected?LV_OPA_80:LV_OPA_40,0);
+            lv_obj_set_style_opa(s.marker,selected?LV_OPA_90:LV_OPA_40,0);
+            /* 4-corner L-tick reticle (2 bars per corner) */
+            lv_obj_set_pos(s.reticle[0],0,0);          lv_obj_set_size(s.reticle[0],tick,2);
+            lv_obj_set_pos(s.reticle[1],0,0);          lv_obj_set_size(s.reticle[1],2,tick);
+            lv_obj_set_pos(s.reticle[2],size-tick,0);  lv_obj_set_size(s.reticle[2],tick,2);
+            lv_obj_set_pos(s.reticle[3],size-2,0);     lv_obj_set_size(s.reticle[3],2,tick);
+            lv_obj_set_pos(s.reticle[4],0,size-2);     lv_obj_set_size(s.reticle[4],tick,2);
+            lv_obj_set_pos(s.reticle[5],0,size-tick);  lv_obj_set_size(s.reticle[5],2,tick);
+            lv_obj_set_pos(s.reticle[6],size-tick,size-2); lv_obj_set_size(s.reticle[6],tick,2);
+            lv_obj_set_pos(s.reticle[7],size-2,size-tick); lv_obj_set_size(s.reticle[7],2,tick);
         }
     }
     visible(s.marker,shown);
@@ -811,7 +870,7 @@ void reef_app_tick(int64_t now_ms) {
             if(frame->header.w*scale/256>186) scale=186*256/frame->header.w;
             if(frame->header.h*scale/256>98) scale=98*256/frame->header.h;
             lv_image_set_scale(s.detail,scale);
-            lv_obj_set_pos(s.detail,120-frame->header.w*scale/512,101-frame->header.h*scale/512);
+            lv_obj_set_pos(s.detail,120-frame->header.w*scale/512,92-frame->header.h*scale/512);
         }
     } else if(s.page==REEF_CATALOGUE && s.fast_turn_at && now_ms>=s.fast_turn_at) {
         turn_catalogue_page(now_ms);
@@ -876,13 +935,13 @@ bool reef_app_key(bsp_btn_t button,bsp_btn_ev_t event,int64_t now_ms) {
         if(slot!=REEF_NONE) {
             target(slot,now_ms);
             begin_move(true,false,now_ms);
-            lv_label_set_text(s.scale,"近看");
+            lv_label_set_text(s.scale,"2.0x");
             s.scale_until=now_ms+1700;
         }
     } else if(button==BSP_BTN_DOWN && s.near) {
         begin_move(false,false,now_ms);
         s.mark_until=now_ms+1400;
-        lv_label_set_text(s.scale,"远看");
+        lv_label_set_text(s.scale,"1.0x");
         s.scale_until=now_ms+1700;
     } else if(button==BSP_BTN_OK) {
         uint8_t slot=next_target(now_ms);
