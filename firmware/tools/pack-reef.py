@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Pack the approved RGBA atlas PNGs into aligned LVGL data in flash; requires ffmpeg."""
+import argparse
+import json
+import re
+import struct
+import subprocess
+from pathlib import Path
+
+parser = argparse.ArgumentParser()
+parser.add_argument('library', type=Path)
+parser.add_argument('catalogue', type=Path)
+parser.add_argument('output', type=Path)
+args = parser.parse_args()
+manifest = json.loads((args.library/'manifest.json').read_text())
+catalogue = args.catalogue.read_text()
+habitats = ['tropical-reef', 'temperate-rocky', 'open-ocean', 'surface-margin', 'deep-midwater', 'deep-seafloor']
+intros = [
+    '它常住在热带浅礁的海葵旁。遇到危险时，海葵能为它提供庇护。',
+    '它生活在澳大利亚南部的凉水里。身上的叶片帮它藏进海藻。',
+    '它在印度尼西亚邦盖群岛附近的浅水生活。育幼时，雄鱼会护着鱼卵。',
+    '银亮的鱼常成群巡游。整群一起转弯时，水里会掠过一片银光。',
+    '它常在开阔海域活动。高背鳍和臀鳍协同摆动，能主动游动和下潜。',
+    '它在热带外海和近岸水域滤食。皮肤上的斑纹有助于分辨个体。',
+    '它生活在温暖的海域。头部前缘有起伏，这是识别它的线索。',
+    '它在温暖外海靠胸鳍振荡前进。头旁两片头鳍把含有食物的水导向嘴边。',
+    '它在北太平洋中层水域缓慢悬停。透明头罩里的管状眼能转动。',
+    '图中是成年雌鱼。它独自在暗水活动，吻部的诱饵把猎物引到嘴边。',
+    '它会在不同海域之间迁徙。水里的食物包括磷虾和小鱼。',
+    '它会潜入深水觅食。即使在最深处，也需要回到海面换气。',
+    '它会在沿岸或外海捕食鱼类。尾鳍上下摆动，需要到海面呼吸。',
+    '成年绿海龟常在浅水海草床活动。鳍肢划动后，它会轻轻滑行。',
+    '它能够深潜，也会长距离迁徙。旅途中会取食水母等胶质动物。',
+    '它在暖水岛礁下觅食。入水靠扁尾游动，上岸后会休息。',
+    '它常躲在冷水岩礁的缝隙里。腕足贴着底面移动，也能变色伪装。',
+    '它生活在东太平洋。夜间常到较浅的水层活动，白天往往下潜。',
+    '它常在含氧很低的深水生活。细丝能收集缓缓下沉的食物碎屑。',
+    '它住在较深的热带礁坡。壳内的气室帮它调节浮力，也会喷流移动。',
+    '它白天常藏在浅海的沙里。夜里出游时，腹侧微光能帮它伪装。',
+    '它常在沙泥底附近游动。两侧的鳍会起伏，体色也能随环境改变。',
+    '它在冷水中用翼足轻拍前进。虽然像水母，其实是没有壳的海螺。',
+    '它倒悬在海面下，跟着水流漂移。蓝色的腹面朝向天空。',
+    '它常见于东北太平洋沿岸。伞部的收缩带动身体，触手随后飘动。',
+    '它用栉板上的纤毛游动。观察灯照过来时，栉板可能折出彩色光泽。',
+    '深水中曾记录到它的身影。四条带状口腕会随伞部缓慢飘动。',
+    '它在西北太平洋的深处海底活动。细长的步足把身体高高撑起。',
+    '它常在热带礁区的洞口探头。显眼的眼柄和捕捉附肢都长在前部。',
+    '它用腕下的管足贴住礁石爬行。移动很慢，常见的是五条细长腕。',
+]
+binary = bytearray()
+definitions = []
+symbol = 'reef_images_bin_start'
+
+
+def pixels(path, width, height):
+    result = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(path), '-frames:v', '1',
+                             '-f', 'rawvideo', '-pix_fmt', 'rgba', 'pipe:1'],
+                            stdout=subprocess.PIPE, check=True).stdout
+    if len(result) != width*height*4:
+        raise ValueError(f'{path}: image dimensions differ from manifest')
+    return result
+
+
+def descriptor(name, width, height, data, color, bpp, stride=None):
+    binary.extend(b'\x00' * (-len(binary) % 4))
+    offset = len(binary)
+    binary.extend(data)
+    return (
+        f'{{.header={{.magic=LV_IMAGE_HEADER_MAGIC,.cf={color},.w={width},.h={height},'
+        f'.stride={stride or width*bpp}}},.data_size={len(data)},.data={symbol}+{offset}}}')
+
+
+def argb(rgba):
+    image = bytearray(rgba)
+    image[0::4], image[2::4] = image[2::4], image[0::4]
+    return image
+
+
+def rgb565(rgba):
+    return b''.join(struct.pack('<H', ((r>>3)<<11)|((g>>2)<<5)|(b>>3))
+                    for r,g,b in zip(rgba[0::4],rgba[1::4],rgba[2::4]))
+
+
+def light_mask(key, rgba, w, h):
+    # Only opacity is sampled from the source. Hue is supplied at render time.
+    # Expand to device pixels here to avoid resampling a translucent RGB image.
+    width, height = w*2, h*2
+    rows = []
+    for y in range(height):
+        row = bytearray()
+        for x in range(width):
+            alpha = rgba[((y//2)*w+x//2)*4+3]
+            fade = min(x,width-1-x,height-1-y,12)
+            row.append((alpha*fade+6)//12)
+        rows.append(row)
+    points = [(x,y) for y,row in enumerate(rows) for x,alpha in enumerate(row) if alpha]
+    if not points:
+        raise ValueError(f'{key}: empty light mask')
+    x0,y0 = min(x for x,y in points),min(y for x,y in points)
+    x1,y1 = max(x for x,y in points)+1,max(y for x,y in points)+1
+    width,height = x1-x0,y1-y0
+    stride = (width+3)&~3
+    cropped = b''.join(bytes(rows[y][x0:x1]).ljust(stride,b'\x00') for y in range(y0,y1))
+    image = descriptor(key,width,height,cropped,'LV_COLOR_FORMAT_A8',1,stride)
+    return f'{{.image={image},.x={x0},.y={y0}}}'
+
+
+species_defs = []
+for i, animal in enumerate(manifest['animals']):
+    if animal['id'] != i+1 or len(animal['output_boxes'])!=6 or len(animal['durations_ms'])!=6:
+        raise ValueError('Manifest IDs and six-frame layouts must be stable')
+    if not re.search(rf'^### {i+1:02d} · {re.escape(animal["name"])}', catalogue,re.M):
+        raise ValueError(f'{animal["name"]}: no catalogue entry')
+    w,h = animal['cell']
+    atlas = pixels(args.library/animal['sprite'],w*3,h*2)
+    boxes = animal['output_boxes']
+    x0,y0 = min(b['x'] for b in boxes),min(b['y'] for b in boxes)
+    x1,y1 = max(b['x']+b['w'] for b in boxes),max(b['y']+b['h'] for b in boxes)
+    frames, mirrors = [], []
+    width, height = x1-x0, y1-y0
+    # Directional atlases need a mirrored set because LVGL image zoom is unsigned.
+    directional = i < 22 or i in (27,28)
+    for frame in range(6):
+        x,y = x0+frame%3*w,y0+frame//3*h
+        rows = [atlas[(row*w*3+x)*4:(row*w*3+x+width)*4] for row in range(y,y+height)]
+        frames.append(descriptor('sprite',width,height,argb(b''.join(rows)),'LV_COLOR_FORMAT_ARGB8888',4))
+        if directional:
+            flipped = b''.join(b''.join(row[k:k+4] for k in range(len(row)-4,-1,-4)) for row in rows)
+            mirrors.append(descriptor('mirror',width,height,argb(flipped),'LV_COLOR_FORMAT_ARGB8888',4))
+    frame_name = f'frames_{i+1:02d}'
+    mirror_name = f'mirror_{i+1:02d}' if directional else 'NULL'
+    definitions.append(f'static const lv_image_dsc_t {frame_name}[6] = {{\n    '+',\n    '.join(frames)+'\n};')
+    if directional:
+        definitions.append(f'static const lv_image_dsc_t {mirror_name}[6] = {{\n    '+',\n    '.join(mirrors)+'\n};')
+    # Tiny alpha-only silhouettes are cheaper to draw than tinted ARGB atlases.
+    mask_name = f'silhouette_{i+1:02d}'
+    shrink = max(1, (max(width,height)+33)//34)
+    sw, sh = (width+shrink-1)//shrink, (height+shrink-1)//shrink
+    stride = (sw+3)&~3
+    source = atlas
+    rows = [bytes(max(source[(by*w*3+bx)*4+3]
+                      for by in range(y0+sy*shrink,min(y1,y0+(sy+1)*shrink))
+                      for bx in range(x0+sx*shrink,min(x1,x0+(sx+1)*shrink)))
+                  for sx in range(sw)) for sy in range(sh)]
+    masks = []
+    for reverse in range(2 if directional else 1):
+        data = b''.join((row[::-1] if reverse else row).ljust(stride,b'\x00') for row in rows)
+        masks.append(descriptor(mask_name,sw,sh,data,'LV_COLOR_FORMAT_A8',1,stride))
+    definitions.append(f'static const lv_image_dsc_t {mask_name}[] = {{'+', '.join(masks)+'};')
+    string = lambda s: json.dumps(s,ensure_ascii=False)
+    duration = ', '.join(map(str,animal['durations_ms']))
+    first = boxes[0]
+    thumb = ','.join(map(str,(first['x']-x0,first['y']-y0,first['w'],first['h'])))
+    species_defs.append(f'    {{{string(animal["name"])}, {string(intros[i])}, '
+                        f'{frame_name}, {mirror_name}, {mask_name}, {{{duration}}}, {animal["scale"]}, {str(animal["bottom"]).lower()}, {{{thumb}}}}}')
+
+envs = {entry['id']:entry for entry in manifest['environments']}
+bg, lights = [], []
+for key in habitats + ['daylight-mask','observation-mask']:
+    entry = envs[key]
+    w,h = entry['output_px']
+    rgba = pixels(args.library/entry['path'],w,h)
+    if entry['type']=='base':
+        bg.append(descriptor(key,w,h,rgb565(rgba),'LV_COLOR_FORMAT_RGB565',2))
+    else:
+        lights.append(light_mask(key,rgba,w,h))
+args.output.mkdir(exist_ok=True,parents=True)
+(args.output/'reef_images.bin').write_bytes(binary)
+(args.output/'reef_assets.c').write_text(
+    '/* Generated by tools/pack-reef.py from asset library v2.3. */\n#include "reef_assets.h"\n'
+    f'extern const uint8_t {symbol}[] asm("_binary_reef_images_bin_start");\n\n'
+    +'\n\n'.join(definitions)+'\n\n'
+    +'const reef_species_asset_t reef_species[REEF_SPECIES] = {\n'+',\n'.join(species_defs)+'\n};\n'
+    +'const lv_image_dsc_t reef_backgrounds[REEF_HABITATS] = {\n    '+',\n    '.join(bg)+'\n};\n'
+    +'const reef_light_asset_t reef_lights[2] = {\n    '+',\n    '.join(lights)+'\n};\n',
+    encoding='utf-8')
+print(f'Packed {len(species_defs)} species, 8 layers, {len(binary):,} bytes')

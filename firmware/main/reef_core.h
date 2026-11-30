@@ -1,0 +1,70 @@
+#pragma once
+
+#include <stdbool.h>
+#include <stdint.h>
+
+enum { REEF_HABITATS = 6, REEF_SPECIES = 30, REEF_SLOTS = 3, REEF_NONE = 255 };
+enum { REEF_AWAY_SEC = 180, REEF_HABITAT_SEC = 1800, REEF_DISCOVERY_MS = 2000 };
+typedef enum { REEF_VIEW, REEF_CATALOGUE, REEF_DETAIL } reef_page_t;
+typedef enum { REEF_RESUME, REEF_REFRESH, REEF_FIRST, REEF_ROTATE } reef_arrival_t;
+
+typedef struct {
+    uint32_t discovered;
+    uint32_t entered_at;
+    uint32_t left_at;
+    uint8_t habitat;
+    uint8_t bag;
+    uint8_t region;
+    uint8_t reserved;
+} reef_saved_t;
+
+typedef struct {
+    reef_saved_t saved;
+    int64_t entered_ms;
+    int64_t left_ms;
+    bool entered_this_boot;
+    bool left_this_boot;
+} reef_window_t;
+
+void reef_window_init(reef_window_t *window, const reef_saved_t *saved);
+reef_arrival_t reef_window_open(reef_window_t *window, int64_t now_ms,
+                               uint32_t epoch, uint32_t random);
+void reef_window_close(reef_window_t *window, int64_t now_ms, uint32_t epoch);
+uint16_t reef_game_minute(unsigned local_minutes);
+uint32_t reef_region_species(unsigned habitat, unsigned region);
+uint8_t reef_choose_species(uint32_t eligible, uint32_t discovered, uint32_t recent,
+                            unsigned minute, uint32_t random);
+uint8_t reef_next_discovered(uint32_t mask, unsigned current, int direction);
+unsigned reef_seen_count(uint32_t mask);
+
+enum { REEF_W = 240, REEF_WATER_TOP = 34, REEF_WATER_BOTTOM = 272,
+       REEF_CENTER_X = REEF_W / 2, REEF_CENTER_Y = 151,
+       REEF_FAR = 256, REEF_MAX_GROUP = 16 };
+
+typedef struct {
+    uint16_t travel;
+    uint8_t speed, sway, waves;
+    bool turn, leftward, home;
+} reef_swim_t;
+
+typedef struct {
+    int x, y;
+    bool leftward;
+} reef_position_t;
+
+typedef struct {
+    int dx, dy;
+    unsigned size, frame_rate;
+} reef_member_t;
+
+typedef struct { int x, y, zoom; } reef_camera_t;
+
+typedef enum { REEF_SOLO, REEF_HOME, REEF_SCHOOL, REEF_PATCH, REEF_DRIFT, REEF_CALF } reef_group_t;
+reef_group_t reef_group_mode(unsigned species);
+unsigned reef_group_count(unsigned species, unsigned minute, uint32_t random);
+reef_swim_t reef_swim(unsigned species, uint32_t seed, unsigned travel);
+reef_position_t reef_swim_position(reef_swim_t swim, unsigned progress, int height);
+reef_member_t reef_group_member(unsigned species, unsigned member, uint32_t seed, unsigned age_ms);
+int reef_near_zoom(int width, int height);
+reef_camera_t reef_camera_blend(reef_camera_t from, reef_camera_t to, unsigned progress);
+reef_position_t reef_project(reef_camera_t camera, reef_position_t position, unsigned depth);

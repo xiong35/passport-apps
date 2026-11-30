@@ -1,0 +1,855 @@
+#include "reef_app.h"
+
+#include "bsp_display.h"
+#include "esp_log.h"
+#include "esp_random.h"
+#include "nvs.h"
+#include "nvs_flash.h"
+#include "reef_assets.h"
+#include "passport_footer.h"
+#include "passport_geometry.h"
+#include <stdio.h>
+#include <time.h>
+
+LV_FONT_DECLARE(passport_cjk_16);
+
+enum { VIEW_WIDTH=REEF_W, VIEW_HEIGHT=320, NO_CLOCK=1440, GRID_COUNT=9, GRID_W=64, GRID_H=54,
+       FOREGROUND_COUNT=REEF_MAX_GROUP+6, SILHOUETTE_COUNT=4 };
+typedef struct {
+    uint8_t species, count;
+    uint32_t seed, stay_ms;
+    int64_t born_ms;
+    int height;
+    reef_swim_t swim;
+} visitor_t;
+typedef struct {
+    uint8_t species;
+    int64_t born_ms;
+    unsigned stay_ms, size;
+    int height;
+    reef_swim_t swim;
+} silhouette_t;
+typedef struct { uint8_t r,g,b,opacity,sun; } reef_tone_t;
+
+static const char *const names[] = {
+    "热带浅礁", "温带岩礁", "外海上层", "海面与浅水", "深水中层", "深海海底"
+};
+static const reef_camera_t far_camera={REEF_CENTER_X,REEF_CENTER_Y,REEF_FAR};
+static const char *const phase_names[] = {"深夜", "清晨", "白天", "黄昏"};
+static const reef_tone_t daytones[] = {
+    {5,13,44,159,26}, {78,63,134,88,102}, {0,0,0,0,255}, {130,58,107,96,102},
+};
+
+static struct {
+    reef_window_t window;
+    nvs_handle_t storage;
+    bool loaded, writable, active, sleeping;
+    reef_page_t page;
+    uint8_t selected, focus, order[REEF_SLOTS], order_count;
+    bool recorded_focus, near, via_wide;
+    int64_t live_ms, last_ms, next_visitor, focused_at, visible_since;
+    int64_t stamp_until, mark_until, message_until, scale_until, last_light;
+    int64_t move_started, order_until;
+    unsigned move_ms;
+    uint32_t recent[2];
+    reef_camera_t camera, camera_from;
+    visitor_t visitors[REEF_SLOTS];
+    silhouette_t silhouettes[SILHOUETTE_COUNT];
+    lv_obj_t *screen, *background, *light, *light_clip;
+    lv_obj_t *sprite[FOREGROUND_COUNT], *shadow[SILHOUETTE_COUNT], *marker, *stamp, *caption, *scale, *detail;
+    lv_obj_t *cell[GRID_COUNT], *thumb[GRID_COUNT], *grid_name, *detail_name, *detail_intro;
+    uint8_t grid_start, grid_selected;
+    reef_tone_t drawn_tone;
+    int light_x,light_opacity;
+} s;
+
+static uint32_t epoch(void) {
+    time_t current = time(NULL);
+    return current >= 1700000000LL && (uint64_t)current <= UINT32_MAX ? (uint32_t)current : 0;
+}
+
+static unsigned game_time(void) {
+    time_t now = epoch();
+    struct tm local;
+    if (!now || !localtime_r(&now,&local)) return NO_CLOCK;
+    return reef_game_minute(local.tm_hour*60u+local.tm_min)+(local.tm_sec>=30);
+}
+
+static unsigned phase(unsigned minute) {
+    if (minute < 300 || minute >= 1140) return 0;
+    if (minute < 420) return 1;
+    if (minute < 1020) return 2;
+    return 3;
+}
+
+static uint8_t mix(uint8_t a, uint8_t b, unsigned n, unsigned den) {
+    return (uint8_t)((a*(den-n)+b*n+den/2)/den);
+}
+
+static reef_tone_t tone(unsigned minute, unsigned habitat) {
+    if (habitat>=4) return daytones[2];
+    if (minute==NO_CLOCK) return (reef_tone_t){7,19,57,85,102};
+    static const unsigned times[] = {0,240,360,480,960,1080,1200,1440};
+    static const unsigned ids[] = {0,0,1,2,2,3,0,0};
+    for(unsigned i=1;i<sizeof(times)/sizeof(times[0]);i++) {
+        if(minute>=times[i]) continue;
+        const reef_tone_t a=daytones[ids[i-1]], b=daytones[ids[i]];
+        unsigned n=minute-times[i-1],d=times[i]-times[i-1];
+        return (reef_tone_t){mix(a.r,b.r,n,d),mix(a.g,b.g,n,d),mix(a.b,b.b,n,d),
+                             mix(a.opacity,b.opacity,n,d),mix(a.sun,b.sun,n,d)};
+    }
+    return daytones[0];
+}
+
+static bool save(void) {
+    return s.writable &&
+        nvs_set_blob(s.storage,"observation_v1",&s.window.saved,sizeof(s.window.saved))==ESP_OK &&
+        nvs_commit(s.storage)==ESP_OK;
+}
+
+static void load(void) {
+    if (s.loaded) return;
+    s.loaded=true;
+    s.writable=nvs_flash_init()==ESP_OK &&
+        nvs_open("passport_reef",NVS_READWRITE,&s.storage)==ESP_OK;
+    reef_saved_t stored={0};
+    size_t size=sizeof(stored);
+    bool found=s.writable &&
+        nvs_get_blob(s.storage,"observation_v1",&stored,&size)==ESP_OK && size==sizeof(stored);
+    reef_window_init(&s.window,found?&stored:NULL);
+}
+
+static void visible(lv_obj_t *object, bool on) {
+    if(on) lv_obj_remove_flag(object,LV_OBJ_FLAG_HIDDEN);
+    else lv_obj_add_flag(object,LV_OBJ_FLAG_HIDDEN);
+}
+
+static lv_obj_t *box(lv_obj_t *parent,int x,int y,int w,int h,uint32_t color) {
+    lv_obj_t *o=lv_obj_create(parent);
+    lv_obj_remove_style_all(o);
+    lv_obj_set_pos(o,x,y);
+    lv_obj_set_size(o,w,h);
+    lv_obj_set_style_bg_color(o,lv_color_hex(color),0);
+    lv_obj_set_style_bg_opa(o,LV_OPA_COVER,0);
+    lv_obj_remove_flag(o,LV_OBJ_FLAG_SCROLLABLE);
+    return o;
+}
+
+static lv_obj_t *text(lv_obj_t *parent,int x,int y,int w,uint32_t color,const char *content) {
+    lv_obj_t *o=lv_label_create(parent);
+    lv_obj_set_pos(o,x,y);
+    lv_obj_set_width(o,w);
+    lv_obj_set_style_text_font(o,&passport_cjk_16,0);
+    lv_obj_set_style_text_color(o,lv_color_hex(color),0);
+    lv_obj_set_style_text_line_space(o,-7,0);
+    lv_label_set_text(o,content);
+    return o;
+}
+
+static lv_obj_t *image(lv_obj_t *parent) {
+    lv_obj_t *o=lv_image_create(parent);
+    lv_image_set_pivot(o,0,0);
+    lv_image_set_antialias(o,false);
+    return o;
+}
+
+static int limit(int value,int low,int high) {
+    return value<low?low:value>high?high:value;
+}
+
+static int abs_distance(int value) {
+    return value<0?-value:value;
+}
+
+static bool is_large(unsigned id) {
+    return reef_species[id].frames[0].header.w*reef_species[id].scale>=120 ||
+           reef_species[id].frames[0].header.h*reef_species[id].scale>=96;
+}
+
+static void spawn(unsigned slot,unsigned id,bool initial,unsigned room) {
+    const reef_species_asset_t *a=&reef_species[id];
+    uint32_t seed=esp_random();
+    unsigned count=reef_group_count(id,game_time(),esp_random());
+    if(count>room) count=room;
+    int width=a->frames[0].header.w*a->scale;
+    int height=a->frames[0].header.h*a->scale;
+    unsigned padding=count>1?(is_large(id)?82:68):12;
+    reef_swim_t swim=reef_swim(id,seed,VIEW_WIDTH+width+2*padding);
+    if(count>1) {
+        /* Keep schools cohesive and away from the bezel on their largest bends. */
+        swim.sway=swim.sway*2/3;
+    }
+    int margin=height/2+swim.sway+(count>1?36:0);
+    int water_top=s.window.saved.habitat==3?82:REEF_WATER_TOP;
+    int low=water_top+margin, high=REEF_WATER_BOTTOM-margin;
+    int y=low<high?low+(seed>>12)%(high-low+1):(water_top+REEF_WATER_BOTTOM)/2;
+    if(a->bottom) y=REEF_WATER_BOTTOM-margin-3;
+    if(id==23) y=83;
+    unsigned stay=(unsigned)swim.travel*1000/swim.speed;
+    if(s.order_count) s.order_until=0;
+    s.visitors[slot]=(visitor_t){id,count,seed,stay,s.live_ms-(initial?stay/3:0),y,swim};
+    s.recent[1]=s.recent[0];
+    s.recent[0]=UINT32_C(1)<<id;
+}
+
+static void spawn_silhouette(unsigned slot,uint32_t pool,bool initial) {
+    uint32_t seed=esp_random();
+    uint8_t id=reef_choose_species(pool,0,0,game_time(),seed);
+    if(id==REEF_NONE) return;
+    const reef_species_asset_t *a=&reef_species[id];
+    reef_swim_t swim=reef_swim(id,esp_random(),VIEW_WIDTH+120);
+    swim.turn=false;
+    swim.home=false;
+    unsigned stay=(uint32_t)swim.travel*2400/swim.speed;
+    if(stay>145000) stay=145000;
+    int top=s.window.saved.habitat==3?99:63;
+    int height=a->bottom?246:top+(int)(seed%112);
+    if(id==23) height=86;
+    unsigned size=a->scale>1 || is_large(id)?220+seed%161:78+seed%87;
+    s.silhouettes[slot]=(silhouette_t){id,s.live_ms-(initial?(int64_t)stay*(slot+1)/5:0),
+                                       stay,size,height,swim};
+}
+
+static uint32_t visitor_pool(void) {
+    return reef_region_species(s.window.saved.habitat,s.window.saved.region);
+}
+
+static void reset_visitors(bool first) {
+    for(unsigned i=0;i<REEF_SLOTS;i++) s.visitors[i].species=REEF_NONE;
+    s.focus=REEF_NONE;
+    s.near=false;
+    s.move_ms=0;
+    s.order_count=0;
+    s.visible_since=-1;
+    s.camera=far_camera;
+    s.mark_until=0;
+    s.message_until=0;
+    s.scale_until=0;
+    s.recent[0]=s.recent[1]=0;
+    uint32_t pool=visitor_pool();
+    uint8_t id=first?0:reef_choose_species(pool,s.window.saved.discovered,0,game_time(),esp_random());
+    if(id!=REEF_NONE) spawn(0,id,true,FOREGROUND_COUNT);
+    for(unsigned i=0;i<SILHOUETTE_COUNT;i++) spawn_silhouette(i,pool,true);
+    s.next_visitor=s.live_ms+13000;
+}
+
+static void update_visitors(void) {
+    uint32_t active=0;
+    bool large=false;
+    unsigned free_slot=REEF_SLOTS, used=0;
+    for(unsigned i=0;i<REEF_SLOTS;i++) {
+        visitor_t *v=&s.visitors[i];
+        if(v->species!=REEF_NONE && s.live_ms-v->born_ms>=v->stay_ms) v->species=REEF_NONE;
+        if(v->species==REEF_NONE) {
+            if(free_slot==REEF_SLOTS) free_slot=i;
+            continue;
+        }
+        active|=UINT32_C(1)<<v->species;
+        large|=is_large(v->species);
+        used+=v->count;
+    }
+    if(s.live_ms<s.next_visitor || free_slot==REEF_SLOTS || used==FOREGROUND_COUNT) return;
+    uint32_t pool=visitor_pool()&~active;
+    if(large) for(unsigned id=0;id<REEF_SPECIES;id++) if(is_large(id)) pool&=~(UINT32_C(1)<<id);
+    uint8_t next=reef_choose_species(pool,s.window.saved.discovered,s.recent[0]|s.recent[1],
+                                    game_time(),esp_random());
+    if(next!=REEF_NONE) spawn(free_slot,next,active==0,FOREGROUND_COUNT-used);
+    s.next_visitor=s.live_ms+(active?15000+esp_random()%13001:3000);
+}
+
+static unsigned frame_cycle(const reef_species_asset_t *a) {
+    unsigned cycle=0;
+    for(unsigned i=0;i<6;i++) cycle+=a->duration[i];
+    return cycle;
+}
+
+static unsigned current_frame(const reef_species_asset_t *a,unsigned step) {
+    for(unsigned i=0;i<6;i++) {
+        if(step<a->duration[i]) return i;
+        step-=a->duration[i];
+    }
+    return 0;
+}
+
+static reef_position_t location(unsigned slot) {
+    const visitor_t *v=&s.visitors[slot];
+    unsigned progress=(unsigned)((s.live_ms-v->born_ms)*1024/v->stay_ms);
+    return reef_swim_position(v->swim,progress,v->height);
+}
+
+static bool eligible(unsigned slot) {
+    if(slot>=REEF_SLOTS || s.visitors[slot].species==REEF_NONE) return false;
+    reef_position_t point=location(slot);
+    return point.x>=9 && point.x<=VIEW_WIDTH-9;
+}
+
+static uint8_t hint_slot(void) {
+    for(unsigned i=0;i<REEF_SLOTS;i++) {
+        const visitor_t *v=&s.visitors[i];
+        if(!eligible(i) || reef_species[v->species].frames[0].header.w>24) continue;
+        if(!(s.window.saved.discovered&(UINT32_C(1)<<v->species))) return i;
+    }
+    return REEF_NONE;
+}
+
+static uint8_t central_target(void) {
+    uint8_t slot=REEF_NONE;
+    int distance=VIEW_WIDTH+VIEW_HEIGHT;
+    for(unsigned i=0;i<REEF_SLOTS;i++) {
+        if(!eligible(i)) continue;
+        reef_position_t point=location(i);
+        int d=abs_distance(point.x-REEF_CENTER_X)+abs_distance(point.y-REEF_CENTER_Y);
+        if(d<distance) {
+            slot=i;
+            distance=d;
+        }
+    }
+    return slot;
+}
+
+static uint8_t next_target(int64_t now_ms) {
+    if(now_ms>=s.order_until || !s.order_count) {
+        s.order_count=0;
+        for(unsigned i=0;i<REEF_SLOTS;i++) {
+            if(!eligible(i)) continue;
+            int x=location(i).x;
+            unsigned index=s.order_count++;
+            while(index && location(s.order[index-1]).x>x) {
+                s.order[index]=s.order[index-1];
+                index--;
+            }
+            s.order[index]=i;
+        }
+    }
+    s.order_until=now_ms+4200;
+    if(!s.order_count) return REEF_NONE;
+    unsigned start=0;
+    while(start<s.order_count && s.order[start]!=s.focus) start++;
+    unsigned next=start<s.order_count?start+1:0;
+    for(unsigned i=0;i<s.order_count;i++) {
+        uint8_t candidate=s.order[(next+i)%s.order_count];
+        if(candidate!=s.focus && eligible(candidate)) return candidate;
+    }
+    uint8_t newcomer=REEF_NONE;
+    int leftmost=VIEW_WIDTH;
+    for(unsigned i=0;i<REEF_SLOTS;i++) {
+        if(i==s.focus || !eligible(i)) continue;
+        int x=location(i).x;
+        if(x<leftmost) {
+            leftmost=x;
+            newcomer=i;
+        }
+    }
+    if(newcomer!=REEF_NONE) {
+        s.order_count=0;
+        return newcomer;
+    }
+    return eligible(s.focus)?s.focus:REEF_NONE;
+}
+
+static void begin_move(bool near,bool via_wide,int64_t now_ms) {
+    s.near=near;
+    s.via_wide=via_wide;
+    s.camera_from=s.camera;
+    s.move_started=now_ms;
+    s.move_ms=via_wide?800:480;
+}
+
+static void target(unsigned slot,int64_t now_ms) {
+    if(s.focus!=slot) {
+        s.focus=slot;
+        s.visible_since=-1;
+        unsigned species=s.visitors[slot].species;
+        s.recorded_focus=(s.window.saved.discovered&(UINT32_C(1)<<species))!=0;
+        lv_label_set_text(s.caption,reef_species[species].name);
+    }
+    s.mark_until=now_ms+1600;
+    s.message_until=now_ms+2400;
+}
+
+static int follow_axis(int old,int goal,int slack,int max_step) {
+    int error=goal-old;
+    if(abs_distance(error)<=slack) return old;
+    int step=(error+(error>0?-slack:slack))/3;
+    if(!step) step=error>0?1:-1;
+    return old+limit(step,-max_step,max_step);
+}
+
+static void update_camera(int64_t now_ms) {
+    reef_camera_t goal=far_camera;
+    if(s.near && s.focus!=REEF_NONE) {
+        const reef_species_asset_t *a=&reef_species[s.visitors[s.focus].species];
+        reef_position_t point=location(s.focus);
+        goal=(reef_camera_t){point.x,point.y,reef_near_zoom(a->frames[0].header.w*a->scale,
+                                                           a->frames[0].header.h*a->scale)};
+    }
+    if(s.move_ms) {
+        unsigned elapsed=(unsigned)(now_ms-s.move_started);
+        if(elapsed>=s.move_ms) {
+            s.camera=goal;
+            s.move_ms=0;
+        } else if(s.via_wide) {
+            /* Distant target swaps travel through a wider halfway view. */
+            reef_camera_t wide={(s.camera_from.x+goal.x)/2,(s.camera_from.y+goal.y)/2,
+                                REEF_FAR+24};
+            unsigned half=s.move_ms/2;
+            s.camera=elapsed<half?reef_camera_blend(s.camera_from,wide,elapsed*1024/half):
+                reef_camera_blend(wide,goal,(elapsed-half)*1024/half);
+        } else s.camera=reef_camera_blend(s.camera_from,goal,elapsed*1024/s.move_ms);
+    } else if(s.near) {
+        s.camera.x=follow_axis(s.camera.x,goal.x,18,4);
+        s.camera.y=follow_axis(s.camera.y,goal.y,14,4);
+    }
+}
+
+static void show_stamp(int64_t now_ms) {
+    unsigned minute=game_time();
+    if(minute==NO_CLOCK) lv_label_set_text_fmt(s.stamp,"%s\n时间待校准",names[s.window.saved.habitat]);
+    else lv_label_set_text_fmt(s.stamp,"%s\n游戏时间 %02u:%02u  %s",names[s.window.saved.habitat],
+                               minute/60,minute%60,phase_names[phase(minute)]);
+    s.stamp_until=now_ms+3000;
+}
+
+static void make_view(int64_t now_ms,bool arrival) {
+    lv_obj_t *p=s.screen;
+    s.background=image(p);
+    lv_image_set_src(s.background,&reef_backgrounds[s.window.saved.habitat]);
+    lv_image_set_scale(s.background,512);
+    bool surface=s.window.saved.habitat==3;
+    s.light_clip=box(p,0,surface?80:0,VIEW_WIDTH,surface?240:VIEW_HEIGHT,0);
+    lv_obj_set_style_bg_opa(s.light_clip,LV_OPA_TRANSP,0);
+    bool deep=s.window.saved.habitat>=4;
+    const reef_light_asset_t *light=&reef_lights[deep];
+    s.light=image(s.light_clip);
+    lv_image_set_src(s.light,&light->image);
+    lv_obj_set_pos(s.light,light->x,(int)light->y-(surface?80:0));
+    lv_obj_set_style_image_recolor(s.light,lv_color_hex(deep?0x6fbad5:0xc4ecff),0);
+    lv_obj_set_style_image_recolor_opa(s.light,LV_OPA_COVER,0);
+    lv_obj_set_style_image_opa(s.light,0,0);
+    s.light_x=light->x;
+    s.light_opacity=-1;
+    static const uint32_t shadow_colors[]={0x16466a,0x183d53,0x528ba3,0x1a425c,0x376075,0x2d526a};
+    for(unsigned i=0;i<SILHOUETTE_COUNT;i++) {
+        s.shadow[i]=image(p);
+        lv_obj_set_style_image_recolor(s.shadow[i],lv_color_hex(shadow_colors[s.window.saved.habitat]),0);
+        lv_obj_set_style_image_recolor_opa(s.shadow[i],LV_OPA_COVER,0);
+        lv_obj_set_style_image_opa(s.shadow[i],(lv_opa_t)(88+i*10),0);
+    }
+    for(unsigned i=0;i<FOREGROUND_COUNT;i++) s.sprite[i]=image(p);
+    s.marker=box(p,0,0,16,16,0xabf6e5);
+    lv_obj_set_style_radius(s.marker,LV_RADIUS_CIRCLE,0);
+    lv_obj_set_style_bg_opa(s.marker,LV_OPA_TRANSP,0);
+    lv_obj_set_style_border_color(s.marker,lv_color_hex(0xabf6e5),0);
+    lv_obj_set_style_border_width(s.marker,1,0);
+    visible(s.marker,false);
+    s.stamp=text(p,24,23,192,0xe7f7f4,"");
+    s.caption=text(p,24,215,192,0xe5f4f5,"");
+    s.scale=text(p,26,28,LV_SIZE_CONTENT,0xd3f0ed,"");
+    lv_obj_set_width(s.caption,LV_SIZE_CONTENT);
+    lv_obj_set_style_max_width(s.caption,192,0);
+    for(unsigned i=0;i<3;i++) {
+        lv_obj_t *label=i==0?s.stamp:i==1?s.caption:s.scale;
+        lv_obj_set_style_bg_color(label,lv_color_hex(0x102331),0);
+        lv_obj_set_style_bg_opa(label,LV_OPA_80,0);
+        lv_obj_set_style_pad_all(label,6,0);
+        lv_obj_set_style_radius(label,5,0);
+        visible(label,false);
+    }
+    passport_footer(p,0x102331,0xd5ecef,
+                    "上近看   下远看   确定换目标   长按确定看图鉴   长按上回启动器");
+    if(arrival) show_stamp(now_ms);
+    else s.stamp_until=0;
+    s.last_light=-1000;
+}
+
+static void grid_cell_style(unsigned slot,bool selected) {
+    lv_obj_set_style_bg_color(s.cell[slot],lv_color_hex(selected?0x254d58:0x142f40),0);
+    lv_obj_set_style_outline_width(s.cell[slot],selected?1:0,0);
+}
+
+static void refresh_catalogue(void) {
+    unsigned base=s.selected-(s.selected%GRID_COUNT);
+    if(base!=s.grid_start) {
+        for(unsigned i=0;i<GRID_COUNT;i++) {
+            unsigned id=base+i;
+            visible(s.cell[i],id<REEF_SPECIES);
+            if(id>=REEF_SPECIES) continue;
+            const reef_species_asset_t *a=&reef_species[id];
+            bool known=(s.window.saved.discovered & (UINT32_C(1)<<id))!=0;
+            unsigned scale=640;
+            if(scale>50u*256/a->thumb.w) scale=50u*256/a->thumb.w;
+            if(scale>42u*256/a->thumb.h) scale=42u*256/a->thumb.h;
+            lv_obj_t *picture=s.thumb[i];
+            lv_image_set_src(picture,&a->frames[0]);
+            lv_image_set_scale(picture,scale);
+            lv_obj_set_pos(picture,passport_center_visible(GRID_W,a->thumb.x,a->thumb.w,scale),
+                           passport_center_visible(GRID_H,a->thumb.y,a->thumb.h,scale));
+            lv_obj_set_style_image_recolor_opa(picture,known?LV_OPA_TRANSP:LV_OPA_COVER,0);
+            grid_cell_style(i,false);
+        }
+        s.grid_start=base;
+        s.grid_selected=REEF_NONE;
+    }
+    if(s.grid_selected!=REEF_NONE) grid_cell_style(s.grid_selected%GRID_COUNT,false);
+    grid_cell_style(s.selected%GRID_COUNT,true);
+    s.grid_selected=s.selected;
+    bool known=(s.window.saved.discovered & (UINT32_C(1)<<s.selected))!=0;
+    lv_label_set_text(s.grid_name,known?reef_species[s.selected].name:"尚未相遇");
+}
+
+static void make_catalogue(void) {
+    lv_obj_t *p=s.screen;
+    text(p,22,20,155,0xe3f5fa,"海洋图鉴");
+    lv_obj_t *count=text(p,163,20,56,0x9edbd7,"");
+    lv_label_set_text_fmt(count,"%u / 30",reef_seen_count(s.window.saved.discovered));
+    for(unsigned i=0;i<GRID_COUNT;i++) {
+        lv_obj_t *cell=box(p,18+(i%3)*70,62+(i/3)*60,GRID_W,GRID_H,0x142f40);
+        lv_obj_set_style_radius(cell,6,0);
+        lv_obj_set_style_outline_color(cell,lv_color_hex(0x8bd4cb),0);
+        s.cell[i]=cell;
+        lv_obj_t *picture=image(cell);
+        lv_obj_set_style_image_recolor(picture,lv_color_hex(0x7095a3),0);
+        s.thumb[i]=picture;
+    }
+    s.grid_name=text(p,20,243,200,0xd2e9ed,"");
+    lv_obj_set_style_text_align(s.grid_name,LV_TEXT_ALIGN_CENTER,0);
+    s.grid_start=REEF_NONE;
+    s.grid_selected=REEF_NONE;
+    refresh_catalogue();
+    passport_footer(p,0x102331,0xc4e3e8,
+                    "上下选物种   确定看详情   长按上或确定回海洋");
+}
+
+static void refresh_detail(int64_t now_ms) {
+    const reef_species_asset_t *a=&reef_species[s.selected];
+    lv_label_set_text(s.detail_name,a->name);
+    lv_label_set_text(s.detail_intro,a->introduction);
+    s.focused_at=now_ms;
+}
+
+static void make_detail(int64_t now_ms) {
+    s.detail_name=text(s.screen,23,23,194,0xe6f3ef,"");
+    s.detail=image(s.screen);
+    box(s.screen,21,159,198,1,0x275064);
+    s.detail_intro=text(s.screen,22,169,196,0xc9e1e7,"");
+    passport_footer(s.screen,0x102331,0xc4e3e8,
+                    "上下换物种   确定重播   长按上或确定回图鉴");
+    refresh_detail(now_ms);
+}
+
+static bool redraw(reef_page_t page,int64_t now_ms,bool arrival) {
+    if(!bsp_lvgl_lock(1000)) return false;
+    lv_obj_t *old=lv_screen_active();
+    s.screen=box(NULL,0,0,VIEW_WIDTH,VIEW_HEIGHT,0x0a202d);
+    s.page=page;
+    if(page==REEF_VIEW) make_view(now_ms,arrival);
+    else if(page==REEF_CATALOGUE) make_catalogue();
+    else make_detail(now_ms);
+    lv_screen_load(s.screen);
+    if(old) lv_obj_delete(old);
+    bsp_lvgl_unlock();
+    return true;
+}
+
+bool reef_app_open(int64_t now_ms) {
+    load();
+    reef_arrival_t arrival=reef_window_open(&s.window,now_ms,epoch(),esp_random());
+    if(!s.active || arrival!=REEF_RESUME) {
+        if(!s.last_ms || arrival!=REEF_RESUME) reset_visitors(arrival==REEF_FIRST);
+    }
+    (void)save();
+    s.active=redraw(REEF_VIEW,now_ms,true);
+    s.sleeping=false;
+    s.last_ms=now_ms;
+    return s.active;
+}
+
+void reef_app_leave(int64_t now_ms) {
+    s.active=false;
+    if(!s.sleeping) {
+        reef_window_close(&s.window,now_ms,epoch());
+        (void)save();
+    }
+}
+
+void reef_app_sleep(int64_t now_ms) {
+    if(!s.active || s.sleeping) return;
+    reef_window_close(&s.window,now_ms,epoch());
+    (void)save();
+    s.sleeping=true;
+}
+
+void reef_app_wake(int64_t now_ms) {
+    if(!s.active || !s.sleeping) return;
+    reef_arrival_t arrival=reef_window_open(&s.window,now_ms,epoch(),esp_random());
+    s.last_ms=now_ms;
+    s.sleeping=false;
+    if(arrival!=REEF_RESUME) reset_visitors(arrival==REEF_FIRST);
+    (void)save();
+    (void)redraw(REEF_VIEW,now_ms,true);
+}
+
+static void update_light(int64_t now_ms) {
+    if(now_ms-s.last_light<220) return;
+    bool first=s.last_light<0;
+    s.last_light=now_ms;
+    static const uint8_t sun[]={41,56,67,70,67,56,41,26,15,11,15,26};
+    static const uint8_t deep[]={11,14,15,16,15,14,11,9,8,7,8,9};
+    static const uint8_t drift[]={6,9,11,12,11,9,6,3,1,0,1,3};
+    unsigned habitat=s.window.saved.habitat;
+    unsigned period=habitat>=4?2000:1000;
+    unsigned phase_ms=(unsigned)(now_ms%(period*12));
+    unsigned phase=phase_ms/period,next=(phase+1)%12,fraction=phase_ms%period;
+    reef_tone_t t=tone(game_time(),habitat);
+    if(first || t.r!=s.drawn_tone.r || t.g!=s.drawn_tone.g || t.b!=s.drawn_tone.b ||
+       t.opacity!=s.drawn_tone.opacity) {
+        lv_obj_set_style_image_recolor(s.background,lv_color_make(t.r,t.g,t.b),0);
+        lv_obj_set_style_image_recolor_opa(s.background,t.opacity,0);
+    }
+    s.drawn_tone=t;
+    uint8_t strength=habitat>=4?mix(deep[phase],deep[next],fraction,period):
+        (mix(sun[phase],sun[next],fraction,period)*t.sun+127)/255;
+    if(strength!=s.light_opacity) {
+        lv_obj_set_style_image_opa(s.light,strength,0);
+        s.light_opacity=strength;
+    }
+    int x=(int)reef_lights[0].x+(int)mix(drift[phase],drift[next],fraction,period)-6;
+    if(habitat<4 && x!=s.light_x) {
+        lv_obj_set_x(s.light,x);
+        s.light_x=x;
+    }
+}
+
+static bool paint_sprite(lv_obj_t *o,const lv_image_dsc_t *frame,
+                         reef_position_t position,unsigned scale,int top) {
+    int w=(int)frame->header.w*scale/256, h=(int)frame->header.h*scale/256;
+    int x=position.x-w/2, y=position.y-h/2;
+    if(x+w<=0 || x>=VIEW_WIDTH || y+h<=top || y>=REEF_WATER_BOTTOM) {
+        visible(o,false);
+        return false;
+    }
+    if(lv_image_get_src(o)!=frame) lv_image_set_src(o,frame);
+    if(lv_image_get_scale(o)!=(int32_t)scale) lv_image_set_scale(o,scale);
+    if(lv_obj_get_x(o)!=x || lv_obj_get_y(o)!=y) lv_obj_set_pos(o,x,y);
+    visible(o,true);
+    return true;
+}
+
+static bool faces_opposite(unsigned species,bool leftward) {
+    bool native_left=species!=19 && species!=27 && species!=28;
+    return reef_species[species].mirrored && leftward!=native_left;
+}
+
+static void paint_silhouettes(void) {
+    int top=s.window.saved.habitat==3?80:0;
+    for(unsigned i=0;i<SILHOUETTE_COUNT;i++) {
+        silhouette_t *v=&s.silhouettes[i];
+        if(s.live_ms-v->born_ms>=v->stay_ms) spawn_silhouette(i,visitor_pool(),false);
+        unsigned progress=(unsigned)((s.live_ms-v->born_ms)*1024/v->stay_ms);
+        reef_position_t point=reef_project(s.camera,reef_swim_position(v->swim,progress,v->height),63);
+        unsigned scale=v->size*(REEF_FAR+(s.camera.zoom-REEF_FAR)/4)/256;
+        const lv_image_dsc_t *mask=reef_species[v->species].silhouette;
+        paint_sprite(s.shadow[i],&mask[faces_opposite(v->species,point.leftward)],point,scale,top);
+    }
+}
+
+static unsigned paint_encounter(unsigned slot,unsigned sprite,int64_t now_ms) {
+    const visitor_t *v=&s.visitors[slot];
+    const reef_species_asset_t *a=&reef_species[v->species];
+    unsigned cycle=frame_cycle(a);
+    unsigned age=(unsigned)(s.live_ms-v->born_ms);
+    unsigned progress=age*1024/v->stay_ms;
+    reef_position_t center=location(slot);
+    reef_group_t mode=reef_group_mode(v->species);
+    for(unsigned i=0;i<v->count;i++) {
+        reef_member_t m=reef_group_member(v->species,i,v->seed,age);
+        reef_position_t world=center;
+        if(i && (mode==REEF_PATCH || mode==REEF_DRIFT)) {
+            reef_swim_t local=v->swim;
+            local.waves+=i%2;
+            if(mode==REEF_PATCH && local.turn && i%2) local.turn=false;
+            if(mode==REEF_PATCH && a->bottom && i%2) local.leftward=!local.leftward;
+            world=reef_swim_position(local,progress,v->height);
+        }
+        const lv_image_dsc_t *frames=faces_opposite(v->species,world.leftward)?a->mirrored:a->frames;
+        world.x+=v->swim.leftward?m.dx:-m.dx;
+        world.y+=m.dy;
+        if(a->bottom) world.y=limit(world.y,center.y-5,center.y+5);
+        if(v->species==23) world.y=limit(world.y,81,92);
+        /* Independent frame rates and phase offsets break up identical tail beats. */
+        unsigned step=(age*m.frame_rate/100+cycle*i/v->count+(i?31*i:0))%cycle;
+        const lv_image_dsc_t *frame=&frames[current_frame(a,step)];
+        reef_position_t point=reef_project(s.camera,world,256);
+        unsigned scale=(unsigned)s.camera.zoom*a->scale*m.size/256;
+        bool clear=paint_sprite(s.sprite[sprite+i],frame,point,scale,0);
+        if(i==0 && slot==s.focus && !s.recorded_focus) {
+            clear=clear && point.x>=24 && point.x<216 && point.y>=REEF_WATER_TOP &&
+                point.y<REEF_WATER_BOTTOM && !s.move_ms;
+            if(!clear) s.visible_since=-1;
+            else if(s.visible_since<0) s.visible_since=now_ms;
+        }
+    }
+    return sprite+v->count;
+}
+
+static void paint_marker(int64_t now_ms) {
+    uint8_t slot=s.focus;
+    bool selected=slot!=REEF_NONE && !s.near && now_ms<s.mark_until;
+    if(!selected) slot=s.focus==REEF_NONE&&!s.near?hint_slot():REEF_NONE;
+    bool shown=false;
+    if(slot!=REEF_NONE) {
+        const visitor_t *v=&s.visitors[slot];
+        reef_position_t point=reef_project(s.camera,location(slot),256);
+        unsigned age=(unsigned)(s.live_ms-v->born_ms);
+        unsigned width=reef_species[v->species].frames[0].header.w*reef_species[v->species].scale;
+        bool early=v->born_ms<0?s.live_ms<3800:
+            age<(v->swim.travel-REEF_W+36u)*500u/v->swim.speed+3200;
+        shown=(selected||early) && point.x>=10 && point.x<=VIEW_WIDTH-10 &&
+              point.y>=REEF_WATER_TOP && point.y<REEF_WATER_BOTTOM;
+        if(shown) {
+            int radius=selected?limit(width/2+4,9,22):10;
+            lv_obj_set_size(s.marker,2*radius,2*radius);
+            lv_obj_set_pos(s.marker,point.x-radius,point.y-radius);
+            lv_obj_set_style_opa(s.marker,selected?LV_OPA_80:LV_OPA_40,0);
+        }
+    }
+    visible(s.marker,shown);
+}
+
+void reef_app_tick(int64_t now_ms) {
+    if(!s.active || s.sleeping || now_ms-s.last_ms<(s.move_ms?45:70)) return;
+    int64_t elapsed=now_ms-s.last_ms;
+    s.last_ms=now_ms;
+    if(s.page==REEF_VIEW) s.live_ms+=elapsed;
+    if(s.page==REEF_VIEW) {
+        if(s.focus!=REEF_NONE) {
+            const visitor_t *v=&s.visitors[s.focus];
+            bool gone=v->species==REEF_NONE;
+            if(!gone) {
+                const reef_species_asset_t *a=&reef_species[v->species];
+                int x=location(s.focus).x;
+                int half_width=a->frames[0].header.w*a->scale/2;
+                gone=x<-half_width || x>VIEW_WIDTH+half_width;
+            }
+            if(gone) {
+                s.focus=REEF_NONE;
+                s.visible_since=-1;
+                s.message_until=0;
+                if(s.near) begin_move(false,false,now_ms);
+                if(s.order_count) s.order_until=0;
+            }
+        }
+        update_visitors();
+        update_camera(now_ms);
+    }
+    bool discovery=s.page==REEF_VIEW && s.focus!=REEF_NONE && !s.recorded_focus && !s.move_ms &&
+                   s.visible_since>=0 && now_ms-s.visible_since>=REEF_DISCOVERY_MS;
+    bool stored=false;
+    if(discovery) {
+        uint32_t bit=UINT32_C(1)<<s.visitors[s.focus].species;
+        s.window.saved.discovered|=bit;
+        stored=save();
+        if(!stored) s.window.saved.discovered&=~bit;
+        s.recorded_focus=true;
+        s.message_until=now_ms+1500;
+    }
+    if(!bsp_lvgl_lock(50)) return;
+    if(s.page==REEF_DETAIL) {
+        const reef_species_asset_t *a=&reef_species[s.selected];
+        int64_t elapsed_detail=now_ms-s.focused_at;
+        unsigned index=elapsed_detail>4400?0:current_frame(a,(unsigned)elapsed_detail%frame_cycle(a));
+        const lv_image_dsc_t *frame=&a->frames[index];
+        if(lv_image_get_src(s.detail)!=frame) {
+            lv_image_set_src(s.detail,frame);
+            unsigned scale=768;
+            if(frame->header.w*scale/256>186) scale=186*256/frame->header.w;
+            if(frame->header.h*scale/256>98) scale=98*256/frame->header.h;
+            lv_image_set_scale(s.detail,scale);
+            lv_obj_set_pos(s.detail,120-frame->header.w*scale/512,101-frame->header.h*scale/512);
+        }
+    } else if(s.page==REEF_VIEW) {
+        update_light(now_ms);
+        paint_silhouettes();
+        unsigned sprite=0;
+        for(unsigned i=0;i<REEF_SLOTS;i++) {
+            if(s.visitors[i].species!=REEF_NONE) sprite=paint_encounter(i,sprite,now_ms);
+        }
+        for(;sprite<FOREGROUND_COUNT;sprite++) visible(s.sprite[sprite],false);
+        paint_marker(now_ms);
+        if(discovery) {
+            if(stored) lv_label_set_text_fmt(s.caption,"%s  记下了",reef_species[s.visitors[s.focus].species].name);
+            else lv_label_set_text(s.caption,"这次未能保存");
+        }
+        visible(s.caption,now_ms<s.message_until);
+        visible(s.stamp,now_ms<s.stamp_until);
+        visible(s.scale,now_ms<s.scale_until && now_ms>=s.stamp_until);
+    }
+    bsp_lvgl_unlock();
+}
+
+bool reef_app_key(bsp_btn_t button,bsp_btn_ev_t event,int64_t now_ms) {
+    if(event==BSP_BTN_LONG) {
+        if(s.page==REEF_VIEW && button==BSP_BTN_UP) return true;
+        if(button==BSP_BTN_UP || button==BSP_BTN_OK) {
+            reef_page_t next=s.page==REEF_VIEW?REEF_CATALOGUE:s.page==REEF_CATALOGUE?REEF_VIEW:REEF_CATALOGUE;
+            (void)redraw(next,now_ms,false);
+        }
+        return false;
+    }
+    if(event!=BSP_BTN_CLICK) return false;
+    int direction=button==BSP_BTN_UP?-1:1;
+    if(s.page==REEF_CATALOGUE) {
+        if(button!=BSP_BTN_OK) {
+            if(bsp_lvgl_lock(1000)) {
+                s.selected=(s.selected+(direction<0?REEF_SPECIES-1:1))%REEF_SPECIES;
+                refresh_catalogue();
+                bsp_lvgl_unlock();
+            }
+        } else if(s.window.saved.discovered & (UINT32_C(1)<<s.selected)) {
+            (void)redraw(REEF_DETAIL,now_ms,false);
+        }
+        return false;
+    }
+    if(s.page==REEF_DETAIL) {
+        if(button==BSP_BTN_OK) s.focused_at=now_ms;
+        else {
+            uint8_t next=reef_next_discovered(s.window.saved.discovered,s.selected,direction);
+            if(next!=REEF_NONE && next!=s.selected && bsp_lvgl_lock(1000)) {
+                s.selected=next;
+                refresh_detail(now_ms);
+                bsp_lvgl_unlock();
+            }
+        }
+        return false;
+    }
+    if(!bsp_lvgl_lock(1000)) return false;
+    if(button==BSP_BTN_UP && !s.near) {
+        uint8_t slot=s.focus!=REEF_NONE?s.focus:central_target();
+        if(slot!=REEF_NONE) {
+            target(slot,now_ms);
+            begin_move(true,false,now_ms);
+            lv_label_set_text(s.scale,"近看");
+            s.scale_until=now_ms+1700;
+        }
+    } else if(button==BSP_BTN_DOWN && s.near) {
+        begin_move(false,false,now_ms);
+        s.mark_until=now_ms+1400;
+        lv_label_set_text(s.scale,"远看");
+        s.scale_until=now_ms+1700;
+    } else if(button==BSP_BTN_OK) {
+        uint8_t slot=next_target(now_ms);
+        if(slot==REEF_NONE) {
+            lv_label_set_text(s.caption,"慢慢看。");
+            s.message_until=now_ms+1000;
+        } else {
+            if(s.near && s.focus!=slot) {
+                reef_position_t point=location(slot);
+                bool distant=abs_distance(point.x-s.camera.x)>82 || abs_distance(point.y-s.camera.y)>60;
+                begin_move(true,distant,now_ms);
+            }
+            target(slot,now_ms);
+        }
+    }
+    bsp_lvgl_unlock();
+    return false;
+}
