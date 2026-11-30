@@ -13,16 +13,19 @@
 
 LV_FONT_DECLARE(passport_cjk_16);
 
-enum { HOTSPOT_TIMEOUT_MS=5*60*1000 };
-typedef enum { IDLE, START_HOTSPOT, STOP_HOTSPOT, SYNC_CLOCK } settings_job_t;
+enum { HOTSPOT_TIMEOUT_MS=5*60*1000, SETTINGS_ITEMS=3 };
+typedef enum { IDLE, START_HOTSPOT, STOP_HOTSPOT, SYNC_CLOCK, TEST_NETWORK } settings_job_t;
 static atomic_bool s_finished;
 static settings_job_t s_job;
 static esp_err_t s_result;
+typedef enum { PROBE_WIFI, PROBE_CLOCK, PROBE_HTTPS } probe_stage_t;
+static probe_stage_t s_probe_stage;
+static int s_probe_http;
 static char s_hotspot_info[192];
 static bool s_hotspot;
 static unsigned s_revision, s_selected;
 static int64_t s_hotspot_until, s_clock_at;
-static lv_obj_t *s_card[2], *s_body, *s_actions, *s_time, *s_status;
+static lv_obj_t *s_card[SETTINGS_ITEMS], *s_body, *s_actions, *s_time, *s_status;
 
 static lv_obj_t *label(lv_obj_t *parent,int x,int y,int width,unsigned color,const char *value) {
     lv_obj_t *o=lv_label_create(parent);
@@ -40,7 +43,7 @@ static void show(lv_obj_t *o,bool on) {
 }
 
 static void cards(void) {
-    for(unsigned i=0;i<2;i++) {
+    for(unsigned i=0;i<SETTINGS_ITEMS;i++) {
         lv_obj_set_style_bg_color(s_card[i],lv_color_hex(i==s_selected?0x284954:0x1a2e3e),0);
         lv_obj_set_style_border_width(s_card[i],i==s_selected?1:0,0);
         show(s_card[i],!s_hotspot);
@@ -70,22 +73,24 @@ bool passport_settings_open(void) {
     lv_obj_remove_flag(page,LV_OBJ_FLAG_SCROLLABLE);
     label(page,24,24,192,0xfaf4e8,"设备设置");
     s_time=label(page,24,54,192,0xa9c4cc,"");
-    for(unsigned i=0;i<2;i++) {
+    static const char *const titles[]={"配网与方舟","联网校时","网络连接测试"};
+    static const char *const details[]={"热点网页设置","使用已保存的 Wi-Fi","检查 Wi-Fi 和方舟"};
+    for(unsigned i=0;i<SETTINGS_ITEMS;i++) {
         lv_obj_t *card=lv_obj_create(page);
         s_card[i]=card;
         lv_obj_remove_style_all(card);
         lv_obj_remove_flag(card,LV_OBJ_FLAG_SCROLLABLE);
-        lv_obj_set_pos(card,19,94+i*65);
-        lv_obj_set_size(card,202,55);
+        lv_obj_set_pos(card,19,83+i*51);
+        lv_obj_set_size(card,202,46);
         lv_obj_set_style_bg_opa(card,LV_OPA_COVER,0);
         lv_obj_set_style_radius(card,9,0);
         lv_obj_set_style_border_color(card,lv_color_hex(0x83caba),0);
-        label(card,12,4,181,0xeff8f7,i==0?"配网与方舟":"联网校时");
-        label(card,12,26,181,0xa9c4cc,i==0?"热点网页设置":"使用已保存的 Wi-Fi");
+        label(card,12,0,181,0xeff8f7,titles[i]);
+        label(card,12,20,181,0xa9c4cc,details[i]);
     }
     s_body=label(page,24,91,192,0xe8f5f3,"");
     lv_obj_set_style_text_line_space(s_body,-4,0);
-    s_status=label(page,24,229,192,0xaed7c8,"");
+    s_status=label(page,24,233,192,0xaed7c8,"");
     lv_obj_set_style_text_line_space(s_status,-5,0);
     s_actions=passport_footer(page,0x111d28,0xb5c8ce,"");
     s_selected=0;
@@ -112,6 +117,20 @@ static void worker(void *arg) {
             if(s_result==ESP_OK) s_result=passport_clock_sync();
             passport_net_stop();
             break;
+        case TEST_NETWORK:
+            s_probe_stage=PROBE_WIFI;
+            s_probe_http=0;
+            s_result=passport_net_connect();
+            if(s_result==ESP_OK && !passport_clock_valid()) {
+                s_probe_stage=PROBE_CLOCK;
+                s_result=passport_clock_sync();
+            }
+            if(s_result==ESP_OK) {
+                s_probe_stage=PROBE_HTTPS;
+                s_result=passport_net_probe(&s_probe_http);
+            }
+            passport_net_stop();
+            break;
         default: s_result=ESP_ERR_INVALID_ARG; break;
     }
     if(s_result!=ESP_OK) ESP_LOGW("passport_settings","Job failed: %s",esp_err_to_name(s_result));
@@ -122,7 +141,8 @@ static void worker(void *arg) {
 static void start_job(settings_job_t job,const char *status) {
     s_job=job;
     atomic_store(&s_finished,false);
-    if(xTaskCreate(worker,"settings",6144,(void *)(uintptr_t)job,5,NULL)!=pdPASS) {
+    unsigned stack=job==TEST_NETWORK?12288:6144;
+    if(xTaskCreate(worker,"settings",stack,(void *)(uintptr_t)job,5,NULL)!=pdPASS) {
         s_job=IDLE;
         status="任务初始化失败";
     }
@@ -136,9 +156,14 @@ bool passport_settings_key(bsp_btn_t button,bsp_btn_ev_t event) {
     if(s_hotspot) {
         if(button==BSP_BTN_UP && event==BSP_BTN_LONG) start_job(STOP_HOTSPOT,"正在关闭热点");
     } else if(event==BSP_BTN_CLICK) {
-        if(button==BSP_BTN_OK)
-            start_job(s_selected==0?START_HOTSPOT:SYNC_CLOCK,s_selected==0?"正在开启热点":"正在联网校时");
-        else { s_selected=1-s_selected; cards(); }
+        if(button==BSP_BTN_OK) {
+            static const settings_job_t jobs[]={START_HOTSPOT,SYNC_CLOCK,TEST_NETWORK};
+            static const char *const pending[]={"正在开启热点","正在联网校时","正在测试连接"};
+            start_job(jobs[s_selected],pending[s_selected]);
+        } else {
+            s_selected=(s_selected+(button==BSP_BTN_UP?SETTINGS_ITEMS-1:1))%SETTINGS_ITEMS;
+            cards();
+        }
     }
     bsp_lvgl_unlock();
     return false;
@@ -146,6 +171,13 @@ bool passport_settings_key(bsp_btn_t button,bsp_btn_ev_t event) {
 
 bool passport_settings_can_blank(void) {
     return s_job==IDLE && !s_hotspot;
+}
+
+static const char *network_result(void) {
+    if(s_result==ESP_OK) return s_probe_http<500?"Wi-Fi 已连，方舟可达":"Wi-Fi 已连，方舟服务异常";
+    if(s_probe_stage==PROBE_CLOCK) return "Wi-Fi 已连，需先校时";
+    if(s_probe_stage==PROBE_HTTPS) return "Wi-Fi 已连，方舟不可达";
+    return s_result==ESP_ERR_NOT_FOUND?"请先保存 Wi-Fi":"无法连接 Wi-Fi";
 }
 
 void passport_settings_tick(int64_t now_ms) {
@@ -173,7 +205,8 @@ void passport_settings_tick(int64_t now_ms) {
         } else if(job==SYNC_CLOCK) {
             lv_label_set_text(s_status,s_result==ESP_OK?"时间已校对":s_result==ESP_ERR_NOT_FOUND?
                               "请先保存 Wi-Fi":"校时失败，可用热点网页校对");
-        } else lv_label_set_text(s_status,"热点启动失败，请重试");
+        } else if(job==TEST_NETWORK) lv_label_set_text(s_status,network_result());
+        else lv_label_set_text(s_status,"热点启动失败，请重试");
     }
     if(changed && s_hotspot && s_job==IDLE) lv_label_set_text(s_status,"设置已保存");
     s_revision=revision;

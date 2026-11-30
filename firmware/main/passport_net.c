@@ -2,6 +2,8 @@
 #include "chat_store.h"
 #include "cJSON.h"
 #include "esp_event.h"
+#include "esp_crt_bundle.h"
+#include "esp_http_client.h"
 #include "esp_http_server.h"
 #include "esp_log.h"
 #include "esp_netif.h"
@@ -154,6 +156,28 @@ esp_err_t passport_net_connect(void) {
     }
     explicit_bzero(&cfg,sizeof(cfg));
     if(e!=ESP_OK) passport_net_stop();
+    return e;
+}
+
+esp_err_t passport_net_probe(int *http_status) {
+    *http_status=0;
+    /* The unauthenticated response proves DNS, TLS, and HTTP reachability. */
+    const esp_http_client_config_t config={
+        .url="https://ark.cn-beijing.volces.com/api/v3/models",
+        .method=HTTP_METHOD_HEAD,
+        .timeout_ms=8000,
+        .crt_bundle_attach=esp_crt_bundle_attach,
+        .disable_auto_redirect=true,
+    };
+    esp_http_client_handle_t client=esp_http_client_init(&config);
+    if(!client) return ESP_ERR_NO_MEM;
+    esp_err_t e=esp_http_client_open(client,0);
+    if(e==ESP_OK) {
+        int64_t headers=esp_http_client_fetch_headers(client);
+        *http_status=esp_http_client_get_status_code(client);
+        if(headers<0 || *http_status<200 || *http_status>599) e=ESP_ERR_INVALID_RESPONSE;
+    }
+    esp_http_client_cleanup(client);
     return e;
 }
 

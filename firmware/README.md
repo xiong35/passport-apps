@@ -27,3 +27,5 @@ Copy the resulting data to `firmware/assets/images/reef/reef_images.bin` and the
 ### Device Settings
 
 Open Device Settings from the launcher. The hotspot page offers three separate actions for Wi-Fi, browser-time synchronization, and Ark credentials. Use the HTTP address on the device screen. Long-press Up to close the hotspot, which also closes after five minutes. Saved credentials take effect when an app next connects.
+
+Choose Network Test in Device Settings to check Wi-Fi and Ark HTTPS reachability. The probe uses an unauthenticated HEAD request and does not call inference.

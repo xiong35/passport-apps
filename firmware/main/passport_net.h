@@ -17,6 +17,8 @@ esp_err_t passport_wifi_save(const passport_wifi_t *wifi);
 esp_err_t passport_net_init(void);
 esp_err_t passport_net_connect(void);
 void passport_net_stop(void);
+/* Probe the Ark HTTPS endpoint after connecting; no credentials or inference. */
+esp_err_t passport_net_probe(int *http_status);
 bool passport_clock_valid(void);
 esp_err_t passport_clock_sync(void);
 esp_err_t passport_clock_set(int64_t epoch);
