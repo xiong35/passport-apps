@@ -30,11 +30,8 @@ bool chat_utf8_valid(const char *s) {
 }
 static bool bounded(const char *s, size_t cap) { return memchr(s, 0, cap) != NULL; }
 bool chat_config_valid(const chat_config_t *c) {
-    if (!bounded(c->ssid, sizeof(c->ssid)) || !*c->ssid || !chat_utf8_valid(c->ssid) ||
-        !bounded(c->password, sizeof(c->password)) || !bounded(c->api_key, sizeof(c->api_key)) ||
-        !*c->api_key || !chat_identifier(c->model, sizeof(c->model), true)) return false;
-    size_t n = strlen(c->password);
-    if (n && (n < 8 || n > 63)) return false;
+    if (!bounded(c->api_key, sizeof(c->api_key)) || !*c->api_key ||
+        !chat_identifier(c->model, sizeof(c->model), true)) return false;
     for (const unsigned char *p = (const unsigned char *)c->api_key; *p; p++)
         if (*p < 0x21 || *p > 0x7e) return false;
     return true;

@@ -62,8 +62,16 @@ int main(void) {
     fail_commit=true; assert(chat_store_open(&loaded,&cfg)!=ESP_OK); fail_commit=false; power_cycle();
     assert(has_legacy && !has_history); assert(chat_store_open(&loaded,&cfg)==ESP_OK);
     assert(loaded.version==2 && loaded.count==1 && !strcmp(loaded.previous_id,"resp_legacy"));
-    /* From here the v2 snapshot wins over the retained old blob. */
-    assert(chat_store_config(&cfg)==ESP_OK); power_cycle(); assert(chat_store_open(&loaded,&cfg)==ESP_OK && !*loaded.previous_id);
+    /* Re-saving identical Ark settings keeps the cloud chain. */
+    assert(chat_store_config(&cfg)==ESP_OK);
+    power_cycle();
+    assert(chat_store_open(&loaded,&cfg)==ESP_OK && !strcmp(loaded.previous_id,"resp_legacy"));
+    /* An Ark-only update preserves the original Wi-Fi bytes for firmware migration. */
+    chat_config_t new_ark={.api_key="test-second-key",.model=CHAT_DEFAULT_MODEL};
+    assert(chat_store_config(&new_ark)==ESP_OK);
+    power_cycle();
+    assert(chat_store_open(&loaded,&cfg)==ESP_OK && !*loaded.previous_id);
+    assert(!strcmp(cfg.api_key,new_ark.api_key) && !strcmp(cfg.ssid,"TestWifi") && !strcmp(cfg.password,"test-only"));
     fail_init = true; assert(chat_store_open(&loaded, &cfg) != ESP_OK); fail_init = false;
     assert(disk.count == 1); /* Failed initialization must never erase NVS. */
     disk.count = 900; assert(chat_store_open(&loaded, &cfg) != ESP_OK);

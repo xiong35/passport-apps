@@ -135,6 +135,9 @@ run_static_checks() {
     "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain \
         tests/test_reef_core.c main/reef_core.c -o "${test_dir}/test_reef_core"
     "${test_dir}/test_reef_core"
+    "${CC:-cc}" -std=c11 -Wall -Wextra -Werror -Imain -Itests/bsp_stubs \
+        -Icomponents/bsp/include tests/test_passport_input.c -o "${test_dir}/test_passport_input"
+    "${test_dir}/test_passport_input"
     rm -rf "${test_dir}"
     ./tools/test-chat.sh
     echo "Host tests: PASS"

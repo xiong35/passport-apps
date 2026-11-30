@@ -2,12 +2,14 @@
 #include "cubee_assets.h"
 #include "bsp_display.h"
 #include "lvgl.h"
+#include "passport_footer.h"
+#include "passport_geometry.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 LV_FONT_DECLARE(passport_cjk_16);
 static lv_obj_t *s_title, *s_panel, *s_body, *s_hint, *s_battery, *s_avatar;
-static lv_obj_t *s_shadow, *s_shadow2, *s_tail, *s_margin, *s_footer, *s_history, *s_talk;
+static lv_obj_t *s_shadow, *s_shadow2, *s_tail, *s_margin;
 static uint8_t s_face = 255, s_pose = 255;
 static bool s_conversation;
 static lv_obj_t *label(lv_obj_t *parent, int x, int y, int w, uint32_t color, bool latin) {
@@ -26,8 +28,10 @@ static lv_obj_t *box(lv_obj_t *parent, int x, int y, int w, int h, uint32_t colo
     return o;
 }
 static void visible(lv_obj_t *o, bool on) { if (on) lv_obj_remove_flag(o,LV_OBJ_FLAG_HIDDEN); else lv_obj_add_flag(o,LV_OBJ_FLAG_HIDDEN); }
-void chat_ui_init(void) {
-    if (!bsp_lvgl_lock(1000)) return;
+bool chat_ui_init(void) {
+    if (!bsp_lvgl_lock(1000)) return false;
+    lv_obj_t *old=lv_screen_active();
+    s_face=255; s_pose=255;
     lv_obj_t *screen = lv_obj_create(NULL); lv_obj_remove_style_all(screen);
     lv_obj_set_style_bg_color(screen,lv_color_hex(0x302925),0); lv_obj_set_style_bg_opa(screen,LV_OPA_COVER,0);
     lv_obj_remove_flag(screen,LV_OBJ_FLAG_SCROLLABLE);
@@ -40,7 +44,8 @@ void chat_ui_init(void) {
     lv_obj_set_style_border_color(s_panel,lv_color_hex(0xf8ecd8),0); lv_obj_set_style_border_width(s_panel,1,0);
     lv_obj_set_style_pad_left(s_panel,18,0); lv_obj_set_style_pad_right(s_panel,12,0);
     lv_obj_set_style_pad_top(s_panel,9,0); lv_obj_set_style_pad_bottom(s_panel,10,0);
-    lv_obj_add_flag(s_panel,LV_OBJ_FLAG_SCROLLABLE); lv_obj_set_scroll_dir(s_panel,LV_DIR_VER);
+    lv_obj_add_flag(s_panel,LV_OBJ_FLAG_SCROLLABLE);
+    lv_obj_remove_flag(s_panel,LV_OBJ_FLAG_SCROLL_ELASTIC | LV_OBJ_FLAG_SCROLL_MOMENTUM | LV_OBJ_FLAG_SCROLL_CHAIN); lv_obj_set_scroll_dir(s_panel,LV_DIR_VER);
     lv_obj_set_scrollbar_mode(s_panel,LV_SCROLLBAR_MODE_AUTO);
     lv_obj_set_style_bg_color(s_panel,lv_color_hex(0x91715c),LV_PART_SCROLLBAR);
     s_body = label(s_panel,0,0,177,0x3d3028,false);
@@ -48,13 +53,11 @@ void chat_ui_init(void) {
     s_tail = box(screen,40,187,14,14,0xeadfcb,3);
     lv_obj_set_style_transform_pivot_x(s_tail,7,0); lv_obj_set_style_transform_pivot_y(s_tail,7,0); lv_obj_set_style_transform_rotation(s_tail,450,0);
     s_avatar = lv_image_create(screen); lv_obj_set_pos(s_avatar,16,190);
-    s_footer = box(screen,15,276,209,1,0x675342,0);
-    s_history = label(screen,17,282,105,0xccb397,false); lv_label_set_text(s_history,"长下 历史");
-    s_talk = box(screen,119,281,105,32,0xc78267,8);
-    lv_obj_set_style_border_color(s_talk,lv_color_hex(0xde9c7e),0); lv_obj_set_style_border_width(s_talk,1,0);
-    lv_obj_t *talk_label = label(s_talk,0,-1,105,0xfff1df,false); lv_obj_set_style_text_align(talk_label,LV_TEXT_ALIGN_CENTER,0); lv_label_set_text(talk_label,"按住说话");
-    s_hint = label(screen,17,278,205,0xbdaa96,false); lv_label_set_long_mode(s_hint,LV_LABEL_LONG_SCROLL_CIRCULAR); lv_obj_set_height(s_hint,32);
-    lv_screen_load(screen); bsp_lvgl_unlock();
+    s_hint = passport_footer(screen,0x302925,0xddc4b1,"稍等片刻  问答正在准备");
+    lv_screen_load(screen);
+    if(old) lv_obj_delete(old);
+    bsp_lvgl_unlock();
+    return true;
 }
 /* Stored text is untouched; unsupported display glyphs become explicit '?'. */
 static void set_body(const char *text) {
@@ -71,11 +74,9 @@ static void set_body(const char *text) {
     }
     safe[out]=0; lv_label_set_text(s_body,safe); free(safe);
 }
-static void mode(bool conversation, bool history) {
+static void mode(bool conversation) {
     s_conversation=conversation;
     visible(s_avatar,conversation); visible(s_tail,conversation); visible(s_margin,conversation);
-    visible(s_footer,conversation); visible(s_history,conversation&&!history); visible(s_talk,conversation&&!history);
-    visible(s_hint,!conversation||history);
     int height=conversation?155:220;
     lv_obj_set_height(s_panel,height); lv_obj_set_height(s_shadow,height); lv_obj_set_height(s_shadow2,height);
     lv_obj_set_style_text_font(s_title,conversation?&lv_font_montserrat_14:&passport_cjk_16,0);
@@ -89,14 +90,15 @@ static void avatar(uint8_t expression, uint8_t pose) {
 }
 void chat_ui_result(const chat_answer_t *answer, bool history) {
     if (!bsp_lvgl_lock(1000)) return;
-    mode(true,history);lv_label_set_text(s_title,"CUBEE");set_body(answer->text);avatar(answer->expression,answer->pose);
-    if (history) lv_label_set_text(s_hint,"上下滚动 / 确定返回历史");
+    mode(true);lv_label_set_text(s_title,"CUBEE");set_body(answer->text);avatar(answer->expression,answer->pose);
+    lv_label_set_text(s_hint,history?"上下滚动   确定回历史   长按上回问答":
+                                 "上下滚动   确定互动   长确定说话   长下历史   长上设置");
     lv_obj_scroll_to_y(s_panel,0,LV_ANIM_OFF);bsp_lvgl_unlock();
 }
-void chat_ui_message(const char *text, uint8_t expression, uint8_t pose) {
+void chat_ui_message(const char *text, uint8_t expression, uint8_t pose, const char *hint) {
     if (!bsp_lvgl_lock(1000)) return;
-    mode(true,true);lv_label_set_text(s_title,"CUBEE");set_body(text);avatar(expression,pose);
-    lv_label_set_text(s_hint,"");lv_obj_scroll_to_y(s_panel,0,LV_ANIM_OFF);bsp_lvgl_unlock();
+    mode(true);lv_label_set_text(s_title,"CUBEE");set_body(text);avatar(expression,pose);
+    lv_label_set_text(s_hint,hint);lv_obj_scroll_to_y(s_panel,0,LV_ANIM_OFF);bsp_lvgl_unlock();
 }
 void chat_ui_avatar(uint8_t expression, uint8_t pose) {
     if (!bsp_lvgl_lock(1000)) return;
@@ -105,7 +107,7 @@ void chat_ui_avatar(uint8_t expression, uint8_t pose) {
 }
 void chat_ui_show(const char *title,const char *status,const char *body,const char *hint) {
     if (!bsp_lvgl_lock(1000)) return;
-    mode(false,false);lv_label_set_text(s_title,title);
+    mode(false);lv_label_set_text(s_title,title);
     /* Operational errors and settings belong in the page, not a permanent chat caption. */
     size_t n=strlen(status)+strlen(body)+3; char *text=malloc(n);
     if(text){snprintf(text,n,"%s%s%s",status,*status?"\n\n":"",body);set_body(text);free(text);}else set_body(body);
@@ -119,7 +121,11 @@ void chat_ui_status(const char *status) {
 }
 void chat_ui_scroll(int delta) {
     if (!bsp_lvgl_lock(1000)) return;
-    lv_obj_scroll_by(s_panel,0,delta,LV_ANIM_OFF);bsp_lvgl_unlock();
+    lv_obj_update_layout(s_panel);
+    int current=lv_obj_get_scroll_y(s_panel);
+    int next=passport_scroll_after(current,lv_obj_get_scroll_bottom(s_panel),delta);
+    if(next!=current) lv_obj_scroll_to_y(s_panel,next,LV_ANIM_OFF);
+    bsp_lvgl_unlock();
 }
 void chat_ui_battery(int soc) {
     if (!bsp_lvgl_lock(1000)) return;
