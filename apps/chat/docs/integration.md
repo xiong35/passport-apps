@@ -47,13 +47,13 @@ flowchart LR
 
 具体代码：`firmware/main/chat_*.c`；验证：`firmware/tools/validate.sh`；参考见 [来源清单](references.md)。
 
-## Cubee 结构化回复与自动想法
+## Cubee 结构化回复与想法
 
 正常语音回答的系统指令要求 JSON `{ "text": "简短回答", "expression": "neutral" }`。不是依赖模型专用 JSON Schema 模式；设备验证格式、长度和表达枚举，普通纯文本兼容为平静。原来成功的 Web 实测不能证明新提示词已经在真实设备和模型上验收。
 
-启动想法使用同一个 Responses 端点和 Key，但请求 `input_text`、`store:false`、`max_output_tokens:180`，没有 `previous_response_id`。输入附加 `esp_random()` 生成的种子，并明确要求种子不重要、只增加变化，禁止在回答中提及种子。这里是提示词中的随机种子，不是假设该模型支持 API 的 `seed` 参数。
+启动和手动想法都使用同一个 Responses 端点和 Key，但请求 `input_text`、`store:false`、`max_output_tokens:180`，没有 `previous_response_id`。输入附加 `esp_random()` 生成的种子，并明确要求种子不重要、只增加变化，禁止在回答中提及种子。这里是提示词中的随机种子，不是假设该模型支持 API 的 `seed` 参数。
 
-冷却时间在发出请求前写入 NVS，重启不绕过限频；不会自动重试。v2 快照在同一 blob 中保存正常回答及其 ID、唯一想法、尝试时间、上次姿态。失败保存不推进 ID/姿态；想法失败保留本地短句或缓存。
+每次想法请求发出前都写入 NVS，手动刷新也会推迟下一次自动尝试。重启会遵守自动冷却。v2 快照在同一 blob 中保存正常回答及其 ID、唯一想法、尝试时间、上次姿态。失败保存不推进 ID/姿态；连接失败或生成失败直接显示原因，原有的本地想法缓存继续保留。
 
 设备不运行 3D 引擎。官方 Cubee 模型在开发时导出七表情 × 三姿态的 21 张 96×96 图片，LVGL 原生 ARGB8888 像素常量约 756 KiB Flash。来源、MIT 许可和再生成命令见 [资源文档](../../../firmware/docs/cubee-assets.zh_CN.md)。
 
