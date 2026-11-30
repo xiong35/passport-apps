@@ -59,7 +59,7 @@ static void show(lv_obj_t *o, bool on) {
 static void paint_selection(void) {
     static const char *const idx_labels[] = {"PASSPORT // 01", "PASSPORT // 02", "PASSPORT // 03"};
     static const char *const names[] = {"Cubee 随身问答", "海洋观察窗", "设备设置"};
-    static const char *const details[] = {"按住说话  " CHAT_RECORD_LIMIT_TEXT, "实时潮汐  29种生物", "配网  方舟  校时"};
+    static const char *const details[] = {"开口问问，陪你聊聊", "片刻看海，记下相遇", "连接网络与校准时间"};
     uint32_t accent = selection == 0 ? 0xf0c987 : 0x88d9c8;
 
     lv_label_set_text(launcher_index, idx_labels[selection]);

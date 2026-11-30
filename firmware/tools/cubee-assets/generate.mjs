@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 const base=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 const out=path.join(base,'assets/images/cubee');
 const character=characterOf(JSON.parse(fs.readFileSync(`${out}/cubee.avatar.json`)));
-const angles={oblique:[-8,-28,-8],down:[22,12,5],up:[-22,18,-12]};
+const angles={oblique:[-10,16,4],down:[16,22,-6],up:[-24,10,8]};
 for(const face of ['neutral','happy','surprised','sad','confused','inspecting','sleepy'])for(const [angle,rotation] of Object.entries(angles)){
  const e=createAvatarEngine({seed:1});setEngineFace(e,face);settlePlayerFace(e.player);setEnginePose(e,{rotation});
  const scene=renderCharacterFrame(character,engineFrame(e));const g=scene.geometry;
