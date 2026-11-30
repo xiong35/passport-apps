@@ -4,7 +4,8 @@
 #include <stdint.h>
 
 typedef enum { REEF_NEARSHORE, REEF_OPEN_SEA, REEF_DEEP_SEA, REEF_HABITATS } reef_habitat_t;
-enum { REEF_SPECIES = 101, REEF_SLOTS = 3, REEF_NONE = 255, REEF_GRID_COUNT = 9 };
+enum { REEF_SPECIES = 101, REEF_SLOTS = 3, REEF_NONE = 255 };
+enum { REEF_GRID_COLUMNS = 4, REEF_GRID_ROWS = 4, REEF_GRID_COUNT = REEF_GRID_COLUMNS * REEF_GRID_ROWS };
 /* Keep the retired species' stored ID out of the display order. */
 enum { REEF_RETIRED_SPIDER_CRAB = 27, REEF_CATALOGUE_COUNT = REEF_SPECIES-1 };
 enum { REEF_AWAY_SEC = 180, REEF_HABITAT_SEC = 1800, REEF_DISCOVERY_MS = 2000 };
@@ -76,10 +77,11 @@ uint16_t reef_game_minute(unsigned local_minutes);
 reef_mask_t reef_habitat_species(unsigned habitat);
 uint8_t reef_draw_species(reef_rotation_t *rotation, reef_mask_t pool, reef_mask_t eligible,
                           reef_mask_t discovered, unsigned minute, uint32_t random);
-unsigned reef_next_catalogue_page(unsigned index);
+unsigned reef_catalogue_start(unsigned start, unsigned selected);
+unsigned reef_catalogue_next_start(unsigned start);
+unsigned reef_catalogue_adjacent(unsigned species, int direction);
 unsigned reef_catalogue_id(unsigned index);
 unsigned reef_catalogue_index(unsigned species);
-uint8_t reef_next_discovered(reef_mask_t mask, unsigned current, int direction);
 unsigned reef_seen_count(reef_mask_t mask);
 
 enum { REEF_W = 240, REEF_WATER_TOP = 34, REEF_WATER_BOTTOM = 272,

@@ -178,11 +178,22 @@ uint8_t reef_draw_species(reef_rotation_t *rotation,reef_mask_t pool,reef_mask_t
     return REEF_NONE;
 }
 
-unsigned reef_next_catalogue_page(unsigned index) {
-    unsigned base=index-index%REEF_GRID_COUNT+REEF_GRID_COUNT;
-    if(base>=REEF_CATALOGUE_COUNT) base=0;
-    unsigned selected=base+index%REEF_GRID_COUNT;
-    return selected<REEF_CATALOGUE_COUNT?selected:REEF_CATALOGUE_COUNT-1;
+enum {
+    REEF_GRID_TOTAL_ROWS = (REEF_CATALOGUE_COUNT+REEF_GRID_COLUMNS-1)/REEF_GRID_COLUMNS,
+    REEF_GRID_LAST_START = (REEF_GRID_TOTAL_ROWS-REEF_GRID_ROWS)*REEF_GRID_COLUMNS,
+};
+
+unsigned reef_catalogue_start(unsigned start, unsigned selected) {
+    unsigned row_start=selected-selected%REEF_GRID_COLUMNS;
+    if(row_start<start) return row_start;
+    if(row_start>=start+REEF_GRID_COUNT) return row_start-(REEF_GRID_COUNT-REEF_GRID_COLUMNS);
+    return start;
+}
+
+unsigned reef_catalogue_next_start(unsigned start) {
+    if(start==REEF_GRID_LAST_START) return 0;
+    unsigned next=start+2*REEF_GRID_COLUMNS;
+    return next<REEF_GRID_LAST_START?next:REEF_GRID_LAST_START;
 }
 
 unsigned reef_catalogue_id(unsigned index) {
@@ -193,14 +204,10 @@ unsigned reef_catalogue_index(unsigned species) {
     return species<REEF_RETIRED_SPIDER_CRAB?species:species-1;
 }
 
-uint8_t reef_next_discovered(reef_mask_t mask, unsigned current, int direction) {
-    if (current >= REEF_SPECIES) return REEF_NONE;
-    mask=intersect(mask,all_species);
-    for (unsigned n=0; n<REEF_SPECIES; n++) {
-        current=(current + (direction<0 ? REEF_SPECIES-1 : 1)) % REEF_SPECIES;
-        if (reef_has(mask,current)) return current;
-    }
-    return REEF_NONE;
+unsigned reef_catalogue_adjacent(unsigned species, int direction) {
+    unsigned index=reef_catalogue_index(species);
+    unsigned step=direction<0?REEF_CATALOGUE_COUNT-1:1;
+    return reef_catalogue_id((index+step)%REEF_CATALOGUE_COUNT);
 }
 
 /* Encounter tuning, in screen pixels per second and pixels of vertical travel.

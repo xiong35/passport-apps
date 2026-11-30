@@ -27,6 +27,7 @@ static lv_obj_t *label(lv_obj_t *parent, int x, int y, int w, uint32_t color, bo
     lv_obj_set_style_text_color(o, lv_color_hex(color), 0);
     lv_obj_set_style_text_font(o, latin ? &lv_font_montserrat_14 : &passport_cjk_16, 0);
     lv_obj_set_style_text_line_space(o, 2, 0);
+    lv_obj_set_style_text_align(o, LV_TEXT_ALIGN_CENTER, 0);
     return o;
 }
 
@@ -126,6 +127,7 @@ bool chat_ui_init(void) {
     /* Top bar */
     s_dot = box(screen, 14, 15, 6, 6, 0xf0c987, LV_RADIUS_CIRCLE);
     s_title = label(screen, 25, 10, 148, 0xf0c987, true);
+    lv_obj_set_style_text_align(s_title, LV_TEXT_ALIGN_LEFT, 0);
     lv_label_set_text(s_title, "CUBEE");
     s_battery = label(screen, 174, 10, 52, 0xa89381, true);
     lv_obj_set_style_text_align(s_battery, LV_TEXT_ALIGN_RIGHT, 0);
@@ -135,8 +137,8 @@ bool chat_ui_init(void) {
     s_panel = box(screen, 13, 34, 214, 152, 0x262022, 12);
     lv_obj_set_style_border_color(s_panel, lv_color_hex(0xf0c987), 0);
     lv_obj_set_style_border_width(s_panel, 2, 0);
-    lv_obj_set_style_pad_left(s_panel, 13, 0);
-    lv_obj_set_style_pad_right(s_panel, 13, 0);
+    lv_obj_set_style_pad_left(s_panel, 7, 0);
+    lv_obj_set_style_pad_right(s_panel, 7, 0);
     lv_obj_set_style_pad_top(s_panel, 11, 0);
     lv_obj_set_style_pad_bottom(s_panel, 10, 0);
     lv_obj_add_flag(s_panel, LV_OBJ_FLAG_SCROLLABLE);
@@ -145,7 +147,7 @@ bool chat_ui_init(void) {
     lv_obj_set_scrollbar_mode(s_panel, LV_SCROLLBAR_MODE_AUTO);
     lv_obj_set_style_bg_color(s_panel, lv_color_hex(0xf0c987), LV_PART_SCROLLBAR);
 
-    s_body = label(s_panel, 0, 0, 184, 0xf8f1e5, false);
+    s_body = label(s_panel, 0, 0, lv_pct(100), 0xf8f1e5, false);
 
     /* Clean angled speech bubble pointer tail (outer border + inner fill) */
     s_tail_outer = box(screen, 38, 180, 12, 12, 0xf0c987, 2);
@@ -166,8 +168,8 @@ bool chat_ui_init(void) {
     s_mood_pill = box(screen, 146, 248, 80, 24, 0x292224, 12);
     lv_obj_set_style_border_width(s_mood_pill, 1, 0);
     lv_obj_set_style_border_color(s_mood_pill, lv_color_hex(0x5a4a40), 0);
-    s_mood_label = label(s_mood_pill, 0, 2, 78, 0xead9c4, false);
-    lv_obj_set_style_text_align(s_mood_label, LV_TEXT_ALIGN_CENTER, 0);
+    s_mood_label = label(s_mood_pill, 0, 0, lv_pct(100), 0xead9c4, false);
+    lv_obj_center(s_mood_label);
 
     /* Plan C Menu cards (8px rounded, 4 compact rows) */
     static const char *const menu_names[MENU_ITEMS] = {"回到问答", "换一句想法", "新对话", "返回启动器"};
@@ -177,9 +179,9 @@ bool chat_ui_init(void) {
         lv_obj_set_style_border_width(card, 2, 0);
         lv_obj_set_style_border_color(card, lv_color_hex(0x3a3032), 0);
         s_menu_cards[i] = card;
-        s_menu_titles[i] = label(card, 12, 4, 188, 0xefe7da, false);
+        s_menu_titles[i] = label(card, 0, -3, lv_pct(100), 0xefe7da, false);
         lv_label_set_text(s_menu_titles[i], menu_names[i]);
-        s_menu_subs[i] = label(card, 12, 25, 188, 0xb8a391, false);
+        s_menu_subs[i] = label(card, 0, 17, lv_pct(100), 0xb8a391, false);
         lv_label_set_text(s_menu_subs[i], menu_subs[i]);
         visible(card, false);
     }

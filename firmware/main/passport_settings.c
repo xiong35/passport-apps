@@ -46,6 +46,7 @@ static lv_obj_t *label(lv_obj_t *parent, int x, int y, int width, unsigned color
     lv_obj_set_width(o, width);
     lv_obj_set_style_text_font(o, latin ? &lv_font_montserrat_14 : &passport_cjk_16, 0);
     lv_obj_set_style_text_color(o, lv_color_hex(color), 0);
+    lv_obj_set_style_text_align(o, LV_TEXT_ALIGN_CENTER, 0);
     lv_label_set_text(o, value);
     return o;
 }
@@ -92,7 +93,8 @@ bool passport_settings_open(void) {
 
     /* Top bar: orange indicator + SETTINGS + right clock */
     box(page, 14, 15, 6, 6, 0xe85d2a, LV_RADIUS_CIRCLE);
-    label(page, 25, 10, 100, 0xeef8f6, "SETTINGS", true);
+    lv_obj_t *heading = label(page, 25, 10, 100, 0xeef8f6, "SETTINGS", true);
+    lv_obj_set_style_text_align(heading, LV_TEXT_ALIGN_LEFT, 0);
     s_time = label(page, 118, 10, 108, 0x7fa4b2, "", true);
     lv_obj_set_style_text_align(s_time, LV_TEXT_ALIGN_RIGHT, 0);
 
@@ -102,9 +104,9 @@ bool passport_settings_open(void) {
     for (unsigned i = 0; i < SETTINGS_ITEMS; i++) {
         lv_obj_t *card = box(page, 13, 40 + i * 60, 214, 52, 0x112230, 7);
         s_card[i] = card;
-        s_idx[i] = label(card, 11, 16, 26, 0x5e8394, indices[i], true);
-        s_title[i] = label(card, 38, 4, 164, 0xe4f2f0, titles[i], false);
-        s_sub[i] = label(card, 38, 26, 164, 0x7fa3b0, details[i], false);
+        s_idx[i] = label(card, 11, 17, 26, 0x5e8394, indices[i], true);
+        s_title[i] = label(card, 0, -2, lv_pct(100), 0xe4f2f0, titles[i], false);
+        s_sub[i] = label(card, 0, 19, lv_pct(100), 0x7fa3b0, details[i], false);
     }
 
     /* Hotspot card (orange 2px border) */
@@ -112,15 +114,15 @@ bool passport_settings_open(void) {
     lv_obj_set_style_border_width(s_hotspot_card, 2, 0);
     lv_obj_set_style_border_color(s_hotspot_card, lv_color_hex(0xe85d2a), 0);
     box(s_hotspot_card, 12, 14, 6, 6, 0xff8c5a, LV_RADIUS_CIRCLE);
-    label(s_hotspot_card, 23, 9, 170, 0xff8c5a, "AP MODE", true);
-    s_body = label(s_hotspot_card, 12, 34, 188, 0xe8f5f3, "", false);
+    label(s_hotspot_card, 0, 9, lv_pct(100), 0xff8c5a, "AP MODE", true);
+    s_body = label(s_hotspot_card, 12, 34, 186, 0xe8f5f3, "", false);
     lv_obj_set_style_text_line_space(s_body, 1, 0);
 
     /* Recessed terminal status bar */
     s_status_box = box(page, 13, 226, 214, 52, 0x0a121a, 6);
     lv_obj_set_style_border_width(s_status_box, 1, 0);
     lv_obj_set_style_border_color(s_status_box, lv_color_hex(0x1d3546), 0);
-    s_status = label(s_status_box, 10, 6, 194, 0x88d9c8, "", false);
+    s_status = label(s_status_box, 9, 6, 194, 0x88d9c8, "", false);
     lv_obj_set_style_text_line_space(s_status, -2, 0);
 
     s_actions = passport_keybar(page, 0x1b3140, 0x86b1bc, "");

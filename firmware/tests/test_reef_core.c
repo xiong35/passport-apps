@@ -140,12 +140,21 @@ static void test_expanded_save(void) {
     reef_saved_t persisted=reef.saved;
     reef_window_init(&reef,&persisted);
     assert(reef_seen_count(reef.saved.discovered)==11);
-    assert(reef_next_discovered(reef.saved.discovered,100,1)==0);
-    assert(reef_next_discovered(reef.saved.discovered,0,-1)==100);
+    for(unsigned i=0;i<sizeof(high_ids)/sizeof(high_ids[0]);i++)
+        assert(reef_has(reef.saved.discovered,high_ids[i]));
     assert(reef_catalogue_index(96)==95 && reef_catalogue_id(95)==96);
     assert(reef_catalogue_id(99)==100);
-    assert(reef_next_catalogue_page(90)==99 && reef_next_catalogue_page(98)==99);
-    assert(reef_next_catalogue_page(99)==0);
+}
+
+static void test_catalogue_navigation(void) {
+    assert(REEF_GRID_COLUMNS==4 && REEF_GRID_ROWS==4);
+    assert(reef_catalogue_start(0,15)==0 && reef_catalogue_start(0,16)==4);
+    assert(reef_catalogue_start(8,7)==4 && reef_catalogue_start(8,20)==8);
+    assert(reef_catalogue_start(0,99)==84 && reef_catalogue_start(84,0)==0);
+    assert(reef_catalogue_next_start(0)==8 && reef_catalogue_next_start(8)==16);
+    assert(reef_catalogue_next_start(80)==84 && reef_catalogue_next_start(84)==0);
+    assert(reef_catalogue_adjacent(26,1)==28 && reef_catalogue_adjacent(28,-1)==26);
+    assert(reef_catalogue_adjacent(100,1)==0 && reef_catalogue_adjacent(0,-1)==100);
 }
 
 static void test_deep_reveal(void) {
@@ -210,18 +219,13 @@ int main(void) {
         assert(reef.saved.left_at==old.left_at && reef.saved.discovered.words[0]==(old.discovered&~crab));
         assert(!(reef.saved.bag&(1u<<reef.saved.habitat)));
     }
-    assert(reef_next_discovered(legacy_bits(crab|(UINT32_C(1)<<28)),26,1)==28);
-    assert(reef_next_discovered(legacy_bits(crab),26,1)==REEF_NONE);
     for(unsigned index=0;index<REEF_CATALOGUE_COUNT;index++) {
         unsigned species=reef_catalogue_id(index);
         assert(species<REEF_SPECIES && species!=REEF_RETIRED_SPIDER_CRAB);
         assert(reef_catalogue_index(species)==index);
     }
     assert(reef_catalogue_id(27)==28 && reef_catalogue_id(28)==29);
-    assert(reef_next_catalogue_page(0)==9 && reef_next_catalogue_page(9)==18);
-    assert(reef_next_catalogue_page(18)==27 && reef_next_catalogue_page(27)==36);
-    assert(reef_next_catalogue_page(26)==35);
-    assert(reef_next_discovered(legacy_bits(5),0,1)==2 && reef_next_discovered(legacy_bits(5),2,1)==0);
+    test_catalogue_navigation();
     assert(reef_game_minute(0)==0 && reef_game_minute(720)==0 && reef_game_minute(360)==720);
     puts("Reef core: PASS (three scenes, save migration, weighted encounters, paging, swimming, camera, deep reveal)");
 }

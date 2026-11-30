@@ -120,8 +120,9 @@ static bool launcher(void) {
     lv_obj_center(cubee_img);
     lv_obj_t *s0_badge = panel(s0, 9, 9, 72, 19, 0x140f10);
     lv_obj_set_style_radius(s0_badge, 9, 0);
-    lv_obj_t *s0_tag = label(s0_badge, 8, 2, "VOICE AI", 0xf0c987, true);
-    (void)s0_tag;
+    lv_obj_t *s0_tag = label(s0_badge, 0, 2, "VOICE AI", 0xf0c987, true);
+    lv_obj_set_width(s0_tag, lv_pct(100));
+    lv_obj_set_style_text_align(s0_tag, LV_TEXT_ALIGN_CENTER, 0);
 
     /* Slide 1: Reef Ocean Window */
     lv_obj_t *s1 = panel(launcher_stage, 0, 0, 206, 148, 0x0b2230);
@@ -144,10 +145,13 @@ static bool launcher(void) {
     lv_image_set_antialias(clown, false);
     lv_image_set_scale(clown, 384);
     lv_obj_set_pos(clown, 134, 72);
-    lv_obj_t *s1_badge = panel(s1, 9, 9, 70, 19, 0x081622);
+    lv_obj_t *s1_badge = panel(s1, 9, 9, 78, 19, 0x081622);
     lv_obj_set_style_bg_opa(s1_badge, LV_OPA_80, 0);
     lv_obj_set_style_radius(s1_badge, 9, 0);
-    label(s1_badge, 8, 2, "REEF 29", 0xaef3e4, true);
+    lv_obj_t *s1_tag = label(s1_badge, 0, 2, "", 0xaef3e4, true);
+    lv_label_set_text_fmt(s1_tag, "REEF %u", (unsigned)REEF_CATALOGUE_COUNT);
+    lv_obj_set_width(s1_tag, lv_pct(100));
+    lv_obj_set_style_text_align(s1_tag, LV_TEXT_ALIGN_CENTER, 0);
 
     /* Slide 2: Settings */
     lv_obj_t *s2 = panel(launcher_stage, 0, 0, 206, 148, 0x10202e);
