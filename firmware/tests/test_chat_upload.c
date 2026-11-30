@@ -43,6 +43,7 @@ int esp_http_client_read(esp_http_client_handle_t h, char *out, int len) {
 bool esp_http_client_is_complete_data_received(esp_http_client_handle_t h) { return h->received == strlen(response); }
 esp_err_t esp_http_client_cleanup(esp_http_client_handle_t h) { (void)h; cleaned++; return ESP_OK; }
 int main(void) {
+    assert(CHAT_MAX_PCM == 640000u);
     chat_config_t cfg = {.ssid="wifi", .api_key="test-key", .model=CHAT_DEFAULT_MODEL};
     unsigned char *pcm = malloc(CHAT_MAX_PCM); assert(pcm);
     for (size_t i = 0; i < CHAT_MAX_PCM; i++) pcm[i] = i % 251;
@@ -79,5 +80,5 @@ int main(void) {
     assert(!strstr(wire,"input_audio") && strstr(wire,"input_text"));
     cJSON_Delete(thought);
     free(wire); free(pcm);
-    puts("Chat upload: PASS (real Base64, 30s WAV byte match, short writes/reads, TLS policy, cleanup on failure)");
+    puts("Chat upload: PASS (real Base64, 20s WAV byte match, short writes/reads, TLS policy, cleanup on failure)");
 }

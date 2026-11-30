@@ -41,7 +41,7 @@ typedef enum { HOME, HISTORY, READING, MENU } page_t;
 static _Atomic page_t s_page;
 static int s_selected;
 static int64_t s_battery_at;
-static const char *HOME_HINT = "短按确定逗一逗 / 长按说话 / 长下键历史";
+static const char *HOME_HINT = "长按说话 " CHAT_RECORD_LIMIT_TEXT "   短按确定互动   长下键历史";
 static const char *const LOCAL_THOUGHTS[] = {"云今天，大概也不想上班。", "没什么大事，想发会儿呆。", "有些问题，睡醒再想。", "今天的风，像在赶末班车。"};
 
 static void memory_log(const char *phase) {
@@ -103,7 +103,8 @@ static esp_err_t record(size_t *bytes) {
     if (e != ESP_OK) return e;
     uint8_t *chunk = malloc(2048);
     if (!chunk) { bsp_audio_sleep(); return ESP_ERR_NO_MEM; }
-    chat_ui_message("我在听。",CHAT_NEUTRAL,s_current.pose,"继续按住说话   松开确定发送");
+    chat_ui_message("我在听，" CHAT_RECORD_LIMIT_TEXT "。",CHAT_NEUTRAL,s_current.pose,
+                    "继续按住说话   松开或到时发送");
     memory_log("record");
     while (*bytes < CHAT_MAX_PCM && atomic_load(&s_ok_held) && !atomic_load(&s_released)) {
         size_t n = CHAT_MAX_PCM - *bytes < 2048 ? CHAT_MAX_PCM - *bytes : 2048;

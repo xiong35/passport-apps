@@ -3,6 +3,7 @@
 #include "bsp_display.h"
 #include "bsp_i2c.h"
 #include "chat_app.h"
+#include "chat_core.h"
 #include "esp_log.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
@@ -64,7 +65,7 @@ static bool launcher(void) {
     lv_obj_t *page=panel(NULL,0,0,240,320,0x111d28);
     label(page,24,28,"Passport",0xfaf4e8);
     static const char *const names[]={"Cubee  随身问答","海洋观察窗","设备设置"};
-    static const char *const details[]={"按住说话","看海  收集图鉴","配网与校时"};
+    static const char *const details[]={"按住说话 " CHAT_RECORD_LIMIT_TEXT,"看海  收集图鉴","配网与校时"};
     for(unsigned i=0;i<LAUNCHER_ITEMS;i++) {
         lv_obj_t *card=panel(page,19,65+65*i,202,55,0x1a2e3e);
         launcher_cards[i]=card;

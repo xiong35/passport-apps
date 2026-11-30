@@ -6,7 +6,7 @@ Cubee 来自 [Bible Strong Avatar Lab](https://avatars.bible-strong.app/) 的 [�
 
 ## 文件与成本
 
-[资产目录](../assets/images/cubee/) 保留 cubee.avatar.json、21 个 SVG、21 个 96×96 PNG 与 cubee_assets.c。PNG 用于预览；固件编入 C 的 LVGL ARGB8888 常量，字节顺序 BGRA，共 774,144 字节像素，不在设备上运行 3D 引擎。LVGL 透明合成至 RGB565 显示缓冲，不分配完整 21 张图片的 RAM 副本。
+[资产目录](../assets/images/cubee/) 保留 cubee.avatar.json、21 个 SVG、21 个 96×96 PNG 与 cubee_assets.c。PNG 保留原始预览画布。固件裁切完全透明的边缘，使用 ARGB8888 存储可见范围，并恢复各姿态在原画布上的偏移。LVGL 透明合成至 RGB565 显示缓冲，不分配完整 21 张图片的 RAM 副本。
 
 表情顺序为 neutral、happy、surprised、sad、confused、inspecting、sleepy；姿态顺序为 oblique、down、up，旋转参数分别为 [-8,-28,-8]、[22,12,5]、[-22,18,-12]。不包含正面或镜像左右侧头。源模型未修改，静止取样并仅保留七种表情；每个新回答选择不同于上次的姿态。
 

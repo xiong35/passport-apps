@@ -10,12 +10,12 @@ Activate ESP-IDF 5.5.3, then run `./tools/validate.sh`. This retains all upstrea
 
 See the [application specification](../apps/chat/docs/product-plan.md), [integration](../apps/chat/docs/integration.md), [acceptance plan](../apps/chat/docs/acceptance.md), [references](../apps/chat/docs/references.md), and [font provenance](docs/chat-font.md).
 
-The partition table differs from upstream: NVS 88 KiB, PHY 4 KiB, factory at `0x20000` (7040 KiB), audio scratch at `0x700000` (1 MiB). Only flash a verified merged image at `0x0` after authorization. It can reset stored settings/answers. To preserve existing data on a compatible layout, use an application-only update at `0x20000`.
+The partition table differs from upstream: NVS 88 KiB, PHY 4 KiB, factory at `0x20000` (7424 KiB), audio scratch at `0x760000` (640 KiB, up to 20 seconds). Only flash a verified merged image at `0x0` after authorization. It can reset stored settings/answers. For an earlier Passport layout, upgrade the application first and the partition table second, preserving the NVS and PHY sectors. Subsequent updates with the same layout can update the application only at `0x20000`.
 
 
 Reef uses six habitats and 29 animated species. Up follows the selected visitor, Down returns to the wide view, OK selects the next visitor, holding OK opens the catalogue, and holding Up returns to the launcher. Hold OK on Reef in the launcher to keep the display awake during that session. The catalogue stores discovery status in NVS. Species details include two sentences on habitat or behavior. Reef uses local time (default UTC+8) once the device clock is valid. Device Settings can sync the clock over saved Wi-Fi or from a browser connected to the Passport hotspot. Cubee uses the shared clock and synchronizes it when required for TLS. Reef can run offline with a dim shallow-water palette before that.
 
-The Reef frame data lives in Flash. To repack the approved PNGs with ffmpeg installed, run from the repository root:
+The Reef frame data lives in Flash as RGB565 with a separate 8-bit alpha plane; light layers use alpha-only masks. To repack the approved PNGs with ffmpeg installed, run from the repository root:
 
 ```sh
 python3 firmware/tools/pack-reef.py apps/reef/assets/library-v2.2 \

@@ -7,7 +7,11 @@
 #define CHAT_ID_CAP 201
 #define CHAT_MODEL_CAP 161
 #define CHAT_KEY_CAP 513
-#define CHAT_MAX_PCM (16000u * 2u * 30u)
+#define CHAT_RECORD_SECONDS 20
+#define CHAT_STRING_INNER(value) #value
+#define CHAT_STRING(value) CHAT_STRING_INNER(value)
+#define CHAT_RECORD_LIMIT_TEXT "最多 " CHAT_STRING(CHAT_RECORD_SECONDS) " 秒"
+#define CHAT_MAX_PCM (16000u * 2u * CHAT_RECORD_SECONDS)
 #define CHAT_REQUEST_TAIL "\"}]}]}"
 #define CHAT_DEFAULT_MODEL "doubao-seed-2-1-lite-260915"
 #define CHAT_COOLDOWN_SECONDS 1800

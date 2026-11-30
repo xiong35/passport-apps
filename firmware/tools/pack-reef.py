@@ -72,15 +72,18 @@ def descriptor(name, width, height, data, color, bpp, stride=None):
         f'.stride={stride or width*bpp}}},.data_size={len(data)},.data={symbol}+{offset}}}')
 
 
-def argb(rgba):
-    image = bytearray(rgba)
-    image[0::4], image[2::4] = image[2::4], image[0::4]
-    return image
-
-
 def rgb565(rgba):
     return b''.join(struct.pack('<H', ((r>>3)<<11)|((g>>2)<<5)|(b>>3))
                     for r,g,b in zip(rgba[0::4],rgba[1::4],rgba[2::4]))
+
+
+def sprite(rows, width, height):
+    # LVGL expects a little-endian RGB565 plane followed by the A8 plane.
+    # The alpha stride is exactly half of the (aligned) color stride.
+    stride = (width*2+3)&~3
+    color = b''.join(rgb565(row).ljust(stride,b'\x00') for row in rows)
+    alpha = b''.join(row[3::4].ljust(stride//2,b'\x00') for row in rows)
+    return descriptor('sprite',width,height,color+alpha,'LV_COLOR_FORMAT_RGB565A8',2,stride)
 
 
 def light_mask(key, rgba, w, h):
@@ -127,10 +130,10 @@ for i, animal in enumerate(manifest['animals']):
     for frame in range(6):
         x,y = x0+frame%3*w,y0+frame//3*h
         rows = [atlas[(row*w*3+x)*4:(row*w*3+x+width)*4] for row in range(y,y+height)]
-        frames.append(descriptor('sprite',width,height,argb(b''.join(rows)),'LV_COLOR_FORMAT_ARGB8888',4))
+        frames.append(sprite(rows,width,height))
         if directional:
-            flipped = b''.join(b''.join(row[k:k+4] for k in range(len(row)-4,-1,-4)) for row in rows)
-            mirrors.append(descriptor('mirror',width,height,argb(flipped),'LV_COLOR_FORMAT_ARGB8888',4))
+            flipped = [b''.join(row[k:k+4] for k in range(len(row)-4,-1,-4)) for row in rows]
+            mirrors.append(sprite(flipped,width,height))
     frame_name = f'frames_{i+1:02d}'
     mirror_name = f'mirror_{i+1:02d}' if directional else 'NULL'
     definitions.append(f'static const lv_image_dsc_t {frame_name}[6] = {{\n    '+',\n    '.join(frames)+'\n};')

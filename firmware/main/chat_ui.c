@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include <string.h>
 LV_FONT_DECLARE(passport_cjk_16);
+enum { AVATAR_X=16, AVATAR_Y=190 };
 static lv_obj_t *s_title, *s_panel, *s_body, *s_hint, *s_battery, *s_avatar;
 static lv_obj_t *s_shadow, *s_shadow2, *s_tail, *s_margin;
 static uint8_t s_face = 255, s_pose = 255;
@@ -52,7 +53,7 @@ bool chat_ui_init(void) {
     s_margin = box(screen,24,54,1,125,0xd2b49c,0);
     s_tail = box(screen,40,187,14,14,0xeadfcb,3);
     lv_obj_set_style_transform_pivot_x(s_tail,7,0); lv_obj_set_style_transform_pivot_y(s_tail,7,0); lv_obj_set_style_transform_rotation(s_tail,450,0);
-    s_avatar = lv_image_create(screen); lv_obj_set_pos(s_avatar,16,190);
+    s_avatar = lv_image_create(screen);
     s_hint = passport_footer(screen,0x302925,0xddc4b1,"稍等片刻  问答正在准备");
     lv_screen_load(screen);
     if(old) lv_obj_delete(old);
@@ -86,13 +87,17 @@ static void avatar(uint8_t expression, uint8_t pose) {
     if (expression>=CHAT_EXPRESSION_COUNT) expression=CHAT_NEUTRAL;
     if (pose>2) pose=0;
     if (s_face==expression&&s_pose==pose) return;
-    s_face=expression;s_pose=pose;lv_image_set_src(s_avatar,cubee_images[expression][pose]);
+    const cubee_image_t *frame=&cubee_images[expression][pose];
+    s_face=expression;
+    s_pose=pose;
+    lv_image_set_src(s_avatar,frame->image);
+    lv_obj_set_pos(s_avatar,AVATAR_X+frame->x,AVATAR_Y+frame->y);
 }
 void chat_ui_result(const chat_answer_t *answer, bool history) {
     if (!bsp_lvgl_lock(1000)) return;
     mode(true);lv_label_set_text(s_title,"CUBEE");set_body(answer->text);avatar(answer->expression,answer->pose);
     lv_label_set_text(s_hint,history?"上下滚动   确定回历史   长按上回问答":
-                                 "上下滚动   确定互动   长确定说话   长下历史   长上设置");
+                                 "长按说话 " CHAT_RECORD_LIMIT_TEXT "   上下滚动   确定互动   长下历史   长上菜单");
     lv_obj_scroll_to_y(s_panel,0,LV_ANIM_OFF);bsp_lvgl_unlock();
 }
 void chat_ui_message(const char *text, uint8_t expression, uint8_t pose, const char *hint) {
