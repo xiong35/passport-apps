@@ -1,0 +1,222 @@
+[
+  {
+    "id": "whale-shark-v1",
+    "width": 1774,
+    "height": 887,
+    "bit_depth": 8,
+    "png_color_type": 6,
+    "has_alpha_channel": true,
+    "bytes": 774936,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "manta-v1",
+    "width": 1448,
+    "height": 1086,
+    "bit_depth": 8,
+    "png_color_type": 6,
+    "has_alpha_channel": true,
+    "bytes": 530471,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "whale-shark-v2-coarse",
+    "width": 1774,
+    "height": 887,
+    "bit_depth": 8,
+    "png_color_type": 6,
+    "has_alpha_channel": true,
+    "bytes": 298879,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "manta-v2-coarse",
+    "width": 1536,
+    "height": 1024,
+    "bit_depth": 8,
+    "png_color_type": 6,
+    "has_alpha_channel": true,
+    "bytes": 712404,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "sea-nettle-v1-coarse",
+    "width": 1536,
+    "height": 1024,
+    "bit_depth": 8,
+    "png_color_type": 6,
+    "has_alpha_channel": true,
+    "bytes": 839011,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "humpback-v1-medium-coarse",
+    "width": 1854,
+    "height": 848,
+    "bit_depth": 8,
+    "png_color_type": 6,
+    "has_alpha_channel": true,
+    "bytes": 581719,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "whale-shark-v3-medium-coarse",
+    "width": 1854,
+    "height": 848,
+    "bit_depth": 8,
+    "png_color_type": 6,
+    "has_alpha_channel": true,
+    "bytes": 646650,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "humpback-v2-balanced",
+    "width": 1855,
+    "height": 848,
+    "bit_depth": 8,
+    "png_color_type": 6,
+    "has_alpha_channel": true,
+    "bytes": 620734,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "whale-shark-v4-balanced",
+    "width": 1835,
+    "height": 857,
+    "bit_depth": 8,
+    "png_color_type": 6,
+    "has_alpha_channel": true,
+    "bytes": 670482,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "humpback-scale-v3-immersive",
+    "width": 1086,
+    "height": 1448,
+    "bit_depth": 8,
+    "png_color_type": 2,
+    "has_alpha_channel": false,
+    "bytes": 1188163,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "humpback-scale-v4-refined-ocean",
+    "width": 1086,
+    "height": 1448,
+    "bit_depth": 8,
+    "png_color_type": 2,
+    "has_alpha_channel": false,
+    "bytes": 1646498,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "batch-whale-shark-v1",
+    "width": 2172,
+    "height": 724,
+    "bit_depth": 8,
+    "png_color_type": 6,
+    "has_alpha_channel": true,
+    "bytes": 768447,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "batch-manta-v1",
+    "width": 1422,
+    "height": 1106,
+    "bit_depth": 8,
+    "png_color_type": 6,
+    "has_alpha_channel": true,
+    "bytes": 660133,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "batch-clownfish-v1",
+    "width": 1536,
+    "height": 1024,
+    "bit_depth": 8,
+    "png_color_type": 6,
+    "has_alpha_channel": true,
+    "bytes": 1011041,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "batch-sea-nettle-v2",
+    "width": 1024,
+    "height": 1536,
+    "bit_depth": 8,
+    "png_color_type": 6,
+    "has_alpha_channel": true,
+    "bytes": 1358889,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "batch-barreleye-v1",
+    "width": 1536,
+    "height": 1024,
+    "bit_depth": 8,
+    "png_color_type": 6,
+    "has_alpha_channel": true,
+    "bytes": 1016107,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "background-tropical-shallows-v1",
+    "width": 1086,
+    "height": 1448,
+    "bit_depth": 8,
+    "png_color_type": 2,
+    "has_alpha_channel": false,
+    "bytes": 1601089,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "background-temperate-open-water-v1",
+    "width": 1086,
+    "height": 1448,
+    "bit_depth": 8,
+    "png_color_type": 2,
+    "has_alpha_channel": false,
+    "bytes": 1583364,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "background-deep-midwater-v1",
+    "width": 1086,
+    "height": 1448,
+    "bit_depth": 8,
+    "png_color_type": 2,
+    "has_alpha_channel": false,
+    "bytes": 1487089,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "batch-clownfish-v2-tiny",
+    "width": 1536,
+    "height": 1024,
+    "bit_depth": 8,
+    "png_color_type": 6,
+    "has_alpha_channel": true,
+    "bytes": 648020,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "batch-sea-nettle-v3-tiny",
+    "width": 1536,
+    "height": 1024,
+    "bit_depth": 8,
+    "png_color_type": 6,
+    "has_alpha_channel": true,
+    "bytes": 1043385,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  },
+  {
+    "id": "batch-barreleye-v2-anatomy",
+    "width": 1774,
+    "height": 887,
+    "bit_depth": 8,
+    "png_color_type": 6,
+    "has_alpha_channel": true,
+    "bytes": 176875,
+    "note": "只读文件结构检查，不代表透明边缘、网格、色板或解剖已通过。"
+  }
+]

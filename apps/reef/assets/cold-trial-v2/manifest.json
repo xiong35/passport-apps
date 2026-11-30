@@ -1,0 +1,220 @@
+{
+  "status": "cold-start-executable; assets-failed; visual-playback-review-incomplete",
+  "generation_method": "built-in ImageGen",
+  "generation_calls_planned": 4,
+  "git_touched": false,
+  "formal_app_code_changed": false,
+  "sprites": [
+    {
+      "id": "clownfish",
+      "scientific_name": "Amphiprion ocellaris",
+      "life_stage": "adult",
+      "size_metric": "source length, SL/TL not specified",
+      "source_size_kind": "average + maximum",
+      "source_size_range": {
+        "average_m": 0.08,
+        "maximum_m": 0.11,
+        "lower_m": null
+      },
+      "reference_size_m": 0.08,
+      "source_urls": [
+        "https://animaldiversity.org/accounts/Amphiprion_ocellaris/",
+        "https://pubmed.ncbi.nlm.nih.gov/30659085/"
+      ],
+      "source_access_date": "2026-11-27",
+      "tier": "S",
+      "body_axis_px_target": 20,
+      "body_bbox_area_max": 400,
+      "palette_max": 5,
+      "display_scale": 1,
+      "frame_count": 6,
+      "columns": 3,
+      "rows": 2,
+      "cell_px_target": [
+        32,
+        24
+      ],
+      "anchor_px": [
+        11,
+        12
+      ],
+      "durations_ms": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "phase_plan": "research.md#逐帧计划（生成前制定）",
+      "movement_evidence": "research.md",
+      "raw_image": "raw/clownfish-attempt2.png",
+      "actual_image_px": [
+        1774,
+        887
+      ],
+      "measurement_status": "raw measured; NOT standardized; failed alpha/palette/grid validation",
+      "prompt": "prompts.md#clownfish",
+      "references": [
+        "repo:apps/reef/assets/studies-20261127/humpback-scale-v4-refined-ocean.png (visual calibration only, not image input)"
+      ],
+      "review": "review.md",
+      "raw_images": [
+        "raw/clownfish-attempt1.png",
+        "raw/clownfish-attempt2.png"
+      ],
+      "selected_attempt_reason": "Smaller silhouette better matches target display size",
+      "actual_standardized_body_axis_px": null,
+      "actual_standardized_palette": null,
+      "validation_status": "failed-numeric-and-alpha; motion-quality-unverified"
+    },
+    {
+      "id": "manta",
+      "scientific_name": "Mobula birostris",
+      "life_stage": "adult",
+      "size_metric": "disc width",
+      "source_size_kind": "typical approximate adult size; not arithmetic mean",
+      "source_size_range": {
+        "typical_m": 4,
+        "anecdotal_upper_m": 8.8,
+        "lower_m": null
+      },
+      "reference_size_m": 4,
+      "source_urls": [
+        "https://media.fisheries.noaa.gov/2022-09/Giant-Manta-Ray-Framework.pdf",
+        "https://sicb.org/abstracts/swimming-kinematics-of-manta-rays-oscillatory-winged-propulsion-by-a-large-pelagic-batoid/"
+      ],
+      "source_access_date": "2026-11-27",
+      "tier": "XL",
+      "body_axis_px_target": 72,
+      "body_bbox_area_max": 5184,
+      "palette_max": 10,
+      "display_scale": 2,
+      "frame_count": 6,
+      "columns": 3,
+      "rows": 2,
+      "cell_px_target": [
+        96,
+        96
+      ],
+      "anchor_px": [
+        48,
+        38
+      ],
+      "durations_ms": [
+        500,
+        500,
+        500,
+        500,
+        500,
+        500
+      ],
+      "phase_plan": "research.md#逐帧计划（生成前制定）",
+      "movement_evidence": "research.md",
+      "raw_image": "raw/manta-attempt1.png",
+      "actual_image_px": [
+        1536,
+        1024
+      ],
+      "measurement_status": "raw measured; NOT standardized; failed alpha/palette/grid validation",
+      "prompt": "prompts.md#manta",
+      "references": [
+        "repo:apps/reef/assets/studies-20261127/humpback-scale-v4-refined-ocean.png (visual calibration only, not image input)"
+      ],
+      "review": "review.md",
+      "raw_images": [
+        "raw/manta-attempt1.png",
+        "raw/manta-attempt2.png"
+      ],
+      "selected_attempt_reason": "Retry has no fully opaque pixels; keep original for primary preview, both remain failed",
+      "actual_standardized_body_axis_px": null,
+      "actual_standardized_palette": null,
+      "validation_status": "failed-numeric-and-alpha; motion-quality-unverified"
+    }
+  ],
+  "background": {
+    "base": "raw/base-attempt1.png",
+    "light": "raw/light-attempt1.png",
+    "target_px": [
+      120,
+      160
+    ],
+    "actual_px": {
+      "base": [
+        1122,
+        1402
+      ],
+      "light": [
+        1122,
+        1402
+      ]
+    },
+    "composite_order": [
+      "base",
+      "light",
+      "sprite"
+    ],
+    "composite_mode": "source-over",
+    "period_seconds": 12,
+    "opacity_formula": "D*(0.10+0.04*sin(2*pi*t/12+phi))",
+    "D": 1,
+    "phi": 0,
+    "opacity_range": [
+      0.06,
+      0.14
+    ],
+    "observation_light": false,
+    "measurement_status": "Same raw size, but not target aspect or logical grid; CSS fills 240x320 preview only"
+  },
+  "license": {
+    "generated_assets": "OpenAI built-in ImageGen; trial only; no third-party image incorporated",
+    "style_reference": "Repository source/author/license not provided in read docs; unverified"
+  },
+  "generation_calls_actual": 6,
+  "review": "review.md",
+  "validation": {
+    "spec_independently_executable": true,
+    "production_ready": false,
+    "browser_actual_playback_seconds": 11.55,
+    "fish_completed_cycles_at_pause": 16,
+    "manta_completed_cycles_at_pause": 3,
+    "continuous_visual_three_cycles_verified": false,
+    "light_checkpoints_verified": false,
+    "light_formula_checkpoints": [
+      {
+        "t": 0,
+        "opacity": 0.1,
+        "visual_status": "unverified"
+      },
+      {
+        "t": 3,
+        "opacity": 0.14,
+        "visual_status": "unverified"
+      },
+      {
+        "t": 6,
+        "opacity": 0.1,
+        "visual_status": "unverified"
+      },
+      {
+        "t": 9,
+        "opacity": 0.06,
+        "visual_status": "unverified"
+      },
+      {
+        "t": 12,
+        "opacity": 0.1,
+        "visual_status": "unverified"
+      }
+    ],
+    "evidence": [
+      "evidence/preview-playing.jpg",
+      "measurements.json"
+    ],
+    "browser_blocker": "download-event wait did not return; upstream interrupted after about 398 seconds; no download path returned; not user cancellation"
+  },
+  "post_trial_user_correction": {
+    "manta": "User requires side view and larger visual presence; original trial unchanged; revised spec/atlas handled separately upstream",
+    "status": "not applied to frozen trial"
+  }
+}

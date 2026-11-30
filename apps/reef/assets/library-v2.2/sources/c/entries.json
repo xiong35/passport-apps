@@ -1,0 +1,873 @@
+[
+  {
+    "id": 21,
+    "name": "夏威夷短尾鱿",
+    "scientific_name": "Euprymna scolopes",
+    "life_stage": "成体",
+    "size_m": 0.035,
+    "size_metric": "mantle_length",
+    "source_size_kind": "最大值",
+    "source_size_range": "外套膜长上限 3.5 cm（本稿按上限校准）",
+    "source_urls": [
+      "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/hawaiian-bobtail-squid",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5884957/"
+    ],
+    "movement_evidence": "蒙特雷湾水族馆 Cool facts 记载白天埋沙、夜间出沙；研究 Figure 2F/G 及 Figure 2 前文记录双鳍展开波动、圆胴保持，安静悬停也有鳍游。仅采用鳍游，不呈现研究中的避敌情境。",
+    "motion": "夜间缓游；两枚侧鳍微摆，短腕末端小幅滞后，头眼和圆胴稳定。",
+    "tier": "S",
+    "colors": 5,
+    "scale": 1,
+    "cell": [
+      36,
+      28
+    ],
+    "anchor_px": [
+      16,
+      14
+    ],
+    "durations_ms": [
+      150,
+      125,
+      110,
+      125,
+      140,
+      150
+    ],
+    "phase_plan": [
+      "侧鳍居中",
+      "抬升",
+      "高点",
+      "扫回中位",
+      "低点",
+      "向中位回升"
+    ],
+    "key_hex": "#FF00FF",
+    "appendage_note": "短腕收拢；夜间游动组仅代表一个动作，白天埋沙是另外的场景与动作。视觉不主动显示腹部反照明。",
+    "raw": "21-raw.png",
+    "raw_image": "21-raw.png",
+    "actual_image_px": [
+      1422,
+      1106
+    ],
+    "actual_color_type": 2,
+    "prompt": "Use case: stylized-concept. Asset type: implementation source for a tiny marine observation pixel game. Generate ONE sprite atlas, exactly 3 equal columns by 2 equal rows, exactly SIX sprites, row-major. Each sprite is centered inside its own equal cell with wide clear margins and with the specified body anchor at the same relative coordinates. Every cell contains the SAME individual at the SAME size and viewing angle, SIX successive keyframes of ONE subtle seamless animation. Flat sharply stepped big square pixel clusters, hard hard edges, no anti-aliasing, no dithering, no painterly grain or gradients. Quiet, naturalistic, legible shapes and a very limited shared palette. Fill the ENTIRE image with perfectly uniform flat opaque #FF00FF pure magenta chroma key, no borders/dividers or transparent checkerboard. Never use magenta in the animal. Only the six animals and the flat key. No lettering, grid, ground, water, shadows, bubbles, light glow or decorations. Keep identical camera, lighting, stable body proportions, feature positions and markings; no translations, no endpoint duplicate. Read frames from left to right, upper row then lower row.\nAnimal: adult Hawaiian bobtail squid, Euprymna scolopes, 3.5 cm mantle length / S budget, the rounded short teardrop mantle no more than 20 logical pixels and only five opaque colors. 36x28 logical cell. Fixed horizontal side profile at body depth: mantle left, head and compact short clustered arms right, eye a single dark pixel; rounded mantle and pair of little round lateral 'ear' fins, cream with muted copper and brown speckles and dark dark brown eye. Fins attach to both sides halfway down the mantle; the far fin is partly hidden. The same small dots of camouflage in every pose. No neon and no exposed abdominal light, no large fins at tail, no long trailing feeding tentacles. Animate a slow nocturnal swim with fixed mantle-center at pixel 16,14 and gentle fins only. Phases 0, 1/6, 2/6, 3/6, 4/6, 5/6: lateral fin neutral, rising, top, moving through neutral, low, returning to neutral; the short arm tips passively follow a little late, morphology and eye stay fixed. Forward drift is separate from the image. Make clear one signature round fin near the fixed mid-mantle. Five colors maximum.",
+    "known_issues": [
+      "原图为不透明抠色底。需按统一像素网格裁切、调色与验收。",
+      "六格齐全，短圆胴可辨。下排主体在等分格内上移约 5% 格高，鳍边与浅色斑点小幅变化；需用头眼或圆胴重新锚定。"
+    ],
+    "body_axis_px_target": 20,
+    "body_bbox_area_max": 400,
+    "frame_count": 6,
+    "columns": 3,
+    "rows": 2,
+    "source_access_date": "2026-11-27",
+    "size_reference_note": "表现个体尺寸是制作设定，尺寸来源及口径见各条证据字段。",
+    "review": "raw-layout-candidate",
+    "measurement_status": "原图尺寸已读取，逻辑像素、主体和循环尚未验收",
+    "reference_size_m": 0.035,
+    "palette_max": 5,
+    "display_scale": 1,
+    "cell_px_target": [
+      36,
+      28
+    ],
+    "references": [
+      "海洋观察窗素材制作规范 v2.1 调色板与像素分档，仅文字约束"
+    ],
+    "generation_method": "built-in ImageGen, one call per six-frame atlas",
+    "phase_fractions": [
+      "0",
+      "1/6",
+      "2/6",
+      "3/6",
+      "4/6",
+      "5/6"
+    ]
+  },
+  {
+    "id": 22,
+    "name": "欧洲乌贼",
+    "scientific_name": "Sepia officinalis",
+    "life_stage": "成熟雌性",
+    "size_m": 0.21,
+    "size_metric": "dorsal_mantle_length",
+    "source_size_kind": "范围",
+    "source_size_range": "繁殖雌体背胴长 12–29 cm，成熟尺寸 15–22 cm，另有实测成熟雌体 21.3 cm",
+    "source_urls": [
+      "https://www.marlin.ac.uk/species/detail/1098",
+      "https://pubmed.ncbi.nlm.nih.gov/39123755/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5214429/",
+      "https://www2.whoi.edu/site/wp-content/uploads/sites/31/2018/01/Samson_Mooney_etal_2014_JEB_200344.pdf"
+    ],
+    "movement_evidence": "MarLIN Biology review/Size 定义背胴长；2024 年年龄研究图 3 个案实测。Saccadic Movement Strategy Results/Discussion 描述低速鳍游与喷射两类模式；Samson 等论文 Table 1 将缓慢鳍缘波动与缓慢位移关联。",
+    "motion": "侧鳍一道小波沿边缘行进，头眼、胴体和色纹固定，八腕收拢。",
+    "tier": "M",
+    "colors": 6,
+    "scale": 1,
+    "cell": [
+      44,
+      32
+    ],
+    "anchor_px": [
+      20,
+      16
+    ],
+    "durations_ms": [
+      160,
+      160,
+      160,
+      160,
+      160,
+      160
+    ],
+    "phase_plan": [
+      "鳍缘前端起波",
+      "头后",
+      "鳍前中段",
+      "鳍后中段",
+      "波到后端",
+      "波收窄至尾端，前端回起"
+    ],
+    "key_hex": "#FF00FF",
+    "appendage_note": "同一胴体，八腕收拢，长捕食触腕缩回；本组只做鳍游。",
+    "raw": "22-raw.png",
+    "raw_image": "22-raw.png",
+    "actual_image_px": [
+      1470,
+      1070
+    ],
+    "actual_color_type": 2,
+    "prompt": "Use case: stylized-concept. Asset type: implementation source for a tiny marine observation pixel game. Generate ONE sprite atlas, exactly 3 equal columns by 2 equal rows, exactly SIX sprites, row-major. Each sprite is centered inside its own equal cell with wide clear margins and with the specified body anchor at the same relative coordinates. Every cell contains the SAME individual at the SAME size and viewing angle, SIX successive keyframes of ONE subtle seamless animation. Flat sharply stepped big square pixel clusters, hard hard edges, no anti-aliasing, no dithering, no painterly grain or gradients. Quiet, naturalistic, legible shapes and a very limited shared palette. Fill the ENTIRE image with perfectly uniform flat opaque #FF00FF pure magenta chroma key, no borders/dividers or transparent checkerboard. Never use magenta in the animal. Only the six animals and the flat key. No lettering, grid, ground, water, shadows, bubbles, light glow or decorations. Keep identical camera, lighting, stable body proportions, feature positions and markings; no translations, no endpoint duplicate. Read frames from left to right, upper row then lower row.\nAnimal: adult female European common cuttlefish, Sepia officinalis, 21 cm dorsal mantle length / M budget, mantle axis at most 24 logical pixels and six shared opaque colors. 44x32 logical cell. Horizontal side view at body depth, mantle left, one small dark W-shaped pupil and blunt head at right, compact cluster of eight short pointed arms to the right; feeding tentacles remain retracted. Broad flattened oval mantle, with the thin scalloping ribbon fin running its full length, not the stocky little bobtail silhouette. Earthy sand, muted tan and muted cream with the same 3–4 broad mottled markings. ONE very subtle level-hover cycle, filmed animals use slow fin undulations. Anchor mantle center at pixel 20,16, keep eye, head, mantle tuple and marks stable. Phases 0, 1/6, 2/6, 3/6, 4/6, 5/6: one tiny traveling ripple crest progresses from front edge of lateral fin to behind the head, forward mid, rear mid, posterior, then narrows around tail; front begins returning at the seam, arms only gentle passive flex. Do not bend the solid mantle or pulsate the whole silhouette. Body has simple geometry and fin is clearly distinguishable in the pixel silhouette.",
+    "known_issues": [
+      "原图为不透明抠色底。需按统一像素网格裁切、调色与验收。",
+      "六格齐全，原图等分格外接框几乎相同，局部鳍缘态差偏小。缩到胴长 24 px 后需要检查波峰是否仍可见和接缝是否成立。"
+    ],
+    "body_axis_px_target": 24,
+    "body_bbox_area_max": 576,
+    "frame_count": 6,
+    "columns": 3,
+    "rows": 2,
+    "source_access_date": "2026-11-27",
+    "size_reference_note": "表现个体尺寸是制作设定，尺寸来源及口径见各条证据字段。",
+    "review": "raw-layout-candidate",
+    "measurement_status": "原图尺寸已读取，逻辑像素、主体和循环尚未验收",
+    "reference_size_m": 0.21,
+    "palette_max": 6,
+    "display_scale": 1,
+    "cell_px_target": [
+      44,
+      32
+    ],
+    "references": [
+      "海洋观察窗素材制作规范 v2.1 调色板与像素分档，仅文字约束"
+    ],
+    "generation_method": "built-in ImageGen, one call per six-frame atlas",
+    "phase_fractions": [
+      "0",
+      "1/6",
+      "2/6",
+      "3/6",
+      "4/6",
+      "5/6"
+    ]
+  },
+  {
+    "id": 23,
+    "name": "北方裸海蝶",
+    "scientific_name": "Clione limacina",
+    "life_stage": "成体，北极／北大西洋",
+    "size_m": 0.04,
+    "size_metric": "body_length",
+    "source_size_kind": "最大值",
+    "source_size_range": "加拿大北极海洋图集成体全身长上限 4 cm（按上限校准）",
+    "source_urls": [
+      "https://climatelibrary.ecc.gov.nt.ca/dataset/e68b3d07-5b93-4b11-b8d5-d85ea84dc14d/resource/0022e359-d24a-4340-8284-ed6039ac5cf7/download/canadas-arctic-marine-atlas_july2023-update.pdf",
+      "https://onlinelibrary.wiley.com/doi/10.1111/ivb.12103"
+    ],
+    "movement_evidence": "Canada’s Arctic Marine Atlas，Zooplankton/Pteropods 段落给出该种成体可达 4 cm；Satterlie 和 Norekian 摘要说明两翼状附肢沿全长背腹屈曲推进。轻微斜侧视用于辨识两枚翼状足，内脏色块固定，组织边缘不发光。",
+    "motion": "两侧翼状足背腹轻拍，固定轻微斜侧视；躯干和橙色内脏位置稳定。",
+    "tier": "S",
+    "colors": 5,
+    "scale": 1,
+    "cell": [
+      30,
+      34
+    ],
+    "anchor_px": [
+      15,
+      17
+    ],
+    "durations_ms": [
+      125,
+      125,
+      130,
+      125,
+      130,
+      125
+    ],
+    "phase_plan": [
+      "翼足中位",
+      "向背侧扬起",
+      "背侧变向",
+      "幅度中段向腹侧",
+      "腹侧低点",
+      "扫回中段"
+    ],
+    "key_hex": "#FF00FF",
+    "appendage_note": "透明组织仅限身体内部与翼状足，原图是便于后处理的不透明组织候选。",
+    "raw": "23-raw.png",
+    "raw_image": "23-raw.png",
+    "actual_image_px": [
+      1536,
+      1024
+    ],
+    "actual_color_type": 2,
+    "prompt": "Use case: stylized-concept. Asset type: implementation source for a tiny marine observation pixel game. Generate ONE sprite atlas, exactly 3 equal columns by 2 equal rows, exactly SIX sprites, row-major. Each sprite is centered inside its own equal cell with wide clear margins and with the specified body anchor at the same relative coordinates. Every cell contains the SAME individual at the SAME size and viewing angle, SIX successive keyframes of ONE subtle seamless animation. Flat sharply stepped big square pixel clusters, hard hard edges, no anti-aliasing, no dithering, no painterly grain or gradients. Quiet, naturalistic, legible shapes and a very limited shared palette. Fill the ENTIRE image with perfectly uniform flat opaque #FF00FF pure magenta chroma key, no borders/dividers or transparent checkerboard. Never use magenta in the animal. Only the six animals and the flat key. No lettering, grid, ground, water, shadows, bubbles, light glow or decorations. Keep identical camera, lighting, stable body proportions, feature positions and markings; no translations, no endpoint duplicate. Read frames from left to right, upper row then lower row.\nAnimal: adult Arctic Atlantic sea angel Clione limacina, length 4 cm calibration / S, tapered body axis at most 20 logical pixels with a five-color palette. 30x34 logical cell. At body depth, fixed 15-degree quarter profile to make both paddles readable, forward upper-right and tail lower-left, not overhead. Exactly two smooth rounded flipper-like parapodia arising from opposing sides of upper body, simplified pale icy blue tissue, small orange-crimson internal lobe at neck; narrow long oval spindle body, narrowing to simple point, two tiny fixed fore-end nubs, no shell, eyes or smile. It must resemble a small translucent gastropod in form, but paint crisp bounded pale solid color clusters for later transparency processing. No head halo or feathery angel wings. One controlled slow swimming wing beat, researched flippers bend dorsally and ventrally, body stays centered at pixel 15,17 as paddles move from middle to open upward, raised end, intermediate sweep down, low end, returning intermediate. Lock body shape and internal lobe, while near/far flippers can overlap naturally; in silhouette never add a third flap. Six distinct poses and exactly four or five colors, in a crisp chunky tiny sprite.",
+    "known_issues": [
+      "原图为不透明抠色底。需按统一像素网格裁切、调色与验收。",
+      "六格齐全，双翼配色清晰，前端双突和内脏块稳定。前后腕翼角不同，仅外接框变化不足以量化稳定躯干；需核对薄组织 alpha 和两枚翼足跨帧一致性。"
+    ],
+    "body_axis_px_target": 20,
+    "body_bbox_area_max": 400,
+    "frame_count": 6,
+    "columns": 3,
+    "rows": 2,
+    "source_access_date": "2026-11-27",
+    "size_reference_note": "表现个体尺寸是制作设定，尺寸来源及口径见各条证据字段。",
+    "review": "raw-layout-candidate",
+    "measurement_status": "原图尺寸已读取，逻辑像素、主体和循环尚未验收",
+    "reference_size_m": 0.04,
+    "palette_max": 5,
+    "display_scale": 1,
+    "cell_px_target": [
+      30,
+      34
+    ],
+    "references": [
+      "海洋观察窗素材制作规范 v2.1 调色板与像素分档，仅文字约束"
+    ],
+    "generation_method": "built-in ImageGen, one call per six-frame atlas",
+    "phase_fractions": [
+      "0",
+      "1/6",
+      "2/6",
+      "3/6",
+      "4/6",
+      "5/6"
+    ]
+  },
+  {
+    "id": 24,
+    "name": "大西洋海神海蛞蝓",
+    "scientific_name": "Glaucus atlanticus",
+    "life_stage": "成体",
+    "size_m": 0.03,
+    "size_metric": "total_body_length",
+    "source_size_kind": "最大值",
+    "source_size_range": "Naturalis 概览 3 cm、详细描述上限 4.3 cm；SURG 上限 4 cm。按 3 cm 大小制作。",
+    "source_urls": [
+      "https://pelagic-molluscs.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/nsr_taxon.php?id=116646",
+      "https://www.surg.org.au/species/glaucus-atlanticus-forster-1777/",
+      "https://niwa.co.nz/sites/default/files/Super%20Sea%20Slugs_Version%201_2020.pdf"
+    ],
+    "movement_evidence": "SURG Ecological Notes/Additional Notes 及 NIWA 物种小节记录倒浮在水面，银灰解剖背面朝下，蓝色腹足朝上；侧突为带单列指状鳃突的三对基柄。被动末尖屈曲是艺术简化。",
+    "motion": "固定略俯斜侧视，腹足朝上贴水面倒悬，侧突仅末尖随浮动轻弯。",
+    "tier": "XS",
+    "colors": 4,
+    "scale": 1,
+    "cell": [
+      24,
+      22
+    ],
+    "anchor_px": [
+      12,
+      11
+    ],
+    "durations_ms": [
+      260,
+      240,
+      280,
+      250,
+      230,
+      260
+    ],
+    "phase_plan": [
+      "前末尖开始下屈",
+      "相邻末尖跟随",
+      "两处微弱下屈",
+      "前末尖回弹",
+      "后末尖略上屈",
+      "接近中位，后侧尚在恢复"
+    ],
+    "key_hex": "#FF00FF",
+    "appendage_note": "头尾全长用于分档，成对鳃突单独留空间；水面线由场景供给。",
+    "raw": "24-raw.png",
+    "raw_image": "24-raw.png",
+    "actual_image_px": [
+      1312,
+      1199
+    ],
+    "actual_color_type": 2,
+    "prompt": "Use case: stylized-concept. Asset type: implementation source for a tiny marine observation pixel game. Generate ONE sprite atlas, exactly 3 equal columns by 2 equal rows, exactly SIX sprites, row-major. Each sprite is centered inside its own equal cell with wide clear margins and with the specified body anchor at the same relative coordinates. Every cell contains the SAME individual at the SAME size and viewing angle, SIX successive keyframes of ONE subtle seamless animation. Flat sharply stepped big square pixel clusters, hard hard edges, no anti-aliasing, no dithering, no painterly grain or gradients. Quiet, naturalistic, legible shapes and a very limited shared palette. Fill the ENTIRE image with perfectly uniform flat opaque #FF00FF pure magenta chroma key, no borders/dividers or transparent checkerboard. Never use magenta in the animal. Only the six animals and the flat key. No lettering, grid, ground, water, shadows, bubbles, light glow or decorations. Keep identical camera, lighting, stable body proportions, feature positions and markings; no translations, no endpoint duplicate. Read frames from left to right, upper row then lower row.\nAnimal: adult Atlantic blue sea slug Glaucus atlanticus, 3 cm total body length, XS budget, body axis 12 logical pixels and four opaque colors maximum. Target cell 24x22. The elongated tiny tapering horizontally-positioned slug has blunt head to right, taper to left and exactly three paired peduncles along the body bearing attached single-comb fingerlike cerata. Foremost fans a little longer. Pale silver on the underside of this side view is the anatomical dorsum pointing DOWN toward the seafloor; cobalt-blue ventral foot is UP toward the sky as the slug hangs inverted from the water surface. Use a fixed shallow raised oblique SIDE angle (about 15° above horizontal) to reveal the blue upward-facing foot without turning the creature upright. Keep its fixed trunk center at (12,11). One softly drifting float, NOT wing beating; only two outer finger tips compliantly rock one pixel in alternating order. Phases 0, 1/6, 2/6, 3/6, 4/6, 5/6: tiny down flex begins at leading tip, passes to next tip, fully soft down at tips, returns at leading tip, slight up flex in trailing tip, neutral with trailing relaxation; keep body and six fan roots fixed. A simple natural silhouette with no dragon motifs, giant eyes or fins. No water line in art, the engine supplies the location. Four flat colors: deep blue, ocean blue, ice blue, silvery gray.",
+    "known_issues": [
+      "原图为不透明抠色底。需按统一像素网格裁切、调色与验收。",
+      "六格齐全，蓝色腹足边朝上，图中以侧面重叠呈现鳃突。等分格内前三格基准有横移、下排比上排约高 6% 格高；12 px 主体网格特别容易吞掉指状鳃突。"
+    ],
+    "body_axis_px_target": 12,
+    "body_bbox_area_max": 144,
+    "frame_count": 6,
+    "columns": 3,
+    "rows": 2,
+    "source_access_date": "2026-11-27",
+    "size_reference_note": "表现个体尺寸是制作设定，尺寸来源及口径见各条证据字段。",
+    "review": "raw-layout-candidate",
+    "measurement_status": "原图尺寸已读取，逻辑像素、主体和循环尚未验收",
+    "reference_size_m": 0.03,
+    "palette_max": 4,
+    "display_scale": 1,
+    "cell_px_target": [
+      24,
+      22
+    ],
+    "references": [
+      "海洋观察窗素材制作规范 v2.1 调色板与像素分档，仅文字约束"
+    ],
+    "generation_method": "built-in ImageGen, one call per six-frame atlas",
+    "phase_fractions": [
+      "0",
+      "1/6",
+      "2/6",
+      "3/6",
+      "4/6",
+      "5/6"
+    ]
+  },
+  {
+    "id": 25,
+    "name": "太平洋海荨麻水母",
+    "scientific_name": "Chrysaora fuscescens",
+    "life_stage": "成熟水母",
+    "size_m": 0.25,
+    "size_metric": "bell_diameter",
+    "source_size_kind": "平均值",
+    "source_size_range": "成熟伞径平均 25 cm；研究样本描述伸展触手约 1 m",
+    "source_urls": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4848628/",
+      "https://www.youtube.com/watch?v=KOPU6BcV7hU",
+      "https://inverts.wallawalla.edu/Cnidaria/Class-Scyphozoa/Order-Semaeostomeae/Family-Pelagiidae/Chrysaora_fuscescens.html"
+    ],
+    "movement_evidence": "Ponce 等 Figure 1 给出成熟尺寸；MBARI Monterey Bay 官方观测视频说明温和脉动。Walla Walla 大学 Description 描述琥珀伞、约 24 条褐色缘触手、卷曲口腕。短像素可由遮挡归并成少量连续细线，腕和缘触手应有不同粗细和来源。",
+    "motion": "伞缘收放，伞冠锚定；缘触手与中间褶皱口腕响应略滞后。",
+    "tier": "M",
+    "colors": 6,
+    "scale": 1,
+    "cell": [
+      40,
+      76
+    ],
+    "anchor_px": [
+      20,
+      10
+    ],
+    "durations_ms": [
+      230,
+      165,
+      125,
+      170,
+      205,
+      235
+    ],
+    "phase_plan": [
+      "开放低伞，尾端放松",
+      "开始收伞，末端尚未动",
+      "收紧，触手逐步响应",
+      "松伞回开",
+      "接近完全打开，长末端滞后",
+      "伞形近初始，末端将回"
+    ],
+    "key_hex": "#00FF00",
+    "full_extent_m": 1.0,
+    "full_extent_metric": "extended_tentacle_length",
+    "full_silhouette_px_max": 72,
+    "appendage_note": "伞径独立限 24 px；全高上限 72 逻辑 px，从伞顶至末梢。以有效压缩长度留 4 px 画布余量，不按触手拉大伞。",
+    "raw": "25-raw.png",
+    "raw_image": "25-raw.png",
+    "actual_image_px": [
+      1029,
+      1528
+    ],
+    "actual_color_type": 2,
+    "prompt": "Use case: stylized-concept. Asset type: pixel-art sprite source for a 240x320 marine observation game. Generate one 3-COLUMN by 2-ROW game animation atlas. Exactly SIX equal-sized cells in row-major order, anchored consistently at the same position in each cell with generous free space on all edges. Each cell repeats the exact same individual from the same side-profile camera and lighting at the same size during one small seamless motion. Paint flat, hard-edged, visible square pixel clusters, tiny palette, subdued crisp natural colors. Entire image background is a single flat uniform #00FF00 pure chroma-key green. No green in the creature, no transparent checkerboard, no anti-aliasing, no gradient, no grid lines, border, text, bubbles, ground, water, shadow or glow. Only the six whole animals and exactly one flat key color.\nAdult Pacific sea nettle Chrysaora fuscescens, chosen 25 cm bell diameter and 1 m tentacle reference. Render the bell compact at 24 logical pixels across MAX, six shared flat opaque colors, use a 40x76 portrait logical cell and leave most of its height BELOW the 24px-wide bell. Full silhouette at most 72 logical px high to fit small screen. Bell dome is golden amber with a darker rust-brown slender scalloped margin; interior three warm stepped color masses. Body vertical in WATER as seen from fixed horizontal side at the bell's depth. Distinguish the pale ruffled central oral arms and multiple hair-thin dark rusty tentacles around/in perspective from the bell underside, use approximately five or six visibly separate trailing lines after silhouette occlusion as low resolution abstraction of about 24 radial tentacles, no broken isolated marks. Keep every strand visible from top to tip, never cut off or cross the cell boundary. Same attachment points and same count in all six poses. Tips are long teardrop curves, not spiky fireworks. Non-fantasy. Keep crown midpoint anchored at x20 y10 in every cell. One gentle naturally researched bell pulse with lagging trailing filaments: timeline frames 1–6 are fully relaxed and wide, beginning contraction, rim closest together and deepest bell, opening again, almost relaxed and wide, relaxed but tips still gently responding. The crown center stays fixed, only bell rim and narrow trailing curvature change; the six are not independent drawings or duplicate endpoint. Keep gold, rust, and pale cream as main colors.",
+    "known_issues": [
+      "原图为不透明抠色底。需按统一像素网格裁切、调色与验收。",
+      "六格齐全，图中可看出中央浅色褶皱口腕与偏细缘触手。细线跨度大，缩小后易断线。原始伞缘改变明显，须用伞冠对齐并独立测伞径。"
+    ],
+    "body_axis_px_target": 24,
+    "body_bbox_area_max": 576,
+    "frame_count": 6,
+    "columns": 3,
+    "rows": 2,
+    "source_access_date": "2026-11-27",
+    "size_reference_note": "表现个体尺寸是制作设定，尺寸来源及口径见各条证据字段。",
+    "review": "raw-layout-candidate",
+    "measurement_status": "原图尺寸已读取，逻辑像素、主体和循环尚未验收",
+    "reference_size_m": 0.25,
+    "palette_max": 6,
+    "display_scale": 1,
+    "cell_px_target": [
+      40,
+      76
+    ],
+    "references": [
+      "海洋观察窗素材制作规范 v2.1 调色板与像素分档，仅文字约束"
+    ],
+    "generation_method": "built-in ImageGen, one call per six-frame atlas",
+    "phase_fractions": [
+      "0",
+      "1/6",
+      "2/6",
+      "3/6",
+      "4/6",
+      "5/6"
+    ]
+  },
+  {
+    "id": 26,
+    "name": "血腹栉水母",
+    "scientific_name": "Lampocteis cruentiventer",
+    "life_stage": "成体",
+    "size_m": 0.15,
+    "size_metric": "body_length",
+    "source_size_kind": "最大值",
+    "source_size_range": "MBARI 上限 16 cm；2024 栉水母图鉴记载可达约 15 cm；按 15 cm 上限校准",
+    "source_urls": [
+      "https://www.mbari.org/animal/bloody-belly-comb-jelly/",
+      "https://www.whitney.ufl.edu/media/wwwwhitneyufledu/images/files/Illustrated-Guide-to-Ctenophora_Moroz-et-al_2024.pdf",
+      "https://www.youtube.com/watch?v=6luG9mDaGgw"
+    ],
+    "movement_evidence": "MBARI Maximum Size、About 和物种影像说明八列栉板的纤毛推进，以及深色腹部遮蔽发光猎物。2024 图鉴 Figure 2.76 显示双口叶与该种体型。窄带高光代表观察灯在栉板上的反射，出现位置和速度为艺术简化。",
+    "motion": "卵圆双口叶体锁定，不收伞；仅栉列反射小段沿纤毛列经过。",
+    "tier": "S",
+    "colors": 5,
+    "scale": 1,
+    "cell": [
+      28,
+      32
+    ],
+    "anchor_px": [
+      14,
+      16
+    ],
+    "durations_ms": [
+      135,
+      135,
+      135,
+      135,
+      135,
+      135
+    ],
+    "phase_plan": [
+      "反光位于栉列上部",
+      "上中",
+      "中部",
+      "中下部",
+      "下部",
+      "临接点，第二栉列略滞后"
+    ],
+    "key_hex": "#00FF00",
+    "appendage_note": "保持焦点照明条件一致，不把透明画成边缘光雾，不加缘触手。",
+    "raw": "26-raw.png",
+    "raw_image": "26-raw.png",
+    "actual_image_px": [
+      1437,
+      1095
+    ],
+    "actual_color_type": 2,
+    "prompt": "Use case: stylized-concept. Asset type: tiny pixel sprite for marine observation game. Generate one clean SIX FRAME 3 columns × 2 rows atlas on perfectly opaque uniform flat chroma-key #00FF00 pure green background. No green in sprite. Exact same individual, camera, scale and lighting at the same in-cell anchor, one complete motion. Equal-size cells, no dividers, no text, all organisms fully framed with clear space on all sides. Exactly six animals, no other foreground. Crisp chunky square pixels on tiny grid, limited shared palette, simple shapes, no gradients/dithering/soft antialiasing/airbrush or semi-transparent fog. Use same body proportions and silhouette color clusters for stable areas.\nAdult Lampocteis cruentiventer, bloody-belly comb jelly, chosen body reference 0.15 m, S, body length <=20 logical pixels, five opaque color entries. Cell 28×32, anchor body geometric center 14,16. Fixed horizontal gentle quarter side profile at body depth. Upright lobate clear-gelatin rounded pear, has two broad blunt gummy oral lobes at oral lower end, very dark aubergine and blood-wine inner stomach as a large distinct plum cluster, a few hair-thin discrete cold ice blue and muted amber tooth-like comb highlights on just two or three of eight longitudinal rails visible from this angle. Closed rounded body shape, no long trailing filament, no jellyfish bell, no face, nothing in environment. Highlights read as reflected light on comb plates, no radiating emission. One ciliary wave loop: keep all lobe contours, core, and rails absolutely locked; move just a short pale comb highlight segment progressively along each longitudinal rail, rail B a tiny bit behind rail A, from high to upper-middle to middle to lower-middle to low to just before wrap. Exactly four or five flat ink colors: very dark plum, muted wine-red, low-key muted lavender, one ice-blue and one muted-amber accent. No white halo. Though the real body is partially translucent, draw a sharply bounded solid-color living shape for later controlled alpha.",
+    "known_issues": [
+      "原图为不透明抠色底。需按统一像素网格裁切、调色与验收。",
+      "六格齐全，栉板亮点有顺序。每排从左到右的身体锚存在约 4% 格宽的漂移；需以身体或色块对齐，检查保留高光相位与剪除背景。"
+    ],
+    "body_axis_px_target": 20,
+    "body_bbox_area_max": 400,
+    "frame_count": 6,
+    "columns": 3,
+    "rows": 2,
+    "source_access_date": "2026-11-27",
+    "size_reference_note": "表现个体尺寸是制作设定，尺寸来源及口径见各条证据字段。",
+    "review": "raw-layout-candidate",
+    "measurement_status": "原图尺寸已读取，逻辑像素、主体和循环尚未验收",
+    "reference_size_m": 0.15,
+    "palette_max": 5,
+    "display_scale": 1,
+    "cell_px_target": [
+      28,
+      32
+    ],
+    "references": [
+      "海洋观察窗素材制作规范 v2.1 调色板与像素分档，仅文字约束"
+    ],
+    "generation_method": "built-in ImageGen, one call per six-frame atlas",
+    "phase_fractions": [
+      "0",
+      "1/6",
+      "2/6",
+      "3/6",
+      "4/6",
+      "5/6"
+    ]
+  },
+  {
+    "id": 27,
+    "name": "巨型幽灵水母",
+    "scientific_name": "Stygiomedusa gigantea",
+    "life_stage": "大型成熟水母",
+    "size_m": 1.0,
+    "size_metric": "bell_diameter",
+    "source_size_kind": "已知大型个体校准",
+    "source_size_range": "MBARI 记录可超过 1 m，口腕可超过 10 m；本次以约 1 m 伞径选档",
+    "source_urls": [
+      "https://www.mbari.org/animal/giant-phantom-jelly/",
+      "https://www.youtube.com/watch?v=9bzQYKm3xTA",
+      "https://www.youtube.com/watch?v=SxrCohUPjGQ",
+      "https://annualreport.mbari.org/2021/story/chance-observations-go-viral"
+    ],
+    "movement_evidence": "MBARI 物种页、2021 年报及 ROV 影像与说明记录低伞、四条极宽可飘动的长口腕，无缘触手；缓慢微量伞缘起伏是保守动画简化，口腕波动独立滞后。",
+    "motion": "矮而宽的暗酒红伞轻动，四条宽扁口腕在下面滞后飘动；无缘触手。",
+    "tier": "L",
+    "colors": 8,
+    "scale": 1,
+    "cell": [
+      64,
+      128
+    ],
+    "anchor_px": [
+      32,
+      12
+    ],
+    "durations_ms": [
+      360,
+      260,
+      220,
+      300,
+      355,
+      420
+    ],
+    "phase_plan": [
+      "低伞打开，四条口腕舒展",
+      "伞缘开始收，末端保持",
+      "伞缘略收紧，末梢滞后",
+      "伞缘复开，口腕中段响应",
+      "接近开放，末梢弯曲滞后",
+      "伞近初始，口腕末端趋缓"
+    ],
+    "key_hex": "#00FF00",
+    "full_extent_m": 10.0,
+    "full_extent_metric": "oral_arm_length_lower_bound_for_recorded_maximum",
+    "full_silhouette_px_max": 124,
+    "appendage_note": "伞径独立限 40 px，口腕经视觉压缩全高 ≤124 px，完整展示四条宽带的末端，不将此显示比例等同真实尺寸。",
+    "raw": "27-raw.png",
+    "raw_image": "27-raw.png",
+    "actual_image_px": [
+      793,
+      1983
+    ],
+    "actual_color_type": 2,
+    "prompt": "Use case: stylized-concept. Asset type: marine observation game animation. One 3 columns × 2 rows sprite atlas of EXACTLY SIX same-size frames with consistent reference point, separated by clear margins. Layout exactly six equal cells, row order. Draw visually pixelated large square color clusters standing for a genuinely low logical resolution, hard opaque edges, no painterly grain or dithering. Flat uniform solid pure #00FF00 green across the entire canvas for key removal, no green in animal. No grid lines, text, sea, vignette, shadow, halo, soft blur, checkerboard or scene. Only the six whole sprites. Keep identity, angle and scale unchanged between frames.\nIndividual adult giant phantom jelly Stygiomedusa gigantea with a selected bell diameter of 1.0 m, mouth arms potentially >=10 m in the species. A compact 40 logical pixel wide bell max and eight shared opaque colors, L tier. Use 64×128 logical portrait cells with the bell centered with much more space below than above for mouth arms. Crown fixed at local x32 y12. Show full 4 arm ends at a deliberately compressed display length, full height max 124 logical px. Fixed side-profile at bell depth. Heavy low rounded black-wine dome with muted plum/brick-red illumination as if seen by ROV; exactly FOUR separate, wide flat dark maroon oral ribbons, attached BELOW the center of the bell, not hair-thin radial tentacles. Ribbons visibly flow as broad sheets in four visible lanes, unmistakably four tips in every frame. No other hanging appendages. Match authentic organism shape, not a fantasy or white ghost. One slow bell pulse with delayed flex of the same four long ribbon tips. Phases 1–6: relaxed low dome and four trailing ribbons; begins contraction while tips hold; rim pulls in slightly as tips trail; bell opens as ribbon midpoints respond; bell nearly relaxed with end curvature lagging; close to initial bell shape while tips approach initial curve. Keep bell crown unchanged and arm bases attached; no camera bobbing. A quiet subtle pulse, not big size changes. Black-plum, dark burgundy, muted chestnut and muted red accents in broad pixel masses.",
+    "known_issues": [
+      "原图为不透明抠色底。需按统一像素网格裁切、调色与验收。",
+      "六格齐全，四条口腕的末端可在放大静帧辨认，前后有遮挡。原图格之间横向安全间距偏紧，伞顶在等分格内有漂移。需独立锁定伞顶并测伞径，保全四末端再检查循环。"
+    ],
+    "body_axis_px_target": 40,
+    "body_bbox_area_max": 1600,
+    "frame_count": 6,
+    "columns": 3,
+    "rows": 2,
+    "source_access_date": "2026-11-27",
+    "size_reference_note": "表现个体尺寸是制作设定，尺寸来源及口径见各条证据字段。",
+    "review": "raw-layout-candidate",
+    "measurement_status": "原图尺寸已读取，逻辑像素、主体和循环尚未验收",
+    "reference_size_m": 1.0,
+    "palette_max": 8,
+    "display_scale": 1,
+    "cell_px_target": [
+      64,
+      128
+    ],
+    "references": [
+      "海洋观察窗素材制作规范 v2.1 调色板与像素分档，仅文字约束"
+    ],
+    "generation_method": "built-in ImageGen, one call per six-frame atlas",
+    "phase_fractions": [
+      "0",
+      "1/6",
+      "2/6",
+      "3/6",
+      "4/6",
+      "5/6"
+    ]
+  },
+  {
+    "id": 28,
+    "name": "日本蜘蛛蟹",
+    "scientific_name": "Macrocheira kaempferi",
+    "life_stage": "成体雄性",
+    "size_m": 0.183,
+    "size_metric": "carapace_width",
+    "source_size_kind": "实测个体，另列最大值",
+    "source_size_range": "Huang、Yu、Takeda 1990 实测标本甲宽 18.3 cm；蒙特雷湾水族馆甲宽可达 30 cm，足展可达 3.8 m",
+    "source_urls": [
+      "https://zoolstud.sinica.edu.tw/Journals/29.3/207.pdf",
+      "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/japanese-spider-crab",
+      "https://www.montereybayaquarium.org/cams-videos/live-cams/spider-crab-cam"
+    ],
+    "movement_evidence": "Huang、Yu、Takeda 论文 p.208 Measurements；蒙特雷湾水族馆物种页与镜头说明识别 8 条步足与 2 条螯足、经常静止。交替抬落节奏、离地幅度与固定足端地面是制图简化。",
+    "motion": "三分之四正侧视，足尖轮流抬、够、落；坚硬小甲与部分着地的足尖保持稳定。",
+    "tier": "M",
+    "colors": 6,
+    "scale": 1,
+    "cell": [
+      112,
+      64
+    ],
+    "anchor_px": [
+      56,
+      24
+    ],
+    "durations_ms": [
+      350,
+      215,
+      210,
+      300,
+      220,
+      320
+    ],
+    "phase_plan": [
+      "多足在底面承重",
+      "近侧右中足抬离",
+      "右中足前伸",
+      "右中足着地",
+      "另有左足短抬",
+      "左足接近落地"
+    ],
+    "key_hex": "#00FF00",
+    "full_extent_m": 3.8,
+    "full_extent_metric": "species_maximum_claw_to_claw_span",
+    "projected_axis": "carapace_width_separate_from_leg_span",
+    "full_silhouette_width_px_max": 100,
+    "appendage_note": "甲宽独立限 24 px；100 px 是全肢展开显示上限。3.8 m 是物种资料上限，未假设 18.3 cm 标本一定有该足展。",
+    "raw": "28-raw.png",
+    "raw_image": "28-raw.png",
+    "actual_image_px": [
+      2172,
+      724
+    ],
+    "actual_color_type": 2,
+    "prompt": "Use case: stylized-concept. Asset type: pixel art sprite atlas for a tiny marine observation game. One sheet of EXACTLY SIX sequential sprite silhouettes in a 3-column, 2-row rectangular grid, equal cells, row-major. Each organism is fully contained within its cell; wide safe margins. Fixed shape, fixed scale and fixed anchor for the same individual and same naturalistic subdued colors in all frames. Large sharply stepped pixel clusters, no soft edges, no texture, no grain, no shadows. Entire background is a flat unbroken #00FF00 pure green chroma key, no similar green in the animal and no antialiasing. No grid lines, effects, ground, marks or text. Only six specimens on the same flat color.\nAdult Japanese spider crab Macrocheira kaempferi, chosen 18.3 cm adult male carapace width measured in field specimen, independent 3.8 m species upper leg span recorded claw to claw. M budget, carapace width no more than 24 logical pixels and six shared opaque colors. Target cell 112x64, visibly extended whole leg span about 100 logical px maximum, deliberate visual compression, shell does not grow to fit its legs. Three-quarter FRONT at carapace height, mantain eye/face and carapace body anchor at x56 y24. One small hard rust-orange spiny somewhat pear-shaped carapace and two small dark eye points. Exactly FOUR jointed walking legs and ONE front cheliped ending in a thin small orange claw EACH SIDE, total eight walking legs plus two chelipeds. The walking legs are extremely long, threadlike, visibly segmented at an angular knee, with near legs dark caramel and far legs slightly muted to disambiguate. Sparse cream patches. No cartoon face or bold pincers, no spider abdomen. One slow sidestep to the right with the body held level and stable, imagine invisible level ground y58: in frame 1 most feet planted; 2 near right middle foot lifts; 3 that tip gently reaches right while at least four tips still support at baseline; 4 the right foot plants; 5 one left counterpart lifts with all other supports remaining; 6 it approaches baseline or settles, different from frame 1. Keep exact leg count, stable roots, no feet collapsing, no locomotion or carapace drift drawn into sheet. No free-floating/swimming. Camera and carapace edges are fixed at identical in-cell position throughout. Pixel palette dark raisin, rust, medium orange, pale ochre, dark caramel and cream.",
+    "known_issues": [
+      "原图为不透明抠色底。需按统一像素网格裁切、调色与验收。",
+      "六格齐全，较大原图可辨左右各四足和近前两螯，但更接近正视，未充分得到计划的三分之四角。后几格步足有重合，需核对小尺寸下的足数、角度和着地。"
+    ],
+    "body_axis_px_target": 24,
+    "body_bbox_area_max": 576,
+    "frame_count": 6,
+    "columns": 3,
+    "rows": 2,
+    "source_access_date": "2026-11-27",
+    "size_reference_note": "表现个体尺寸是制作设定，尺寸来源及口径见各条证据字段。",
+    "review": "raw-layout-candidate",
+    "measurement_status": "原图尺寸已读取，逻辑像素、主体和循环尚未验收",
+    "reference_size_m": 0.183,
+    "palette_max": 6,
+    "display_scale": 1,
+    "cell_px_target": [
+      112,
+      64
+    ],
+    "references": [
+      "海洋观察窗素材制作规范 v2.1 调色板与像素分档，仅文字约束"
+    ],
+    "generation_method": "built-in ImageGen, one call per six-frame atlas",
+    "phase_fractions": [
+      "0",
+      "1/6",
+      "2/6",
+      "3/6",
+      "4/6",
+      "5/6"
+    ]
+  },
+  {
+    "id": 29,
+    "name": "雀尾螳螂虾",
+    "scientific_name": "Odontodactylus scyllarus",
+    "life_stage": "成体",
+    "size_m": 0.17,
+    "size_metric": "total_length",
+    "source_size_kind": "近最大值",
+    "source_size_range": "FAO 西中太平洋海洋资源指南最大总长约 17 cm；ADW 报告长度 3–18 cm。按大型个体校准。",
+    "source_urls": [
+      "https://www.vliz.be/imisdocs/publications/ocrd/391450.pdf",
+      "https://animaldiversity.org/accounts/Odontodactylus_scyllarus/",
+      "https://pubmed.ncbi.nlm.nih.gov/24395969/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5399772/"
+    ],
+    "movement_evidence": "FAO 分类指南 Reef odontodactylid mantis shrimp 条目支持总长，Land 等 2014 Figure 1d 展示本种从洞口走出，Figure 2 记录扫描和扫视；Daly 等 2017 摘要支持视任务相关的眼球独立转动。",
+    "motion": "洞口停顿、眼柄尖端小幅异步扫视，身体、收起的捕捉肢和尾扇保持固定。",
+    "tier": "M",
+    "colors": 6,
+    "scale": 1,
+    "cell": [
+      34,
+      26
+    ],
+    "anchor_px": [
+      17,
+      15
+    ],
+    "durations_ms": [
+      190,
+      110,
+      160,
+      125,
+      140,
+      175
+    ],
+    "phase_plan": [
+      "双眼大致向前",
+      "近眼略抬",
+      "近眼高位，远眼静",
+      "远眼略降",
+      "近眼回位",
+      "远眼趋向初位"
+    ],
+    "key_hex": "#FF00FF",
+    "appendage_note": "只做静候扫视；洞口、地面和短距离平移均由场景提供。",
+    "raw": "29-raw.png",
+    "raw_image": "29-raw.png",
+    "actual_image_px": [
+      1536,
+      1024
+    ],
+    "actual_color_type": 2,
+    "prompt": "Use case: stylized-concept. Asset type: a precise tiny pixel sprite atlas for a 240x320 marine observation game. Exactly SIX isolated sprites at same relative position in six equal cells, exactly three columns, two rows, row-major. One continuous action for the SAME individual, camera, scale and state. Flat perfectly uniform opaque chroma-key vivid #FF00FF magenta covering the complete background. No vivid magenta in sprite. Chunky stepped pixel art square clusters on low grid, sharply defined details, no antialiasing, gradients or dithering. Quiet naturalistic and subdued. No bubble, ground surface, effects, text, grid lines or shadows. Only six animals and one key color. Keep all fully in their cells.\nAdult peacock mantis shrimp Odontodactylus scyllarus chosen total length 0.17 m adult large, M budget, head-to-tail body <=24 logical px, shared six-color maximum, 34×26 logical cell, fixed anchor at 17,15. True side view, right-facing, tiny angular armored green long segmented body held elongate near ground, broad flat teal edged tail fan to left; sturdy anterior carapace with a few fixed dark mottles; two obvious short independent eye stalks with tiny dark compound eye tips at top-right, warm small folded, thickened strike clubs tucked low under the head, small walking legs below midbody. Match its distinctive red-orange appendages and teal-green abdomen with navy shadow. One gentle animal scanning while almost still at burrow opening (burrow belongs to the scene, not image): lock body, legs, clubs, tail and stalk bases. Only subtle asymmetric eye angle changes across six phases: both roughly ahead; near eye slowly tilts up; near eye raised and far still; far eye rotates a little down; near eye returns; far eye halfway to initial. Tiny simple shifts of the silhouette/pixel of the eyes, maintain exactly two eyes and preserve all other pieces. No shrimp-like curved arched body swimming, boxing pose, human expression, overly long antennae or purple lighting. Six flat colors only: dark maritime blue, teal green, bright olive, burnt orange, muted gold, pale desaturated turquoise.",
+    "known_issues": [
+      "原图为不透明抠色底。需按统一像素网格裁切、调色与验收。",
+      "六格齐全，双眼柄可辨。细小扫视变化可能在 24 px 主体网格下被吞掉。需要核对眼柄之外的胴体/足尖漂移。"
+    ],
+    "body_axis_px_target": 24,
+    "body_bbox_area_max": 576,
+    "frame_count": 6,
+    "columns": 3,
+    "rows": 2,
+    "source_access_date": "2026-11-27",
+    "size_reference_note": "表现个体尺寸是制作设定，尺寸来源及口径见各条证据字段。",
+    "review": "raw-layout-candidate",
+    "measurement_status": "原图尺寸已读取，逻辑像素、主体和循环尚未验收",
+    "reference_size_m": 0.17,
+    "palette_max": 6,
+    "display_scale": 1,
+    "cell_px_target": [
+      34,
+      26
+    ],
+    "references": [
+      "海洋观察窗素材制作规范 v2.1 调色板与像素分档，仅文字约束"
+    ],
+    "generation_method": "built-in ImageGen, one call per six-frame atlas",
+    "phase_fractions": [
+      "0",
+      "1/6",
+      "2/6",
+      "3/6",
+      "4/6",
+      "5/6"
+    ]
+  },
+  {
+    "id": 30,
+    "name": "蓝指海星",
+    "scientific_name": "Linckia laevigata",
+    "life_stage": "成体蓝色个体",
+    "size_m": 0.22,
+    "size_metric": "arm_tip_diameter_2R",
+    "source_size_kind": "研究个体范围换算",
+    "source_size_range": "Mueller 等研究样本平均臂半径计算值各为 4–15 cm 档，按研究定义 2R 换算腕端直径范围为 8–30 cm",
+    "source_urls": [
+      "https://www.int-res.com/articles/ab2011/12/b012p157.pdf",
+      "https://museum.wa.gov.au/online-collections/names/Linckia-laevigata/",
+      "https://animaldiversity.org/accounts/Linckia_laevigata/"
+    ],
+    "movement_evidence": "Mueller 等 Materials and methods 说明臂半径与 2R，Results 记载本种在四种中平均速度最低（8.1 cm/min）。WA Museum Description 与 ADW Physical Description 给出小中央盘、五根圆柱腕和黄色管足。斜侧视让五腕可见，平移由场景执行。",
+    "motion": "附着海底、管足慢爬，在无翻转和无拔高情况下少量末尖贴面伸缩。",
+    "tier": "M",
+    "colors": 6,
+    "scale": 1,
+    "cell": [
+      32,
+      26
+    ],
+    "anchor_px": [
+      16,
+      12
+    ],
+    "durations_ms": [
+      320,
+      360,
+      330,
+      360,
+      330,
+      380
+    ],
+    "phase_plan": [
+      "前末尖向前探",
+      "管足贴面",
+      "后末尖贴面跟进",
+      "侧末尖微调",
+      "后端恢复",
+      "前末尖接近中位"
+    ],
+    "key_hex": "#FF00FF",
+    "appendage_note": "五腕不能同时扑动，不把管足画作直立脚；轻微移位作为场景沿底平移。",
+    "raw": "30-raw.png",
+    "raw_image": "30-raw.png",
+    "actual_image_px": [
+      1536,
+      1024
+    ],
+    "actual_color_type": 2,
+    "prompt": "Use case: stylized-concept. Asset type: tiny marine pixel game sprite source. Generate one rectangular sprite atlas with precisely 3 COLUMNS × 2 ROWS of same size individual cells. Exactly SIX whole animals, identical size, naturalistic silhouette, viewpoint, illumination, pose identity and reference location across all frames. Only subtle sequential pose change. Large square flat hard-edged pixel clusters, no antialiasing or texture, very limited colors. Every other pixel is uniform flat #FF00FF pure opaque magenta chroma key. No similar colors in animal. Give every sprite wide safe margins. No checkerboard, effects, shadow, grid, ground rocks, water, background feature, numbers or decoration.\nAdult blue Linckia sea star (Linckia laevigata), chosen 0.22 m calculated twice mean arm radius from source population diameter range 8–30 cm, M budget, max 24 logical px projected width and just six flat opaque colors, target 32×26 logical cell. Fixed slightly elevated side oblique camera around 30° above bottom, essential to see the FIVE recognizable long cylindrical rounded arms and very small central disc, broad and flattened by perspective; strong long slender blue fingers, not triangular star polygon, no spirals or branching. Its underside stays against an imagined flat seafloor plane beneath it (do not draw floor or shadow). Keep the same true five arms and five roots every frame. Blue and cobalt ink with tiny subdued gold hints of tube feet only where barely visible along front underside, present as a limited cluster over 1–2 px. Anchored at 16,12 center of disk, arms laid out mostly fixed against plane. One extremely slight slow crawl stroke in place with tube-foot contact: leading arm two tiny tip pixels stretch along ground and tube feet grab, set of tube feet plants, tiny trailing arm tip slides, leading arm holds while neighboring right tip readjusts, trailing tips recover, front tip approaches neutral. Do not lift or spread all arms, turn, hop, flap, or spin. It must look like a low-profile attached benthic sea star slowly sliding on hidden tube feet. Maximum 1 logical pixel per tip change and the central disk position is fixed; engine does the subtle translation. Six sequential genuine frames.",
+    "known_issues": [
+      "原图为不透明抠色底。需按统一像素网格裁切、调色与验收。",
+      "六格齐全，较高斜角的五根圆柱腕可辨，部分黄点。需要核对斜侧视视觉是否贴地和极小腕尖/管足差异缩小后是否仍然可见。"
+    ],
+    "body_axis_px_target": 24,
+    "body_bbox_area_max": 576,
+    "frame_count": 6,
+    "columns": 3,
+    "rows": 2,
+    "source_access_date": "2026-11-27",
+    "size_reference_note": "表现个体尺寸是制作设定，尺寸来源及口径见各条证据字段。",
+    "review": "raw-layout-candidate",
+    "measurement_status": "原图尺寸已读取，逻辑像素、主体和循环尚未验收",
+    "reference_size_m": 0.22,
+    "palette_max": 6,
+    "display_scale": 1,
+    "cell_px_target": [
+      32,
+      26
+    ],
+    "references": [
+      "海洋观察窗素材制作规范 v2.1 调色板与像素分档，仅文字约束"
+    ],
+    "generation_method": "built-in ImageGen, one call per six-frame atlas",
+    "phase_fractions": [
+      "0",
+      "1/6",
+      "2/6",
+      "3/6",
+      "4/6",
+      "5/6"
+    ]
+  }
+]

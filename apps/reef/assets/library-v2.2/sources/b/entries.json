@@ -1,0 +1,709 @@
+[
+  {
+    "id": 11,
+    "name": "座头鲸",
+    "scientific_name": "Megaptera novaeangliae",
+    "life_stage": "成体",
+    "size_m": 15,
+    "size_metric": "全长（吻端至尾鳍）",
+    "source_size_range": "最高约60英尺（18.3 m）",
+    "source_size_kind": "maximum",
+    "source_urls": [
+      "https://www.fisheries.noaa.gov/species/humpback-whale",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8317509/"
+    ],
+    "movement_evidence": "NOAA Quick Facts / About the Species 尺寸及长胸鳍。Gough 等用随体记录器和无人机测量包括座头鲸在内六种须鲸的振荡游动。",
+    "motion": "水平巡游，尾柄与水平尾鳍背腹振荡，头躯及胸鳍稳定。",
+    "tier": "XXL",
+    "colors": 12,
+    "scale": 2,
+    "cell": [
+      112,
+      72
+    ],
+    "axis": 96,
+    "anchor": [
+      35,
+      34
+    ],
+    "durations_ms": [
+      260,
+      250,
+      250,
+      260,
+      250,
+      250
+    ],
+    "raw": "11-humpback-whale.png",
+    "key_hex": "#FF00FF",
+    "reference": "/Users/bytedance/my_apps/passport-apps/apps/reef/assets/studies-20261127/humpback-scale-v4-refined-ocean.png",
+    "anatomy": "Match the whale in the supplied project reference for its massive adult body, medium pixel detail, rich slate-blue flat planes, small eye, rostral bumps, pale pleated throat and notably long near-side ivory pectoral flipper with a scalloped leading edge. Source image solely defines the whale shape, pixel style and palette; discard its ocean, lighting, and fish, and retain the reference head-left orientation. The small dorsal hump and the ivory flipper remain visually fixed.",
+    "phases": [
+      "flukes level, crossing toward up",
+      "flukes rise to 3/4 amplitude",
+      "flukes at top and begin rolling toward down",
+      "flukes level and driving down",
+      "flukes near bottom",
+      "flukes just past deepest point, recovering upward"
+    ],
+    "stage": "Measured axial swim cycle in free-swimming baleen whales; simple steady cruise. Up/down bend is concentrated on the far-right caudal peduncle and horizontal flukes, tip ranges 6 to 9 logical pixels above and below neutral.",
+    "prompt": "Create ONE production-source sprite atlas from ONE generation, six frames of ONE Megaptera novaeangliae individual in ONE continuous researched locomotion cycle. Exactly 3 equally wide columns by 2 equally tall rows in a horizontal atlas, read left to right top row then bottom row. Each cell has identical dimensions and strictly identical local body coordinates. Place all six subjects on the same evenly spaced cell-center lattice. Fully fit one whole animal in each cell with generous empty key-colored perimeter; no subject or appendage may cross a grid intersection or cell edge. There are precisely six animals. No dividing lines or labels.\nArt direction: crisp game-cartridge pixel art with clean stepped square edges and a compact shared palette, middle-detail natural history silhouette. Nearest-neighbor appearance, flat pixel clusters only, no dithering, antialiasing or brush/grain texture, no gradients. Confine the whole atlas to at most 12 opaque colors on the animals. Drawing is designed for a 112 by 72 logical-pixel cell with 96 logical pixels maximum for the biological measurement axis (全长（吻端至尾鳍）). Render each animal robustly and close to its logical projection size; real specimen 15 m. Fill the entire backdrop and the spacing between subjects with uninterrupted identical pure flat unlit RGB (255,0,255) #FF00FF chroma key color. All body pigments and shadows must be full opacity and no magenta on the animal. No other background, surface, floor, bubbles, sparkles, fog, halo, water, axis, floating particles, shadow, typography, frames or props.\nCamera: exact same orthographic body-level left-facing SIDE PROFILE in all six cells, no change in lighting, identity, angle, body proportions, or placement. Head, front torso, and fixed markings should be an exact copy in all cells, anchored at the reference body point (logical cell x=35, y=34). Match the whale in the supplied project reference for its massive adult body, medium pixel detail, rich slate-blue flat planes, small eye, rostral bumps, pale pleated throat and notably long near-side ivory pectoral flipper with a scalloped leading edge. Source image solely defines the whale shape, pixel style and palette; discard its ocean, lighting, and fish, and retain the reference head-left orientation. The small dorsal hump and the ivory flipper remain visually fixed.\nLocomotion physics: Measured axial swim cycle in free-swimming baleen whales; simple steady cruise. Up/down bend is concentrated on the far-right caudal peduncle and horizontal flukes, tip ranges 6 to 9 logical pixels above and below neutral.\nFrame progression: 1 (0/6): flukes level, crossing toward up; 2 (1/6): flukes rise to 3/4 amplitude; 3 (2/6): flukes at top and begin rolling toward down; 4 (3/6): flukes level and driving down; 5 (4/6): flukes near bottom; 6 (5/6): flukes just past deepest point, recovering upward. Frame 6 should flow into frame 1, do not duplicate endpoints. Generate this atlas, no text.",
+    "known_issues": [
+      "ImageGen 原稿未标准化，待测等距网格、锚点、原稿洋红边缘去除与连续性。",
+      "尾柄相位集中在小行程，标准化后需确认第1与第4帧尾部仍可区分。"
+    ],
+    "actual_image_px": [
+      1536,
+      1024
+    ],
+    "raw_png_has_alpha": false,
+    "measurement_status": "raw-layout-candidate",
+    "generation_tool": "built-in ImageGen",
+    "columns": 3,
+    "rows": 2,
+    "frame_count": 6,
+    "source_access_date": "2026-11-27",
+    "export_extent": [
+      96,
+      68
+    ]
+  },
+  {
+    "id": 12,
+    "name": "抹香鲸",
+    "scientific_name": "Physeter macrocephalus",
+    "life_stage": "成年雄性",
+    "size_m": 15,
+    "size_metric": "全长（头端至尾鳍）",
+    "source_size_range": "成年雄性可达52英尺（约16 m）",
+    "source_size_kind": "maximum",
+    "source_urls": [
+      "https://www.fisheries.noaa.gov/species/sperm-whale",
+      "https://media.fisheries.noaa.gov/dam-migration/navy_goa_biop_final_41917_opr1.pdf",
+      "https://anatomypubs.onlinelibrary.wiley.com/doi/10.1002/ar.20546",
+      "https://pubmed.ncbi.nlm.nih.gov/15107448/"
+    ],
+    "movement_evidence": "NOAA Quick Facts / Appearance 与 NOAA 2017 BiOp §4.2.6 给出成年雄性体长和外形。Fish 等论文记录鲸豚类水平尾鳍竖向振荡产生推力，作为本物种基本推进方向证据。 Miller 等用随体记录器实测23只抹香鲸潜水步态，记录下降阶段持续尾摆；画面借用该稳定步态，整体路径由场景独立控制。",
+    "motion": "水平潜行，头和躯干稳定，尾柄上下摆；纵向路径由场景移动表达。",
+    "tier": "XXL",
+    "colors": 12,
+    "scale": 2,
+    "cell": [
+      112,
+      64
+    ],
+    "axis": 96,
+    "anchor": [
+      34,
+      33
+    ],
+    "durations_ms": [
+      290,
+      290,
+      290,
+      290,
+      290,
+      290
+    ],
+    "raw": "12-sperm-whale.png",
+    "key_hex": "#FF00FF",
+    "anatomy": "Adult male, immense squared-off blunt forehead taking 30–33% of total body length, short narrow underslung lower jaw, small eye behind the corner of the jaw, short oval pectoral paddle, low rear dorsal hump with two restrained knuckles instead of a tall curved dorsal fin, very broad triangular paired horizontal flukes. Deep blue-gray, dusky graphite, a few restrained warm-gray skin folds along the upper rear flank. Heavy tapered barrel, no humpback pectorals, no dolphin beak and no smiling cartoon face.",
+    "phases": [
+      "fluke beam level starting upward",
+      "tail stock bends upward",
+      "tail at upper reversal",
+      "tail stock passes level driving downward",
+      "tail lower near reversal",
+      "tail is below neutral and lifting into loop"
+    ],
+    "stage": "Quiet underwater cruising uses dorsoventral tail propulsion, without surfacing within this sheet. Keep back and head upright. Only the final 30% of length changes silhouette. Up or down excursion 7 logical pixels; paired flukes stay horizontal and never look like a vertical fish tail.",
+    "prompt": "Create ONE production-source sprite atlas from ONE generation, six frames of ONE Physeter macrocephalus individual in ONE continuous researched locomotion cycle. Exactly 3 equally wide columns by 2 equally tall rows in a horizontal atlas, read left to right top row then bottom row. Each cell has identical dimensions and strictly identical local body coordinates. Place all six subjects on the same evenly spaced cell-center lattice. Fully fit one whole animal in each cell with generous empty key-colored perimeter; no subject or appendage may cross a grid intersection or cell edge. There are precisely six animals. No dividing lines or labels.\nArt direction: crisp game-cartridge pixel art with clean stepped square edges and a compact shared palette, middle-detail natural history silhouette. Nearest-neighbor appearance, flat pixel clusters only, no dithering, antialiasing or brush/grain texture, no gradients. Confine the whole atlas to at most 12 opaque colors on the animals. Drawing is designed for a 112 by 64 logical-pixel cell with 96 logical pixels maximum for the biological measurement axis (全长（头端至尾鳍）). Render each animal robustly and close to its logical projection size; real specimen 15 m. Fill the entire backdrop and the spacing between subjects with uninterrupted identical pure flat unlit RGB (255,0,255) #FF00FF chroma key color. All body pigments and shadows must be full opacity and no magenta on the animal. No other background, surface, floor, bubbles, sparkles, fog, halo, water, axis, floating particles, shadow, typography, frames or props.\nCamera: exact same orthographic body-level left-facing SIDE PROFILE in all six cells, no change in lighting, identity, angle, body proportions, or placement. Head, front torso, and fixed markings should be an exact copy in all cells, anchored at the reference body point (logical cell x=34, y=33). Adult male, immense squared-off blunt forehead taking 30–33% of total body length, short narrow underslung lower jaw, small eye behind the corner of the jaw, short oval pectoral paddle, low rear dorsal hump with two restrained knuckles instead of a tall curved dorsal fin, very broad triangular paired horizontal flukes. Deep blue-gray, dusky graphite, a few restrained warm-gray skin folds along the upper rear flank. Heavy tapered barrel, no humpback pectorals, no dolphin beak and no smiling cartoon face.\nLocomotion physics: Quiet underwater cruising uses dorsoventral tail propulsion, without surfacing within this sheet. Keep back and head upright. Only the final 30% of length changes silhouette. Up or down excursion 7 logical pixels; paired flukes stay horizontal and never look like a vertical fish tail.\nFrame progression: 1 (0/6): fluke beam level starting upward; 2 (1/6): tail stock bends upward; 3 (2/6): tail at upper reversal; 4 (3/6): tail stock passes level driving downward; 5 (4/6): tail lower near reversal; 6 (5/6): tail is below neutral and lifting into loop. Frame 6 should flow into frame 1, do not duplicate endpoints. Generate this atlas, no text.",
+    "known_issues": [
+      "ImageGen 原稿未标准化，待测等距网格、锚点、原稿洋红边缘去除与连续性。",
+      "原图宽1774、高887，不能整除3×2；六个轮廓出现在分区内，需验证规整切分。尾鳍为近侧投影，双瓣分离度低。"
+    ],
+    "actual_image_px": [
+      1774,
+      887
+    ],
+    "raw_png_has_alpha": false,
+    "measurement_status": "raw-layout-candidate",
+    "generation_tool": "built-in ImageGen",
+    "columns": 3,
+    "rows": 2,
+    "frame_count": 6,
+    "source_access_date": "2026-11-27",
+    "export_extent": [
+      96,
+      60
+    ]
+  },
+  {
+    "id": 13,
+    "name": "宽吻海豚",
+    "scientific_name": "Tursiops truncatus",
+    "life_stage": "成体",
+    "size_m": 3,
+    "size_metric": "全长（吻端至尾鳍）",
+    "source_size_range": "6–13英尺（约1.83–3.96 m）",
+    "source_size_kind": "range",
+    "source_urls": [
+      "https://www.fisheries.noaa.gov/species/common-bottlenose-dolphin",
+      "https://www.wcupa.edu/sciences-mathematics/biology/fFish/documents/1993JEBDolphinSwim.pdf",
+      "https://www-dr.wcupa.edu/sciences-mathematics/biology/fFish/documents/2003MMS-Stabilization.pdf"
+    ],
+    "movement_evidence": "NOAA Quick Facts/Appearance；Fish 的宽吻海豚游动运动学记录尾鳍推进和头部振幅小于尾端，适用于水平巡游。",
+    "motion": "水平缓游，尾柄与水平尾鳍上下摆，吻和躯干固定。",
+    "tier": "XL",
+    "colors": 10,
+    "scale": 2,
+    "cell": [
+      84,
+      48
+    ],
+    "axis": 72,
+    "anchor": [
+      23,
+      24
+    ],
+    "durations_ms": [
+      155,
+      145,
+      145,
+      155,
+      145,
+      145
+    ],
+    "raw": "13-common-bottlenose-dolphin.png",
+    "key_hex": "#FF00FF",
+    "anatomy": "Adult common bottlenose dolphin in an unsmiling neutral form with a distinct short thick bottlenose rostrum under its rounded melon, small eye, one sharply sickle-shaped dorsal fin at mid-back, sweep of the pectoral flipper from chest, slick fusiform barrel tapering to horizontal flukes. Slate gray upper body, medium blue-gray sides, pale light gray belly, thin dark underside accents. Restrained flat gray naturalism, no huge eye, no cartoon smile, no jump.",
+    "phases": [
+      "tail center and starting upward",
+      "tail rises",
+      "tail reaches high reversal",
+      "tail passes center downward",
+      "tail reaches near low",
+      "tail remains low but pitches upward to neutral"
+    ],
+    "stage": "Bottlenose swims through dorsoventral oscillation concentrated in caudal peduncle and flukes, with little anterior movement. Whole body stays aligned, rostrum and dorsal fin do not shift across cells.",
+    "prompt": "Create ONE production-source sprite atlas from ONE generation, six frames of ONE Tursiops truncatus individual in ONE continuous researched locomotion cycle. Exactly 3 equally wide columns by 2 equally tall rows in a horizontal atlas, read left to right top row then bottom row. Each cell has identical dimensions and strictly identical local body coordinates. Place all six subjects on the same evenly spaced cell-center lattice. Fully fit one whole animal in each cell with generous empty key-colored perimeter; no subject or appendage may cross a grid intersection or cell edge. There are precisely six animals. No dividing lines or labels.\nArt direction: crisp game-cartridge pixel art with clean stepped square edges and a compact shared palette, middle-detail natural history silhouette. Nearest-neighbor appearance, flat pixel clusters only, no dithering, antialiasing or brush/grain texture, no gradients. Confine the whole atlas to at most 10 opaque colors on the animals. Drawing is designed for a 84 by 48 logical-pixel cell with 72 logical pixels maximum for the biological measurement axis (全长（吻端至尾鳍）). Render each animal robustly and close to its logical projection size; real specimen 3 m. Fill the entire backdrop and the spacing between subjects with uninterrupted identical pure flat unlit RGB (255,0,255) #FF00FF chroma key color. All body pigments and shadows must be full opacity and no magenta on the animal. No other background, surface, floor, bubbles, sparkles, fog, halo, water, axis, floating particles, shadow, typography, frames or props.\nCamera: exact same orthographic body-level left-facing SIDE PROFILE in all six cells, no change in lighting, identity, angle, body proportions, or placement. Head, front torso, and fixed markings should be an exact copy in all cells, anchored at the reference body point (logical cell x=23, y=24). Adult common bottlenose dolphin in an unsmiling neutral form with a distinct short thick bottlenose rostrum under its rounded melon, small eye, one sharply sickle-shaped dorsal fin at mid-back, sweep of the pectoral flipper from chest, slick fusiform barrel tapering to horizontal flukes. Slate gray upper body, medium blue-gray sides, pale light gray belly, thin dark underside accents. Restrained flat gray naturalism, no huge eye, no cartoon smile, no jump.\nLocomotion physics: Bottlenose swims through dorsoventral oscillation concentrated in caudal peduncle and flukes, with little anterior movement. Whole body stays aligned, rostrum and dorsal fin do not shift across cells.\nFrame progression: 1 (0/6): tail center and starting upward; 2 (1/6): tail rises; 3 (2/6): tail reaches high reversal; 4 (3/6): tail passes center downward; 5 (4/6): tail reaches near low; 6 (5/6): tail remains low but pitches upward to neutral. Frame 6 should flow into frame 1, do not duplicate endpoints. Generate this atlas, no text.",
+    "known_issues": [
+      "ImageGen 原稿未标准化，待测等距网格、锚点、原稿洋红边缘去除与连续性。",
+      "原稿可辨上下尾摆。尾鳍在侧面投影的瞬间看似单瓣，需以连续播放判断。"
+    ],
+    "actual_image_px": [
+      1536,
+      1024
+    ],
+    "raw_png_has_alpha": false,
+    "measurement_status": "raw-layout-candidate",
+    "generation_tool": "built-in ImageGen",
+    "columns": 3,
+    "rows": 2,
+    "frame_count": 6,
+    "source_access_date": "2026-11-27",
+    "export_extent": [
+      72,
+      44
+    ]
+  },
+  {
+    "id": 14,
+    "name": "绿海龟",
+    "scientific_name": "Chelonia mydas",
+    "life_stage": "成体",
+    "size_m": 1.05,
+    "size_metric": "体长（NOAA 标为成年体长，端点未细分）",
+    "source_size_range": "成体3–4英尺（0.91–1.22 m）",
+    "source_size_kind": "range",
+    "source_urls": [
+      "https://www.fisheries.noaa.gov/species/green-turtle",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9622894/",
+      "https://www.fws.gov/sites/default/files/documents/2024-04/1777.pdf"
+    ],
+    "movement_evidence": "NOAA Appearance 给出体长和甲片分布；van der Geest 等 Results / Fig. 9 实测主要由前鳍肢做上下划及水平复位。",
+    "motion": "水平缓游，成对前鳍肢上举、下压和收回，甲壳、喙、后鳍肢位置稳定。",
+    "tier": "L",
+    "colors": 8,
+    "scale": 1,
+    "cell": [
+      56,
+      44
+    ],
+    "axis": 40,
+    "anchor": [
+      27,
+      21
+    ],
+    "durations_ms": [
+      220,
+      145,
+      170,
+      240,
+      250,
+      250
+    ],
+    "raw": "14-green-turtle.png",
+    "key_hex": "#FF00FF",
+    "anatomy": "Adult green sea turtle, hard low domed oval shell made of olive tan polygon scutes, cream plastron, comparatively small rounded head projecting ahead, blunt shallow hooked beak, muted olive foreflippers, small rear flippers. Five central scutes and four on either side exist anatomically but are economical from side view; keep only visible few broad scute lines and no intricate noise. Olive and cinnamon brown, dark outline clusters, buff underparts. No fluorescent green. Actual turtle proportion, not a tortoise or a cute character.",
+    "phases": [
+      "near foreflipper reaches diagonally up and forward, far tip visible behind at same height",
+      "both foreflippers sweep down through level",
+      "both foreflippers visibly point diagonally down and back at end of drive",
+      "near foreflipper relaxed slightly down and back, short glide",
+      "recovery through mid-height, folding forward",
+      "both foreflippers raise to just below the first position"
+    ],
+    "stage": "Wild Chelonia mydas kinematics show repeated foreflipper downstroke and recovery upstroke with twist. Foreflipper motion is vertical against a fixed horizontal turtle. Near fin is foreground and far fin partially occluded. Same far flipper root, same shell scutes and same head throughout. Rear flippers are short and passive.",
+    "prompt": "Create ONE production-source sprite atlas from ONE generation, six frames of ONE Chelonia mydas individual in ONE continuous researched locomotion cycle. Exactly 3 equally wide columns by 2 equally tall rows in a horizontal atlas, read left to right top row then bottom row. Each cell has identical dimensions and strictly identical local body coordinates. Place all six subjects on the same evenly spaced cell-center lattice. Fully fit one whole animal in each cell with generous empty key-colored perimeter; no subject or appendage may cross a grid intersection or cell edge. There are precisely six animals. No dividing lines or labels.\nArt direction: crisp game-cartridge pixel art with clean stepped square edges and a compact shared palette, middle-detail natural history silhouette. Nearest-neighbor appearance, flat pixel clusters only, no dithering, antialiasing or brush/grain texture, no gradients. Confine the whole atlas to at most 8 opaque colors on the animals. Drawing is designed for a 56 by 44 logical-pixel cell with 40 logical pixels maximum for the biological measurement axis (体长（NOAA 标为成年体长，端点未细分）). Render each animal robustly and close to its logical projection size; real specimen 1.05 m. Fill the entire backdrop and the spacing between subjects with uninterrupted identical pure flat unlit RGB (255,0,255) #FF00FF chroma key color. All body pigments and shadows must be full opacity and no magenta on the animal. No other background, surface, floor, bubbles, sparkles, fog, halo, water, axis, floating particles, shadow, typography, frames or props.\nCamera: exact same orthographic body-level left-facing SIDE PROFILE in all six cells, no change in lighting, identity, angle, body proportions, or placement. Head, front torso, and fixed markings should be an exact copy in all cells, anchored at the reference body point (logical cell x=27, y=21). Adult green sea turtle, hard low domed oval shell made of olive tan polygon scutes, cream plastron, comparatively small rounded head projecting ahead, blunt shallow hooked beak, muted olive foreflippers, small rear flippers. Five central scutes and four on either side exist anatomically but are economical from side view; keep only visible few broad scute lines and no intricate noise. Olive and cinnamon brown, dark outline clusters, buff underparts. No fluorescent green. Actual turtle proportion, not a tortoise or a cute character.\nLocomotion physics: Wild Chelonia mydas kinematics show repeated foreflipper downstroke and recovery upstroke with twist. Foreflipper motion is vertical against a fixed horizontal turtle. Near fin is foreground and far fin partially occluded. Same far flipper root, same shell scutes and same head throughout. Rear flippers are short and passive.\nFrame progression: 1 (0/6): near foreflipper reaches diagonally up and forward, far tip visible behind at same height; 2 (1/6): both foreflippers sweep down through level; 3 (2/6): both foreflippers visibly point diagonally down and back at end of drive; 4 (3/6): near foreflipper relaxed slightly down and back, short glide; 5 (4/6): recovery through mid-height, folding forward; 6 (5/6): both foreflippers raise to just below the first position. Frame 6 should flow into frame 1, do not duplicate endpoints. Generate this atlas, no text.",
+    "known_issues": [
+      "ImageGen 原稿未标准化，待测等距网格、锚点、原稿洋红边缘去除与连续性。",
+      "第1至第2帧前鳍肢跨越较大角度，两只前鳍的遮叠关系需循环检查。",
+      "NOAA 成年体长未给测量端点，不能按总长或甲长换算。"
+    ],
+    "actual_image_px": [
+      1536,
+      1024
+    ],
+    "raw_png_has_alpha": false,
+    "measurement_status": "raw-layout-candidate",
+    "generation_tool": "built-in ImageGen",
+    "columns": 3,
+    "rows": 2,
+    "frame_count": 6,
+    "source_access_date": "2026-11-27",
+    "export_extent": [
+      40,
+      40
+    ],
+    "other_size_evidence": "USFWS Table 2 列有明确端点的成年雌性甲长，口径与 NOAA 不足以互换，故单列。"
+  },
+  {
+    "id": 15,
+    "name": "棱皮龟",
+    "scientific_name": "Dermochelys coriacea",
+    "life_stage": "成体",
+    "size_m": 1.7,
+    "size_metric": "体长（NOAA 标为成年体长，端点未细分）",
+    "source_size_range": "成体5–6英尺（1.52–1.83 m）",
+    "source_size_kind": "range",
+    "source_urls": [
+      "https://www.fisheries.noaa.gov/species/leatherback-turtle",
+      "https://www.tortuesmarinesguyane.com/_files/ugd/e42bd3_eae931be74254b4b9d9fbb8311ecac36.pdf",
+      "https://www.sciencedirect.com/science/article/pii/S0022098104005726",
+      "https://storage.googleapis.com/nmfs_odp_swfsc/Publications/Files/CR/2017/2017Robinson.pdf"
+    ],
+    "movement_evidence": "NOAA Appearance 记七条纵棱与比例更长的前鳍肢；Renous 与 Bels 运动学实测前鳍肢上举、肩部旋转；Reina 等给出自由游动成体的鳍击。",
+    "motion": "长前鳍肢同步上下划，带较慢滑行，深色纵棱甲背固定。",
+    "tier": "L",
+    "colors": 8,
+    "scale": 1,
+    "cell": [
+      60,
+      48
+    ],
+    "axis": 40,
+    "anchor": [
+      30,
+      25
+    ],
+    "durations_ms": [
+      225,
+      185,
+      190,
+      285,
+      260,
+      255
+    ],
+    "raw": "15-leatherback-turtle.png",
+    "key_hex": "#FF00FF",
+    "anatomy": "Sculpturally elongated black to blue-charcoal rubbery shell with seven organic longitudinal ridges wrapping over its curved back (the near-side subset visible in profile), posterior taper to a blunt point, subtly speckled black skin with three sparing pale clusters, very long saber-like tapered fore flippers and much smaller paddle rear flippers, solid dark head and neck. Absolutely no polygonal scute plates, no brown mosaic shell. Same few speckles in identical places in each cell; no tiny random spots.",
+    "phases": [
+      "foreflippers extended high and out, recovery completes",
+      "near foreflipper visibly sweeps down past shoulder line; far foreflipper only partly visible",
+      "long near foreflipper at maximum downward stroke",
+      "foreflippers streamline trailing briefly as the animal glides",
+      "near foreflipper rises and opens, tip halfway toward shoulder height",
+      "upper recovery nearly back to first pose, still slightly behind and lower"
+    ],
+    "stage": "Leatherbacks propel by synchronous vertical motion of elongated foreflippers rotating at the shoulders. Keep head, shell, ridges and rear flippers completely stable in the side plane. Motion changes just two foreflippers; the viewpoint occludes some of the far flipper. A relaxed glide is a slightly longer phase, not a wholly new pose.",
+    "prompt": "Create ONE production-source sprite atlas from ONE generation, six frames of ONE Dermochelys coriacea individual in ONE continuous researched locomotion cycle. Exactly 3 equally wide columns by 2 equally tall rows in a horizontal atlas, read left to right top row then bottom row. Each cell has identical dimensions and strictly identical local body coordinates. Place all six subjects on the same evenly spaced cell-center lattice. Fully fit one whole animal in each cell with generous empty key-colored perimeter; no subject or appendage may cross a grid intersection or cell edge. There are precisely six animals. No dividing lines or labels.\nArt direction: crisp game-cartridge pixel art with clean stepped square edges and a compact shared palette, middle-detail natural history silhouette. Nearest-neighbor appearance, flat pixel clusters only, no dithering, antialiasing or brush/grain texture, no gradients. Confine the whole atlas to at most 8 opaque colors on the animals. Drawing is designed for a 60 by 48 logical-pixel cell with 40 logical pixels maximum for the biological measurement axis (体长（NOAA 标为成年体长，端点未细分）). Render each animal robustly and close to its logical projection size; real specimen 1.7 m. Fill the entire backdrop and the spacing between subjects with uninterrupted identical pure flat unlit RGB (255,0,255) #FF00FF chroma key color. All body pigments and shadows must be full opacity and no magenta on the animal. No other background, surface, floor, bubbles, sparkles, fog, halo, water, axis, floating particles, shadow, typography, frames or props.\nCamera: exact same orthographic body-level left-facing SIDE PROFILE in all six cells, no change in lighting, identity, angle, body proportions, or placement. Head, front torso, and fixed markings should be an exact copy in all cells, anchored at the reference body point (logical cell x=30, y=25). Sculpturally elongated black to blue-charcoal rubbery shell with seven organic longitudinal ridges wrapping over its curved back (the near-side subset visible in profile), posterior taper to a blunt point, subtly speckled black skin with three sparing pale clusters, very long saber-like tapered fore flippers and much smaller paddle rear flippers, solid dark head and neck. Absolutely no polygonal scute plates, no brown mosaic shell. Same few speckles in identical places in each cell; no tiny random spots.\nLocomotion physics: Leatherbacks propel by synchronous vertical motion of elongated foreflippers rotating at the shoulders. Keep head, shell, ridges and rear flippers completely stable in the side plane. Motion changes just two foreflippers; the viewpoint occludes some of the far flipper. A relaxed glide is a slightly longer phase, not a wholly new pose.\nFrame progression: 1 (0/6): foreflippers extended high and out, recovery completes; 2 (1/6): near foreflipper visibly sweeps down past shoulder line; far foreflipper only partly visible; 3 (2/6): long near foreflipper at maximum downward stroke; 4 (3/6): foreflippers streamline trailing briefly as the animal glides; 5 (4/6): near foreflipper rises and opens, tip halfway toward shoulder height; 6 (5/6): upper recovery nearly back to first pose, still slightly behind and lower. Frame 6 should flow into frame 1, do not duplicate endpoints. Generate this atlas, no text.",
+    "known_issues": [
+      "ImageGen 原稿未标准化，待测等距网格、锚点、原稿洋红边缘去除与连续性。",
+      "第1与第6帧的前鳍肢相位接近，第4和第5帧差异较小，需确认缩小后动作可读。",
+      "NOAA 成年体长未给测量端点，不能按总长或甲长换算。"
+    ],
+    "actual_image_px": [
+      1536,
+      1024
+    ],
+    "raw_png_has_alpha": false,
+    "measurement_status": "raw-layout-candidate",
+    "generation_tool": "built-in ImageGen",
+    "columns": 3,
+    "rows": 2,
+    "frame_count": 6,
+    "source_access_date": "2026-11-27",
+    "export_extent": [
+      40,
+      44
+    ],
+    "other_size_evidence": "Robinson 等曲线甲长标准化用于繁殖种群比较，不能当作本条的 NOAA 成体体长。"
+  },
+  {
+    "id": 16,
+    "name": "黄唇扁尾海蛇",
+    "scientific_name": "Laticauda colubrina",
+    "life_stage": "成年雄性",
+    "size_m": 0.85,
+    "size_metric": "全长（吻端含桨状尾）",
+    "source_size_range": "成年雄性约0.75–1.0 m；所罗门资料平均全长约0.8 m",
+    "source_size_kind": "range",
+    "source_urls": [
+      "https://hbs.bishopmuseum.org/pubs-online/pdf/wei7.pdf",
+      "https://animaldiversity.org/accounts/Laticauda_colubrina/",
+      "https://onlinelibrary.wiley.com/doi/full/10.1046/j.1420-9101.2001.00265.x",
+      "https://link.springer.com/article/10.1186/1810-522X-52-43"
+    ],
+    "movement_evidence": "McCoy Reptiles of the Solomon Islands 物种条目给平均全长与扁尾；青壮雄性区间参照 ADW。Shine 等量测本物种水中运动，Wang 等研究扁尾及体侧压与摆动推进。",
+    "motion": "体侧波沿颈后往尾传播，扁平尾端随动；斜侧视轻微投影保留横向波可读性。",
+    "tier": "L",
+    "colors": 8,
+    "scale": 1,
+    "cell": [
+      54,
+      38
+    ],
+    "axis": 40,
+    "anchor": [
+      8,
+      18
+    ],
+    "durations_ms": [
+      135,
+      135,
+      135,
+      135,
+      135,
+      135
+    ],
+    "raw": "16-yellow-lipped-sea-krait.png",
+    "key_hex": "#FF00FF",
+    "anatomy": "Slender sea krait with unmistakable small warm muted yellow upper lip and face patch on an otherwise black capped head, pale slate blue-gray body with regular bold charcoal ring bands at stable anatomical intervals and a flattened solid-ended black banded paddle-shaped tail. At this low resolution use a stable, readable subset of bands, no erratic spots. Snake has no legs, no appendages and no dorsal fin. Head stays small and points left. Most of the body remains horizontally elongated to use close to its whole 40 logical pixels. Very slight fixed diagonal side-on projection may show lateral bends in the picture plane without changing camera or turning the snake.",
+    "phases": [
+      "forward neck fixed; shallow S-wave crest starts just behind neck",
+      "bend crest travels to front-middle; aft body begins counterbend",
+      "bend reaches midbody, aft counterbend strengthens",
+      "crest reaches rear-middle; front wave crosses neutral",
+      "crest reaches flattened paddle-tail; front next wave starts",
+      "tail follows through with a small counterbend, next crest approaching neck-to-mid transition"
+    ],
+    "stage": "Species-specific evidence of a compressed paddle tail adapted to undulatory swimming. The sine wave travels back along the body's line in a SIDE-TO-SIDE plane, not a vertical tail stroke. A very slight, fixed oblique side angle makes the bends readable in projection. Every mid-body curve changes gradually with the last cycle pose joining the first, but the head and neck root stay pinned. Maintain thickness, ring boundaries and whole visible body length in every pose.",
+    "prompt": "Create ONE production-source sprite atlas from ONE generation, six frames of ONE Laticauda colubrina individual in ONE continuous researched locomotion cycle. Exactly 3 equally wide columns by 2 equally tall rows in a horizontal atlas, read left to right top row then bottom row. Each cell has identical dimensions and strictly identical local body coordinates. Place all six subjects on the same evenly spaced cell-center lattice. Fully fit one whole animal in each cell with generous empty key-colored perimeter; no subject or appendage may cross a grid intersection or cell edge. There are precisely six animals. No dividing lines or labels.\nArt direction: crisp game-cartridge pixel art with clean stepped square edges and a compact shared palette, middle-detail natural history silhouette. Nearest-neighbor appearance, flat pixel clusters only, no dithering, antialiasing or brush/grain texture, no gradients. Confine the whole atlas to at most 8 opaque colors on the animals. Drawing is designed for a 54 by 38 logical-pixel cell with 40 logical pixels maximum for the biological measurement axis (全长（吻端含桨状尾）). Render each animal robustly and close to its logical projection size; real specimen 0.85 m. Fill the entire backdrop and the spacing between subjects with uninterrupted identical pure flat unlit RGB (255,0,255) #FF00FF chroma key color. All body pigments and shadows must be full opacity and no magenta on the animal. No other background, surface, floor, bubbles, sparkles, fog, halo, water, axis, floating particles, shadow, typography, frames or props.\nCamera: exact same orthographic body-level left-facing SIDE PROFILE in all six cells, no change in lighting, identity, angle, body proportions, or placement. Head, front torso, and fixed markings should be an exact copy in all cells, anchored at the reference body point (logical cell x=8, y=18). Slender sea krait with unmistakable small warm muted yellow upper lip and face patch on an otherwise black capped head, pale slate blue-gray body with regular bold charcoal ring bands at stable anatomical intervals and a flattened solid-ended black banded paddle-shaped tail. At this low resolution use a stable, readable subset of bands, no erratic spots. Snake has no legs, no appendages and no dorsal fin. Head stays small and points left. Most of the body remains horizontally elongated to use close to its whole 40 logical pixels. Very slight fixed diagonal side-on projection may show lateral bends in the picture plane without changing camera or turning the snake.\nLocomotion physics: Species-specific evidence of a compressed paddle tail adapted to undulatory swimming. The sine wave travels back along the body's line in a SIDE-TO-SIDE plane, not a vertical tail stroke. A very slight, fixed oblique side angle makes the bends readable in projection. Every mid-body curve changes gradually with the last cycle pose joining the first, but the head and neck root stay pinned. Maintain thickness, ring boundaries and whole visible body length in every pose.\nFrame progression: 1 (0/6): forward neck fixed; shallow S-wave crest starts just behind neck; 2 (1/6): bend crest travels to front-middle; aft body begins counterbend; 3 (2/6): bend reaches midbody, aft counterbend strengthens; 4 (3/6): crest reaches rear-middle; front wave crosses neutral; 5 (4/6): crest reaches flattened paddle-tail; front next wave starts; 6 (5/6): tail follows through with a small counterbend, next crest approaching neck-to-mid transition. Frame 6 should flow into frame 1, do not duplicate endpoints. Generate this atlas, no text.",
+    "known_issues": [
+      "ImageGen 原稿未标准化，待测等距网格、锚点、原稿洋红边缘去除与连续性。",
+      "用固定浅斜侧投影表现横向体波；黑环数为小屏简化，需确认环带在连续帧中保持附着位置。"
+    ],
+    "actual_image_px": [
+      1536,
+      1024
+    ],
+    "raw_png_has_alpha": false,
+    "measurement_status": "raw-layout-candidate",
+    "generation_tool": "built-in ImageGen",
+    "columns": 3,
+    "rows": 2,
+    "frame_count": 6,
+    "source_access_date": "2026-11-27",
+    "export_extent": [
+      40,
+      34
+    ]
+  },
+  {
+    "id": 17,
+    "name": "北太平洋巨型章鱼",
+    "scientific_name": "Enteroctopus dofleini",
+    "life_stage": "大成体",
+    "size_m": 0.55,
+    "size_metric": "胴长（外套膜长度）",
+    "source_size_range": "胴长记录至少可达0.60 m；独立腕端展幅常约2–4 m",
+    "source_size_kind": "documented maximum",
+    "full_extent_m": 3,
+    "full_extent_metric": "腕端到腕端展开跨度，选定值，非平均值",
+    "source_urls": [
+      "https://www.fao.org/4/i3489e/i3489e.pdf",
+      "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/giant-pacific-octopus",
+      "https://resourcelibrary.clevelandmetroparks.com/api/assets/documents/c7a89683-8833-4866-aff5-d297e62e9643",
+      "https://sanctuaries.noaa.gov/news/2026/cephalopods-from-shallow-to-deep.html"
+    ],
+    "movement_evidence": "FAO 物种条目 Size 胴长记录；蒙特雷湾水族馆 Size 与行为页给腕展及抓握；克利夫兰动物园档案明确平常沿海底爬行，紧急时才喷射。",
+    "motion": "贴底交替伸腕、吸附、牵引和回收；一个低位爬行周期，不喷射。",
+    "tier": "L",
+    "colors": 8,
+    "scale": 1,
+    "cell": [
+      112,
+      62
+    ],
+    "axis": 40,
+    "anchor": [
+      58,
+      29
+    ],
+    "durations_ms": [
+      225,
+      260,
+      230,
+      250,
+      270,
+      245
+    ],
+    "raw": "17-giant-pacific-octopus.png",
+    "key_hex": "#00FF00",
+    "anatomy": "One adult giant Pacific octopus, realistic rust red, brown red and pale buff sucker accents. Low oval delicately folded mantle extends to the right behind the left-facing eyes and head. EXACTLY EIGHT anatomical arms with NO pair of elongated feeding tentacles. The arms octopod design remains consistent: three nearer thick arms mostly left and low, central near arm curling down, rear near one at right, farther four partially overlap with their clearly separated tips along the back silhouette. Keep the same eight distinct tips, same four near-side arm roots and same occlusion ordering in every cell. The body is crouched in a crawl, splayed arms low, no tall unsupported mantle, no cartoon eye. Use 34–39 logical pixels for mantle, compressed walking silhouette including limbs roughly 88 logical pixels wide; expanded arm span is a separate biology dimension. White sucker lines as sparse discernible pixels on a few ventral arm turns, never draw unattached circles.",
+    "phases": [
+      "one front near arm reaches left, four other gripping arms support the low body",
+      "front arm tip bends down and plants; neighboring fore arm begins release",
+      "planted arm bends back at elbow inline with crawling, another fore arm begins a small reach",
+      "first fore arm folds back a little under head, second extends; far arms support",
+      "second fore arm touches down as first starts softly lifting",
+      "first fore arm extends again with subtle trailing tip curl, movement joins phase 1"
+    ],
+    "stage": "Adult E. dofleini preferentially crawls along substrate using arms and suction; this six-phase pose plan is an artistic simplification, not a mechanical gait claim. Illustration of limb positions only, no visible ground. The same low invisible contact height in all six frames. Keep all arms within their cell, keep mantle, visible eye and markings almost perfectly copy-identical, move the ends of only two alternating near arms and very slightly flex the connected webs.",
+    "prompt": "Create ONE production-source sprite atlas from ONE generation, six frames of ONE Enteroctopus dofleini individual in ONE continuous researched locomotion cycle. Exactly 3 equally wide columns by 2 equally tall rows in a horizontal atlas, read left to right top row then bottom row. Each cell has identical dimensions and strictly identical local body coordinates. Place all six subjects on the same evenly spaced cell-center lattice. Fully fit one whole animal in each cell with generous empty key-colored perimeter; no subject or appendage may cross a grid intersection or cell edge. There are precisely six animals. No dividing lines or labels.\nArt direction: crisp game-cartridge pixel art with clean stepped square edges and a compact shared palette, middle-detail natural history silhouette. Nearest-neighbor appearance, flat pixel clusters only, no dithering, antialiasing or brush/grain texture, no gradients. Confine the whole atlas to at most 8 opaque colors on the animals. Drawing is designed for a 112 by 62 logical-pixel cell with 40 logical pixels maximum for the biological measurement axis (胴长（外套膜长度）). Render each animal robustly and close to its logical projection size; real specimen 0.55 m. Fill the entire backdrop and the spacing between subjects with uninterrupted identical pure flat unlit RGB (0,255,0) #00FF00 chroma key color. All body pigments and shadows must be full opacity and no brilliant green on the animal. No other background, surface, floor, bubbles, sparkles, fog, halo, water, axis, floating particles, shadow, typography, frames or props.\nCamera: exact same orthographic body-level left-facing SIDE PROFILE in all six cells, no change in lighting, identity, angle, body proportions, or placement. Head, front torso, and fixed markings should be an exact copy in all cells, anchored at the reference body point (logical cell x=58, y=29). One adult giant Pacific octopus, realistic rust red, brown red and pale buff sucker accents. Low oval delicately folded mantle extends to the right behind the left-facing eyes and head. EXACTLY EIGHT anatomical arms with NO pair of elongated feeding tentacles. The arms octopod design remains consistent: three nearer thick arms mostly left and low, central near arm curling down, rear near one at right, farther four partially overlap with their clearly separated tips along the back silhouette. Keep the same eight distinct tips, same four near-side arm roots and same occlusion ordering in every cell. The body is crouched in a crawl, splayed arms low, no tall unsupported mantle, no cartoon eye. Use 34–39 logical pixels for mantle, compressed walking silhouette including limbs roughly 88 logical pixels wide; expanded arm span is a separate biology dimension. White sucker lines as sparse discernible pixels on a few ventral arm turns, never draw unattached circles.\nLocomotion physics: Adult E. dofleini preferentially crawls along substrate using arms and suction; this six-phase pose plan is an artistic simplification, not a mechanical gait claim. Illustration of limb positions only, no visible ground. The same low invisible contact height in all six frames. Keep all arms within their cell, keep mantle, visible eye and markings almost perfectly copy-identical, move the ends of only two alternating near arms and very slightly flex the connected webs.\nFrame progression: 1 (0/6): one front near arm reaches left, four other gripping arms support the low body; 2 (1/6): front arm tip bends down and plants; neighboring fore arm begins release; 3 (2/6): planted arm bends back at elbow inline with crawling, another fore arm begins a small reach; 4 (3/6): first fore arm folds back a little under head, second extends; far arms support; 5 (4/6): second fore arm touches down as first starts softly lifting; 6 (5/6): first fore arm extends again with subtle trailing tip curl, movement joins phase 1. Frame 6 should flow into frame 1, do not duplicate endpoints. Generate this atlas, no text.",
+    "known_issues": [
+      "ImageGen 原稿未标准化，待测等距网格、锚点、原稿亮绿边缘去除与连续性。",
+      "外侧8个腕端容易辨认，部分帧腹侧近眼下有短凸形，可能是腕端或重叠纹理；需检查八腕辨识与帧间遮挡。"
+    ],
+    "actual_image_px": [
+      2170,
+      725
+    ],
+    "raw_png_has_alpha": false,
+    "measurement_status": "raw-layout-candidate",
+    "generation_tool": "built-in ImageGen",
+    "columns": 3,
+    "rows": 2,
+    "frame_count": 6,
+    "source_access_date": "2026-11-27",
+    "export_extent": [
+      96,
+      52
+    ]
+  },
+  {
+    "id": 18,
+    "name": "洪堡鱿鱼",
+    "scientific_name": "Dosidicus gigas",
+    "life_stage": "成体",
+    "size_m": 0.65,
+    "size_metric": "胴长（外套膜长度）",
+    "source_size_range": "科学委员会物种资料成年胴长约0.40–1.00 m",
+    "source_size_kind": "range",
+    "full_extent_m": null,
+    "full_extent_note": "UBC 记录卑诗所获样品平均全长约1.2 m；与本次设定胴长未配对，不作为同一个体实测。",
+    "source_urls": [
+      "https://sprfmo.int/assets/Meetings/SC/9th-SC-2021/working-papers/SC9-WP02-rev1-Jumbo-Flying-Squid-Species-profile.pdf",
+      "https://pubmed.ncbi.nlm.nih.gov/22915711/",
+      "https://linnet.geog.ubc.ca/efauna/Atlas/Atlas.aspx?noTransfer=1&sciname=Dosidicus+gigas"
+    ],
+    "movement_evidence": "SPRFMO p.6 Ontogenesis 给成年胴长。Gilly 等实测短主动爬升和鳍先被动滑行，久处近零垂直速度；UBC 物种册给菱形双鳍用于游动和滑行。",
+    "motion": "一轮短促喷流后鳍先平稳滑游，菱形鳍小幅调整，八腕与两触腕末端被动随动。",
+    "tier": "L",
+    "colors": 8,
+    "scale": 1,
+    "cell": [
+      82,
+      45
+    ],
+    "axis": 40,
+    "anchor": [
+      44,
+      23
+    ],
+    "durations_ms": [
+      170,
+      150,
+      150,
+      230,
+      250,
+      220
+    ],
+    "raw": "18-humboldt-squid.png",
+    "key_hex": "#00FF00",
+    "anatomy": "Adult jumbo flying squid Dosidicus gigas with a long robust torpedo-shaped reddish-brown pointed mantle, left mantle tip, pair of large angular rhomboid triangular fins at leftmost rear half at the pointed mantle tip, eye and head to right of mantle, anatomically eight short muscular arms plus two fine slightly longer feeding tentacles folded among arm ends, all trailing together to the right. Eight arms with overlaps rather than separate random spaghetti, two longer tentacle tips remain visible in same places. Near rhomboid fin lies in front of mantle and far fin partly hidden. Same walnut red, warm clay, chestnut, pale red-beige and deep dark red pixels; no white neon, no color cycling, no extraordinary glowing.",
+    "phases": [
+      "rhomboid fins nearly level, mantle relaxed",
+      "mantle subtly tightens for a small short thrust, fin lobes angle down",
+      "fins open slightly and mantle relaxes, arms show tiny passive lag",
+      "fins extend around neutral, streamlined mantle-first glide",
+      "near fin tips slightly lift to stabilize the glide; arms recover",
+      "fins settle a little below neutral, mantle again relaxed"
+    ],
+    "stage": "In Humboldt squid, telemetry supports an active jet and much longer passive fins-first glides. Depict fins-first leftward glide with a subtle contraction and small fin adjustment. The small fixed eye and head-to-mantle join do not shift. Never change face direction, trajectory or scale within the atlas. No painted water jet. Arms stay streamlined with tiny lag.",
+    "prompt": "Create ONE production-source sprite atlas from ONE generation, six frames of ONE Dosidicus gigas individual in ONE continuous researched locomotion cycle. Exactly 3 equally wide columns by 2 equally tall rows in a horizontal atlas, read left to right top row then bottom row. Each cell has identical dimensions and strictly identical local body coordinates. Place all six subjects on the same evenly spaced cell-center lattice. Fully fit one whole animal in each cell with generous empty key-colored perimeter; no subject or appendage may cross a grid intersection or cell edge. There are precisely six animals. No dividing lines or labels.\nArt direction: crisp game-cartridge pixel art with clean stepped square edges and a compact shared palette, middle-detail natural history silhouette. Nearest-neighbor appearance, flat pixel clusters only, no dithering, antialiasing or brush/grain texture, no gradients. Confine the whole atlas to at most 8 opaque colors on the animals. Drawing is designed for a 82 by 45 logical-pixel cell with 40 logical pixels maximum for the biological measurement axis (胴长（外套膜长度）). Render each animal robustly and close to its logical projection size; real specimen 0.65 m. Fill the entire backdrop and the spacing between subjects with uninterrupted identical pure flat unlit RGB (0,255,0) #00FF00 chroma key color. All body pigments and shadows must be full opacity and no brilliant green on the animal. No other background, surface, floor, bubbles, sparkles, fog, halo, water, axis, floating particles, shadow, typography, frames or props.\nCamera: exact same orthographic body-level left-facing SIDE PROFILE in all six cells, no change in lighting, identity, angle, body proportions, or placement. Head, front torso, and fixed markings should be an exact copy in all cells, anchored at the reference body point (logical cell x=44, y=23). Adult jumbo flying squid Dosidicus gigas with a long robust torpedo-shaped reddish-brown pointed mantle, left mantle tip, pair of large angular rhomboid triangular fins at leftmost rear half at the pointed mantle tip, eye and head to right of mantle, anatomically eight short muscular arms plus two fine slightly longer feeding tentacles folded among arm ends, all trailing together to the right. Eight arms with overlaps rather than separate random spaghetti, two longer tentacle tips remain visible in same places. Near rhomboid fin lies in front of mantle and far fin partly hidden. Same walnut red, warm clay, chestnut, pale red-beige and deep dark red pixels; no white neon, no color cycling, no extraordinary glowing.\nLocomotion physics: In Humboldt squid, telemetry supports an active jet and much longer passive fins-first glides. Depict fins-first leftward glide with a subtle contraction and small fin adjustment. The small fixed eye and head-to-mantle join do not shift. Never change face direction, trajectory or scale within the atlas. No painted water jet. Arms stay streamlined with tiny lag.\nFrame progression: 1 (0/6): rhomboid fins nearly level, mantle relaxed; 2 (1/6): mantle subtly tightens for a small short thrust, fin lobes angle down; 3 (2/6): fins open slightly and mantle relaxes, arms show tiny passive lag; 4 (3/6): fins extend around neutral, streamlined mantle-first glide; 5 (4/6): near fin tips slightly lift to stabilize the glide; arms recover; 6 (5/6): fins settle a little below neutral, mantle again relaxed. Frame 6 should flow into frame 1, do not duplicate endpoints. Generate this atlas, no text.",
+    "known_issues": [
+      "ImageGen 原稿未标准化，待测等距网格、锚点、原稿亮绿边缘去除与连续性。",
+      "原图宽1774、高887，不能整除3×2。部分浅色腕端可能读成第三条吸盘棒，八腕两触腕需要目视复核。",
+      "喷流本身不可见，主要依靠胴部收缩和鳍姿区分划水与滑行。"
+    ],
+    "actual_image_px": [
+      1774,
+      887
+    ],
+    "raw_png_has_alpha": false,
+    "measurement_status": "raw-layout-candidate",
+    "generation_tool": "built-in ImageGen",
+    "columns": 3,
+    "rows": 2,
+    "frame_count": 6,
+    "source_access_date": "2026-11-27",
+    "export_extent": [
+      70,
+      33
+    ]
+  },
+  {
+    "id": 19,
+    "name": "吸血乌贼",
+    "scientific_name": "Vampyroteuthis infernalis",
+    "life_stage": "成体",
+    "size_m": 0.18,
+    "size_metric": "胴长（外套膜长度）",
+    "source_size_range": "文献报告胴长最高0.21 m",
+    "source_size_kind": "maximum",
+    "full_extent_m": null,
+    "full_extent_note": "MBARI 普通尺寸列30 cm（未明确端点）；额外两根丝状附肢不纳入选定比例。",
+    "source_urls": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6910912/",
+      "https://digitalcommons.usf.edu/msc_facpub/2396/",
+      "https://www.mbari.org/animal/vampire-squid/",
+      "https://tolweb.org/Vampyroteuthis_infernalis/20084/2019.03.26"
+    ],
+    "movement_evidence": "Golikov 等 Introduction 给胴长上限；Seibel 等比较不同生命阶段，成体以一对鳍拍动推进；MBARI 与 Tree of Life 物种页描述腕间蹼、伸缩丝及 V. infernalis 活体图。",
+    "motion": "成熟个体的成对圆鳍小幅上下拍动，腕间蹼保持合拢偏张轮廓和一根丝状附肢。",
+    "tier": "M",
+    "colors": 6,
+    "scale": 1,
+    "cell": [
+      54,
+      40
+    ],
+    "axis": 24,
+    "anchor": [
+      26,
+      18
+    ],
+    "durations_ms": [
+      220,
+      205,
+      200,
+      230,
+      225,
+      215
+    ],
+    "raw": "19-vampire-squid.png",
+    "key_hex": "#00FF00",
+    "anatomy": "This is Vampyroteuthis infernalis rather than an ordinary squid or octopus: small opaque deep wine-maroon oval mantle at the left, one pair of small posterior round ear-shaped fins (near one visible, far partly occluded), one clearly positioned small blue-gray eye at mantle/head connection, eight short arms connected by a dark reddish umbrella-like fleshy web reaching right. Poses retain the same dark web outline and arms, no umbrella inversion, no exaggerated eye or raised spikes. One barely visible long fine tactile filament trails to the right, attached at arm base and no longer than the room in the cell. No literal blood, fangs, ominous glow, neon or wings. Keep large dark burgundy surfaces simple with only six flat pigments.",
+    "phases": [
+      "rounded near fin level and slightly forward",
+      "rounded fin arcs upward",
+      "rounded fin lifted at reversal, far fin remains behind",
+      "near rounded fin tips pass through horizontal down sweep",
+      "near fin tucked downward, web unchanged",
+      "near fin begins returning up toward level"
+    ],
+    "stage": "Seibel documented paired-fin swimming as the adult propulsion mode. Slowly beat the ONE adult paired posterior fins only; one fin may occlude the other in side profile. The web and head remain fixed, the trailing delicate filament shifts about one logical pixel while staying connected. Mantle leads left; fixed eye and capsule do not rotate.",
+    "prompt": "Create ONE production-source sprite atlas from ONE generation, six frames of ONE Vampyroteuthis infernalis individual in ONE continuous researched locomotion cycle. Exactly 3 equally wide columns by 2 equally tall rows in a horizontal atlas, read left to right top row then bottom row. Each cell has identical dimensions and strictly identical local body coordinates. Place all six subjects on the same evenly spaced cell-center lattice. Fully fit one whole animal in each cell with generous empty key-colored perimeter; no subject or appendage may cross a grid intersection or cell edge. There are precisely six animals. No dividing lines or labels.\nArt direction: crisp game-cartridge pixel art with clean stepped square edges and a compact shared palette, middle-detail natural history silhouette. Nearest-neighbor appearance, flat pixel clusters only, no dithering, antialiasing or brush/grain texture, no gradients. Confine the whole atlas to at most 6 opaque colors on the animals. Drawing is designed for a 54 by 40 logical-pixel cell with 24 logical pixels maximum for the biological measurement axis (胴长（外套膜长度）). Render each animal robustly and close to its logical projection size; real specimen 0.18 m. Fill the entire backdrop and the spacing between subjects with uninterrupted identical pure flat unlit RGB (0,255,0) #00FF00 chroma key color. All body pigments and shadows must be full opacity and no brilliant green on the animal. No other background, surface, floor, bubbles, sparkles, fog, halo, water, axis, floating particles, shadow, typography, frames or props.\nCamera: exact same orthographic body-level left-facing SIDE PROFILE in all six cells, no change in lighting, identity, angle, body proportions, or placement. Head, front torso, and fixed markings should be an exact copy in all cells, anchored at the reference body point (logical cell x=26, y=18). This is Vampyroteuthis infernalis rather than an ordinary squid or octopus: small opaque deep wine-maroon oval mantle at the left, one pair of small posterior round ear-shaped fins (near one visible, far partly occluded), one clearly positioned small blue-gray eye at mantle/head connection, eight short arms connected by a dark reddish umbrella-like fleshy web reaching right. Poses retain the same dark web outline and arms, no umbrella inversion, no exaggerated eye or raised spikes. One barely visible long fine tactile filament trails to the right, attached at arm base and no longer than the room in the cell. No literal blood, fangs, ominous glow, neon or wings. Keep large dark burgundy surfaces simple with only six flat pigments.\nLocomotion physics: Seibel documented paired-fin swimming as the adult propulsion mode. Slowly beat the ONE adult paired posterior fins only; one fin may occlude the other in side profile. The web and head remain fixed, the trailing delicate filament shifts about one logical pixel while staying connected. Mantle leads left; fixed eye and capsule do not rotate.\nFrame progression: 1 (0/6): rounded near fin level and slightly forward; 2 (1/6): rounded fin arcs upward; 3 (2/6): rounded fin lifted at reversal, far fin remains behind; 4 (3/6): near rounded fin tips pass through horizontal down sweep; 5 (4/6): near fin tucked downward, web unchanged; 6 (5/6): near fin begins returning up toward level. Frame 6 should flow into frame 1, do not duplicate endpoints. Generate this atlas, no text.",
+    "known_issues": [
+      "ImageGen 原稿未标准化，待测等距网格、锚点、原稿亮绿边缘去除与连续性。",
+      "与侧向遮挡一致只显一个主要圆鳍轮廓；丝状附肢的细线在去底和降采样时可能断开。"
+    ],
+    "actual_image_px": [
+      1536,
+      1024
+    ],
+    "raw_png_has_alpha": false,
+    "measurement_status": "raw-layout-candidate",
+    "generation_tool": "built-in ImageGen",
+    "columns": 3,
+    "rows": 2,
+    "frame_count": 6,
+    "source_access_date": "2026-11-27",
+    "export_extent": [
+      46,
+      31
+    ]
+  },
+  {
+    "id": 20,
+    "name": "鹦鹉螺",
+    "scientific_name": "Nautilus pompilius",
+    "life_stage": "成体",
+    "size_m": 0.21,
+    "size_metric": "壳直径",
+    "source_size_range": "澳大利亚博物馆记西澳种群壳平均直径可达约0.22 m",
+    "source_size_kind": "population mean",
+    "source_urls": [
+      "https://australian.museum/learn/animals/molluscs/nautilus-pompilius/",
+      "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/chambered-nautilus",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5830708/",
+      "https://www.cambridge.org/core/journals/journal-of-the-marine-biological-association-of-the-united-kingdom/article/breathing-and-swimming-movements-in-a-captive-nautilus/27283293E5581F7C8814D700E282CEA6"
+    ],
+    "movement_evidence": "Australian Museum Identification 记录壳径平均值；蒙特雷湾水族馆 Natural history 记由头旁漏斗喷流；Neil 与 Askew 直接测量双向喷流；Packard 等记录喷流期间软体的轻微进出。",
+    "motion": "固定螺壳，开口软体微伸缩，触手轻摆，两段式喷流周期。",
+    "tier": "M",
+    "colors": 6,
+    "scale": 1,
+    "cell": [
+      42,
+      36
+    ],
+    "axis": 24,
+    "anchor": [
+      26,
+      17
+    ],
+    "durations_ms": [
+      200,
+      210,
+      235,
+      205,
+      180,
+      180
+    ],
+    "raw": "20-chambered-nautilus.png",
+    "key_hex": "#00FF00",
+    "anatomy": "Chambered pearly nautilus profile: an entire intact smooth round white to buff coiled external shell on the right, with a stable shared set of rust-brown irregular tapered radial stripes following whorl growth. The shell occupies 22–24 logical pixels in diameter, without cutaway chambers or ammonite ribs. Open lip facing left, one small eye and fleshy brown hood, a subtle dark small siphon low under the head partly visible, a tight tuft of numerous fine beige cirri emerging from the shell's single left opening. At low resolution, a few clusters represent dozens of fine cirri; no squid fins or thick octopus suckers. The broad shell and stripe pattern match one-to-one in all six frames. Natural shape rather than geometric vortex or snail stalks.",
+    "phases": [
+      "fleshy head partially out, soft cirri drift forward",
+      "siphon just retracting, cirri slightly curl behind the hood line",
+      "jet pulse phase, soft body slightly drawn deeper and cirri gently tuck together",
+      "jet finishes, siphon silhouette low and just visible, cirri barely shift",
+      "soft body relaxes forward again at the aperture, cirri splay a little",
+      "refill and glide as cirri return toward neutral"
+    ],
+    "stage": "This animal swims using a pulsed siphon near its head. Published observations show soft body motion in and out at jetting. This is a restrained ANTERIOR-FIRST cruise pose, soft parts first in a leftward swim. No visible medium, jet, bubbles or wake. Keep shell and stripes pixel-identical and the hatch never closes. Only the siphon, small hood edge and fine cirri move up to two logical pixels.",
+    "prompt": "Create ONE production-source sprite atlas from ONE generation, six frames of ONE Nautilus pompilius individual in ONE continuous researched locomotion cycle. Exactly 3 equally wide columns by 2 equally tall rows in a horizontal atlas, read left to right top row then bottom row. Each cell has identical dimensions and strictly identical local body coordinates. Place all six subjects on the same evenly spaced cell-center lattice. Fully fit one whole animal in each cell with generous empty key-colored perimeter; no subject or appendage may cross a grid intersection or cell edge. There are precisely six animals. No dividing lines or labels.\nArt direction: crisp game-cartridge pixel art with clean stepped square edges and a compact shared palette, middle-detail natural history silhouette. Nearest-neighbor appearance, flat pixel clusters only, no dithering, antialiasing or brush/grain texture, no gradients. Confine the whole atlas to at most 6 opaque colors on the animals. Drawing is designed for a 42 by 36 logical-pixel cell with 24 logical pixels maximum for the biological measurement axis (壳直径). Render each animal robustly and close to its logical projection size; real specimen 0.21 m. Fill the entire backdrop and the spacing between subjects with uninterrupted identical pure flat unlit RGB (0,255,0) #00FF00 chroma key color. All body pigments and shadows must be full opacity and no brilliant green on the animal. No other background, surface, floor, bubbles, sparkles, fog, halo, water, axis, floating particles, shadow, typography, frames or props.\nCamera: exact same orthographic body-level left-facing SIDE PROFILE in all six cells, no change in lighting, identity, angle, body proportions, or placement. Head, front torso, and fixed markings should be an exact copy in all cells, anchored at the reference body point (logical cell x=26, y=17). Chambered pearly nautilus profile: an entire intact smooth round white to buff coiled external shell on the right, with a stable shared set of rust-brown irregular tapered radial stripes following whorl growth. The shell occupies 22–24 logical pixels in diameter, without cutaway chambers or ammonite ribs. Open lip facing left, one small eye and fleshy brown hood, a subtle dark small siphon low under the head partly visible, a tight tuft of numerous fine beige cirri emerging from the shell's single left opening. At low resolution, a few clusters represent dozens of fine cirri; no squid fins or thick octopus suckers. The broad shell and stripe pattern match one-to-one in all six frames. Natural shape rather than geometric vortex or snail stalks.\nLocomotion physics: This animal swims using a pulsed siphon near its head. Published observations show soft body motion in and out at jetting. This is a restrained ANTERIOR-FIRST cruise pose, soft parts first in a leftward swim. No visible medium, jet, bubbles or wake. Keep shell and stripes pixel-identical and the hatch never closes. Only the siphon, small hood edge and fine cirri move up to two logical pixels.\nFrame progression: 1 (0/6): fleshy head partially out, soft cirri drift forward; 2 (1/6): siphon just retracting, cirri slightly curl behind the hood line; 3 (2/6): jet pulse phase, soft body slightly drawn deeper and cirri gently tuck together; 4 (3/6): jet finishes, siphon silhouette low and just visible, cirri barely shift; 5 (4/6): soft body relaxes forward again at the aperture, cirri splay a little; 6 (5/6): refill and glide as cirri return toward neutral. Frame 6 should flow into frame 1, do not duplicate endpoints. Generate this atlas, no text.",
+    "known_issues": [
+      "ImageGen 原稿未标准化，待测等距网格、锚点、原稿亮绿边缘去除与连续性。",
+      "软体触须微动符合轻拍原意，降采样后可能合并少量细触须。无可单独辨识的漏斗推进像，需确认仍满足整体动作。"
+    ],
+    "actual_image_px": [
+      1536,
+      1024
+    ],
+    "raw_png_has_alpha": false,
+    "measurement_status": "raw-layout-candidate",
+    "generation_tool": "built-in ImageGen",
+    "columns": 3,
+    "rows": 2,
+    "frame_count": 6,
+    "source_access_date": "2026-11-27",
+    "export_extent": [
+      33,
+      27
+    ]
+  }
+]

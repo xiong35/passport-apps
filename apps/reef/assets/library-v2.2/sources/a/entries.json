@@ -1,0 +1,1812 @@
+[
+  {
+    "id": 1,
+    "name": "公子小丑鱼",
+    "scientific_name": "Amphiprion ocellaris",
+    "size_m": 0.08,
+    "size_metric": "source_reported_body_length",
+    "size_cn": "来源所报体长，未说明尾计法",
+    "source_size_kind": "平均值；另列上限",
+    "source_size_range": "平均 0.08 m，上限 0.11 m",
+    "life_stage": "成鱼，橙色型",
+    "tier": "S",
+    "colors": 5,
+    "scale": 1,
+    "cell": [
+      32,
+      24
+    ],
+    "anchor": [
+      8,
+      11
+    ],
+    "durations_ms": [
+      145,
+      145,
+      145,
+      145,
+      145,
+      145
+    ],
+    "source_urls": [
+      "https://animaldiversity.org/accounts/Amphiprion_ocellaris/",
+      "https://pubmed.ncbi.nlm.nih.gov/30676646/",
+      "https://commons.wikimedia.org/wiki/File:Amphirion_ocellaris.ogv"
+    ],
+    "point": "ADW Physical Description 的 Average / Range length；同物种有无海葵水槽实验摘要（泳动活动），另有 43 秒拍摄者原始片（National Marine Aquarium）可作形态、泳动对照。宿主附近小范围活动有直接资料支持，精细鳍相位是设计简化。",
+    "motion": "海葵边短程摆尾，胸鳍辅助稳定；侧拍以尾部投影变化表达横向尾摆。",
+    "phases": [
+      "尾部近中线，胸鳍放松",
+      "尾偏相机，胸鳍起划",
+      "尾部略缩短，胸鳍打开",
+      "回过中线，胸鳍回收",
+      "尾偏离相机，胸鳍贴身",
+      "远端尾摆回收"
+    ],
+    "fixed": "眼、头体、三条色带和尾基准",
+    "body_axis_px_target": 20,
+    "body_bbox_area_max": 400,
+    "palette_max": 5,
+    "display_scale": 1,
+    "cell_px_target": [
+      32,
+      24
+    ],
+    "anchor_px": [
+      8,
+      11
+    ],
+    "frame_count": 6,
+    "columns": 3,
+    "rows": 2,
+    "key_hex": "#FF00FF",
+    "reference_size_m": 0.08,
+    "source_accessed": "2026-11-27",
+    "raw": "01-raw.png",
+    "phase_plan": [
+      {
+        "frame": 1,
+        "phase": "0/6",
+        "pose": "尾部近中线，胸鳍放松",
+        "fixed": "眼、头体、三条色带和尾基准",
+        "duration_ms": 145
+      },
+      {
+        "frame": 2,
+        "phase": "1/6",
+        "pose": "尾偏相机，胸鳍起划",
+        "fixed": "眼、头体、三条色带和尾基准",
+        "duration_ms": 145
+      },
+      {
+        "frame": 3,
+        "phase": "2/6",
+        "pose": "尾部略缩短，胸鳍打开",
+        "fixed": "眼、头体、三条色带和尾基准",
+        "duration_ms": 145
+      },
+      {
+        "frame": 4,
+        "phase": "3/6",
+        "pose": "回过中线，胸鳍回收",
+        "fixed": "眼、头体、三条色带和尾基准",
+        "duration_ms": 145
+      },
+      {
+        "frame": 5,
+        "phase": "4/6",
+        "pose": "尾偏离相机，胸鳍贴身",
+        "fixed": "眼、头体、三条色带和尾基准",
+        "duration_ms": 145
+      },
+      {
+        "frame": 6,
+        "phase": "5/6",
+        "pose": "远端尾摆回收",
+        "fixed": "眼、头体、三条色带和尾基准",
+        "duration_ms": 145
+      }
+    ],
+    "movement_evidence": "ADW Physical Description 的 Average / Range length；同物种有无海葵水槽实验摘要（泳动活动），另有 43 秒拍摄者原始片（National Marine Aquarium）可作形态、泳动对照。宿主附近小范围活动有直接资料支持，精细鳍相位是设计简化。",
+    "measurement_status": "raw-layout-candidate",
+    "prompt": "Use case: scientific-educational. Asset type: pixel-game specimen animation for a 240x320 ocean observation screen. Produce one raster pixel-art sprite atlas with SIX poses of the same individual. EXACTLY 3 equal columns by 2 equal rows, row-major. One separated complete sprite per cell with comfortable clear margins. Each cell has exactly the same footprint, individual scale and repeated fixed body anchor. Use a plain, perfectly uniform, opaque saturated chroma-key #FF00FF RGB(255,0,255) background everywhere not occupied by the animal, including all margins. Never use any purple-pink or magenta hues in the creature. Flat clusters of uniform opaque paint, clean square stair-step edges, genuine simple low-resolution pixel-art enlarged by nearest neighbor, no soft gradients, anti-aliasing, blur, rays, glow, shadow, ambient water, water surface, extra creatures, titles, numbers, boxes or guide lines. Realistic zoological anatomy with restrained readable pixel shapes; no caricature or anthropomorphism. Only the named moving structures change. Do not repeat frame 1 at frame 6.\nOne adult orange common clown anemonefish, Amphiprion ocellaris, around 8 cm long. Charm comes from its real compact orange anatomy. Fish faces left, all in strict horizontal side profile with rounded fan tail pointing right; never face forward. Exactly THREE warm off-white vertical body bands with very thin dark borders across the whole body: behind the eye, middle of the flank, and at the base of the orange tail. Do not put extra stripes onto the tail. Keep the same markings and one single black pixel-equivalent eye at x8 y11 in every cell. Tiny low-resolution S-tier: body from snout to tail 20 logical pixels, 32x24 cell, 5 flat colors total: dark ink, orange, burnt orange, cream and off-white. Rounded dark-lined fins; nothing like eyelashes, facial expressions, separate outline around every limb or extra glares. Movement shows one gentle beat in a short anemone-side station-keeping swim. The head and front body remain still, as lateral movement shows mainly as rear body foreshortening. F1 neutral, rounded tail full; F2 tail swings toward camera and near fin starts to paddle; F3 tail appears slightly narrower at near extreme, small near pectoral fin open; F4 tail extends and over-center with pectoral recovering; F5 tail angles away and projects shortest with pectoral tucked; F6 away-side angle eases back. Largest rear displacement is three logical pixels. Clip excludes actual anemone; animal only. Equal landscape canvas.",
+    "references": [],
+    "known_issues": [
+      "RGB 键色底，待抠底、整数网格和共享五色调色板。",
+      "三条白色带保留，但胸鳍高光过亮且尾鳍投影收缩明显，需要 1× 循环检查。"
+    ],
+    "review": [
+      "RGB 键色底，待抠底、整数网格和共享五色调色板。",
+      "三条白色带保留，但胸鳍高光过亮且尾鳍投影收缩明显，需要 1× 循环检查。"
+    ],
+    "raw_image": "01-raw.png",
+    "generation": {
+      "tool": "Built-in ImageGen",
+      "transparent_background": false,
+      "key_hex": "#FF00FF",
+      "calls_for_selected_atlas": 1,
+      "external_reference_media_in_asset": false
+    },
+    "actual_image_px": [
+      1536,
+      1024
+    ],
+    "raw_png_mode": "RGB",
+    "raw_has_alpha": false,
+    "raw_cell_px": [
+      512,
+      512
+    ],
+    "raw_diagnostics": {
+      "method": "RGB key threshold r>160, b>150, g<110, r-g>90, b-g>90; raw bbox diagnostics only",
+      "row_major_bbox_xywh_px": [
+        [
+          46,
+          131,
+          424,
+          255
+        ],
+        [
+          46,
+          131,
+          407,
+          255
+        ],
+        [
+          47,
+          131,
+          386,
+          255
+        ],
+        [
+          46,
+          131,
+          424,
+          256
+        ],
+        [
+          46,
+          131,
+          385,
+          256
+        ],
+        [
+          47,
+          131,
+          419,
+          256
+        ]
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "name": "叶海龙",
+    "scientific_name": "Phycodurus eques",
+    "size_m": 0.35,
+    "size_metric": "total_length",
+    "size_cn": "全长，从吻至尾尖",
+    "source_size_kind": "上限校准",
+    "source_size_range": "Fishes of Australia 上限 0.35 m；Waikīkī 对成熟饲养个体报道约 0.38 m",
+    "life_stage": "成鱼，非抱卵个体",
+    "tier": "M",
+    "colors": 6,
+    "scale": 1,
+    "cell": [
+      40,
+      32
+    ],
+    "anchor": [
+      10,
+      12
+    ],
+    "durations_ms": [
+      155,
+      155,
+      155,
+      155,
+      155,
+      155
+    ],
+    "source_urls": [
+      "https://fishesofaustralia.net.au/Home/species/3126",
+      "https://www.waikikiaquarium.org/experience/animal-guide/fishes/seahorses-seadragons-and-pipefishes/leafy-seadragon/",
+      "https://www.aquariumofpacific.org/onlinelearningcenter/species/leafy_seadragon"
+    ],
+    "point": "Fishes of Australia 的 Size 与 Features；Waikīkī 的‘What makes this dragon a fish?’和 Aquarium of the Pacific 的 Behavior，推进来自小型透明背鳍和胸鳍，尾可导向。叶片响应水流属于轻微美术设定。",
+    "motion": "后置小背鳍连续波动推进，近头胸鳍轻调向；叶状附属物微滞后。",
+    "phases": [
+      "小背鳍根起浪",
+      "波行至鳍中",
+      "波达鳍边，叶尖滞后",
+      "短暂回正，叶片微滞后",
+      "浅反向微弯",
+      "鳍渐趋中性，叶尖回摆"
+    ],
+    "fixed": "眼、管吻、躯干和叶片位置",
+    "body_axis_px_target": 24,
+    "body_bbox_area_max": 576,
+    "palette_max": 6,
+    "display_scale": 1,
+    "cell_px_target": [
+      40,
+      32
+    ],
+    "anchor_px": [
+      10,
+      12
+    ],
+    "frame_count": 6,
+    "columns": 3,
+    "rows": 2,
+    "key_hex": "#FF00FF",
+    "reference_size_m": 0.35,
+    "source_accessed": "2026-11-27",
+    "raw": "02-raw.png",
+    "phase_plan": [
+      {
+        "frame": 1,
+        "phase": "0/6",
+        "pose": "小背鳍根起浪",
+        "fixed": "眼、管吻、躯干和叶片位置",
+        "duration_ms": 155
+      },
+      {
+        "frame": 2,
+        "phase": "1/6",
+        "pose": "波行至鳍中",
+        "fixed": "眼、管吻、躯干和叶片位置",
+        "duration_ms": 155
+      },
+      {
+        "frame": 3,
+        "phase": "2/6",
+        "pose": "波达鳍边，叶尖滞后",
+        "fixed": "眼、管吻、躯干和叶片位置",
+        "duration_ms": 155
+      },
+      {
+        "frame": 4,
+        "phase": "3/6",
+        "pose": "短暂回正，叶片微滞后",
+        "fixed": "眼、管吻、躯干和叶片位置",
+        "duration_ms": 155
+      },
+      {
+        "frame": 5,
+        "phase": "4/6",
+        "pose": "浅反向微弯",
+        "fixed": "眼、管吻、躯干和叶片位置",
+        "duration_ms": 155
+      },
+      {
+        "frame": 6,
+        "phase": "5/6",
+        "pose": "鳍渐趋中性，叶尖回摆",
+        "fixed": "眼、管吻、躯干和叶片位置",
+        "duration_ms": 155
+      }
+    ],
+    "movement_evidence": "Fishes of Australia 的 Size 与 Features；Waikīkī 的‘What makes this dragon a fish?’和 Aquarium of the Pacific 的 Behavior，推进来自小型透明背鳍和胸鳍，尾可导向。叶片响应水流属于轻微美术设定。",
+    "measurement_status": "raw-layout-candidate",
+    "prompt": "Use case: scientific-educational. Asset type: pixel-game specimen animation for a 240x320 ocean observation screen. Produce one raster pixel-art sprite atlas with SIX poses of the same individual. EXACTLY 3 equal columns by 2 equal rows, row-major. One separated complete sprite per cell with comfortable clear margins. Each cell has exactly the same footprint, individual scale and repeated fixed body anchor. Use a plain, perfectly uniform, opaque saturated chroma-key #FF00FF RGB(255,0,255) background everywhere not occupied by the animal, including all margins. Never use any purple-pink or magenta hues in the creature. Flat clusters of uniform opaque paint, clean square stair-step edges, genuine simple low-resolution pixel-art enlarged by nearest neighbor, no soft gradients, anti-aliasing, blur, rays, glow, shadow, ambient water, water surface, extra creatures, titles, numbers, boxes or guide lines. Realistic zoological anatomy with restrained readable pixel shapes; no caricature or anthropomorphism. Only the named moving structures change. Do not repeat frame 1 at frame 6.\nSubject: a real adult Phycodurus eques, leafy seadragon for a 35 cm total-length individual. In side profile with its low narrow tubular snout at left, small eye, neck bends down to the slender ringed midsection, then long gently tapering S-curved tail to the right; never a fully curled seahorse tail and no normal tail fin. Recognizable lacy outline of only five to seven deliberately large broad kelp-like muted golden-olive blades with pointed, irregular tips on the head/back/abdomen/tail; even at very low sprite resolution show the fish under those structures. The leaf-like appendages are ornamental camouflage and only gently lag, motion comes from quick subtle waves of its small rear dorsal fin near the tail root and slight balancing paddle near the neck. Limit color to six opaque olive, muted ochre, dark bronze and cool dark-moss/plainer beige shades; broad clusters and maximum two shading levels, no dense scales, organic dark outline as a sparse accent only. Logical 40x32 cell, actual painted main body axis including tail 24 px max, excluding narrow leaf appendages; eye anchored approximately x10 y12. Pose order: 1 dorsal wave starts at root with leaves neutral; 2 little ridge midway down dorsal fin; 3 dorsal wave near distal fin edge, adjacent broad leaf tips lag one pixel; 4 fin neutral with leaf tips still lagging; 5 opposite little bend builds with tails and leaves nearly unchanged; 6 dorsal eased back to neutral and a slight counterflex of leaf tips. Same blade count and position every cell, fixed trunk form and head. Chroma magenta production background.",
+    "references": [],
+    "known_issues": [
+      "RGB 键色底，待抠底与整数网格化。",
+      "末端叶状附片很宽，缩小后可能被误读成普通尾鳍。相位变化主要集中在小背鳍，需要确认 1× 下仍可辨。"
+    ],
+    "review": [
+      "RGB 键色底，待抠底与整数网格化。",
+      "末端叶状附片很宽，缩小后可能被误读成普通尾鳍。相位变化主要集中在小背鳍，需要确认 1× 下仍可辨。"
+    ],
+    "raw_image": "02-raw.png",
+    "generation": {
+      "tool": "Built-in ImageGen",
+      "transparent_background": false,
+      "key_hex": "#FF00FF",
+      "calls_for_selected_atlas": 1,
+      "external_reference_media_in_asset": false
+    },
+    "actual_image_px": [
+      1536,
+      1024
+    ],
+    "raw_png_mode": "RGB",
+    "raw_has_alpha": false,
+    "raw_cell_px": [
+      512,
+      512
+    ],
+    "raw_diagnostics": {
+      "method": "RGB key threshold r>160, b>150, g<110, r-g>90, b-g>90; raw bbox diagnostics only",
+      "row_major_bbox_xywh_px": [
+        [
+          28,
+          133,
+          453,
+          267
+        ],
+        [
+          28,
+          133,
+          453,
+          267
+        ],
+        [
+          28,
+          133,
+          453,
+          267
+        ],
+        [
+          28,
+          133,
+          453,
+          267
+        ],
+        [
+          28,
+          133,
+          453,
+          267
+        ],
+        [
+          28,
+          133,
+          453,
+          267
+        ]
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "name": "邦盖天竺鲷",
+    "scientific_name": "Pterapogon kauderni",
+    "size_m": 0.08,
+    "size_metric": "total_length",
+    "size_cn": "全长，含尾鳍",
+    "source_size_kind": "上限校准",
+    "source_size_range": "最大约 0.08 m",
+    "life_stage": "成鱼，非口孵状态",
+    "tier": "S",
+    "colors": 5,
+    "scale": 1,
+    "cell": [
+      32,
+      28
+    ],
+    "anchor": [
+      8,
+      13
+    ],
+    "durations_ms": [
+      185,
+      180,
+      180,
+      180,
+      190,
+      185
+    ],
+    "source_urls": [
+      "https://www.fao.org/4/x2400e/x2400e47.pdf",
+      "https://bioflux.com.ro/docs/2022.54-67.pdf",
+      "https://www.fisheries.noaa.gov/species/banggai-cardinalfish",
+      "https://www.georgiaaquarium.org/animal/banggai-cardinalfish/"
+    ],
+    "point": "FAO Apogonidae P. kauderni 物种条目；Saekoko 等引种栖地调查第 2 页背景段记载悬停；Georgia Aquarium Physical Characteristics 与 NOAA 的鉴别特征。胸鳍微动是以稳定悬停为导向的画面简化，无本物种推进定量。",
+    "motion": "低位定点悬停，胸鳍少量划动，细长背鳍和尾鳍只有轻微跟随。",
+    "phases": [
+      "胸鳍贴身",
+      "胸鳍向外划",
+      "胸鳍伸到最外",
+      "胸鳍收回过半",
+      "胸鳍接近躯干",
+      "将收拢，尾端缓回"
+    ],
+    "fixed": "眼、嘴和条纹不动，背臀鳍根不换位",
+    "body_axis_px_target": 20,
+    "body_bbox_area_max": 400,
+    "palette_max": 5,
+    "display_scale": 1,
+    "cell_px_target": [
+      32,
+      28
+    ],
+    "anchor_px": [
+      8,
+      13
+    ],
+    "frame_count": 6,
+    "columns": 3,
+    "rows": 2,
+    "key_hex": "#FF00FF",
+    "reference_size_m": 0.08,
+    "source_accessed": "2026-11-27",
+    "raw": "03-raw.png",
+    "phase_plan": [
+      {
+        "frame": 1,
+        "phase": "0/6",
+        "pose": "胸鳍贴身",
+        "fixed": "眼、嘴和条纹不动，背臀鳍根不换位",
+        "duration_ms": 185
+      },
+      {
+        "frame": 2,
+        "phase": "1/6",
+        "pose": "胸鳍向外划",
+        "fixed": "眼、嘴和条纹不动，背臀鳍根不换位",
+        "duration_ms": 180
+      },
+      {
+        "frame": 3,
+        "phase": "2/6",
+        "pose": "胸鳍伸到最外",
+        "fixed": "眼、嘴和条纹不动，背臀鳍根不换位",
+        "duration_ms": 180
+      },
+      {
+        "frame": 4,
+        "phase": "3/6",
+        "pose": "胸鳍收回过半",
+        "fixed": "眼、嘴和条纹不动，背臀鳍根不换位",
+        "duration_ms": 180
+      },
+      {
+        "frame": 5,
+        "phase": "4/6",
+        "pose": "胸鳍接近躯干",
+        "fixed": "眼、嘴和条纹不动，背臀鳍根不换位",
+        "duration_ms": 190
+      },
+      {
+        "frame": 6,
+        "phase": "5/6",
+        "pose": "将收拢，尾端缓回",
+        "fixed": "眼、嘴和条纹不动，背臀鳍根不换位",
+        "duration_ms": 185
+      }
+    ],
+    "movement_evidence": "FAO Apogonidae P. kauderni 物种条目；Saekoko 等引种栖地调查第 2 页背景段记载悬停；Georgia Aquarium Physical Characteristics 与 NOAA 的鉴别特征。胸鳍微动是以稳定悬停为导向的画面简化，无本物种推进定量。",
+    "measurement_status": "raw-layout-candidate",
+    "prompt": "Use case: scientific-educational. Asset type: pixel-game specimen animation for a 240x320 ocean observation screen. Produce one raster pixel-art sprite atlas with SIX poses of the same individual. EXACTLY 3 equal columns by 2 equal rows, row-major. One separated complete sprite per cell with comfortable clear margins. Each cell has exactly the same footprint, individual scale and repeated fixed body anchor. Use a plain, perfectly uniform, opaque saturated chroma-key #FF00FF RGB(255,0,255) background everywhere not occupied by the animal, including all margins. Never use any purple-pink or magenta hues in the creature. Flat clusters of uniform opaque paint, clean square stair-step edges, genuine simple low-resolution pixel-art enlarged by nearest neighbor, no soft gradients, anti-aliasing, blur, rays, glow, shadow, ambient water, water surface, extra creatures, titles, numbers, boxes or guide lines. Realistic zoological anatomy with restrained readable pixel shapes; no caricature or anthropomorphism. Only the named moving structures change. Do not repeat frame 1 at frame 6.\nAdult Banggai cardinalfish, Pterapogon kauderni, total length about 8 cm, one non-brooding adult throughout. The tiny fish is shown very clearly from the same strict horizontal side camera at body depth. Head to the left, tail to the right. Silvery short disc-oval body. Three clean black vertical body stripes including a subtle dark eye stripe and a single tiny eye. Classic enormous deeply forked slender pointed tail lobes, prominent tall dark first tasseled dorsal fin distinct from the swept-back second dorsal and anal fin filaments. A few coarse sparse white dots between bands and in some fins. Design for S tier: 20x20 logical creature silhouette in a 32x28 cell, with dark navy, silver cream, cool graphite, white and muted steel ONLY. Read exact stripe pattern consistently across the entire atlas and no tiny color grain. Motion: steady relaxed station holding, only the small translucent pectoral fin visibly angles and tall extensions passively lag by about a logical pixel, no body yaw or dive. F1 compact pectoral; F2 opens; F3 widest; F4 recovers; F5 small tail tip follows; F6 tail returns softly with the pectoral nearly compact. Lock the eye (x8, y13), short mouth, fin bases, all markings. No separate stripes in the background. 3:2 landscape sheet.",
+    "references": [],
+    "known_issues": [
+      "RGB 键色底，待抠底、限制共享五色。",
+      "原稿的细长鳍及细白点在 S 档可能损失，首末两帧外形差异很小。"
+    ],
+    "review": [
+      "RGB 键色底，待抠底、限制共享五色。",
+      "原稿的细长鳍及细白点在 S 档可能损失，首末两帧外形差异很小。"
+    ],
+    "raw_image": "03-raw.png",
+    "generation": {
+      "tool": "Built-in ImageGen",
+      "transparent_background": false,
+      "key_hex": "#FF00FF",
+      "calls_for_selected_atlas": 1,
+      "external_reference_media_in_asset": false
+    },
+    "actual_image_px": [
+      1536,
+      1024
+    ],
+    "raw_png_mode": "RGB",
+    "raw_has_alpha": false,
+    "raw_cell_px": [
+      512,
+      512
+    ],
+    "raw_diagnostics": {
+      "method": "RGB key threshold r>160, b>150, g<110, r-g>90, b-g>90; raw bbox diagnostics only",
+      "row_major_bbox_xywh_px": [
+        [
+          47,
+          66,
+          430,
+          367
+        ],
+        [
+          48,
+          66,
+          430,
+          367
+        ],
+        [
+          48,
+          66,
+          431,
+          367
+        ],
+        [
+          47,
+          66,
+          430,
+          367
+        ],
+        [
+          47,
+          66,
+          433,
+          367
+        ],
+        [
+          48,
+          66,
+          424,
+          367
+        ]
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "name": "太平洋沙丁鱼",
+    "scientific_name": "Sardinops sagax",
+    "size_m": 0.24,
+    "size_metric": "fork_length",
+    "size_cn": "叉长，吻尖至叉状尾鳍分叉处",
+    "source_size_kind": "调查范围内选定",
+    "source_size_range": "DFO 1992–2000 样本 0.05–0.35 m，主要 0.20–0.28 m 叉长",
+    "life_stage": "较大个体，东北太平洋种群",
+    "tier": "M",
+    "colors": 6,
+    "scale": 1,
+    "cell": [
+      35,
+      22
+    ],
+    "anchor": [
+      8,
+      11
+    ],
+    "durations_ms": [
+      135,
+      130,
+      130,
+      150,
+      135,
+      140
+    ],
+    "source_urls": [
+      "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/260328.pdf",
+      "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/pacific-sardine",
+      "https://sicb.org/abstracts/lifes-a-drag-comparative-kinematics-of-swimming-modes-in-anchovies-and-sardines/",
+      "https://www.fws.gov/species/pacific-sardine-sardinops-sagax"
+    ],
+    "point": "DFO 调查的 fork length 分布；Monterey ‘Natural history’ 的近同步群游；SICB 摘要的同物种高速摄影辨识 stroke-and-glide 与鱼体中线运动。群游在场景层复制单体并设轻微相位差。",
+    "motion": "单体横向摆尾，尾后短滑；可由场景重复同一物种以形成小群。",
+    "phases": [
+      "尾鳍拉直开始",
+      "尾偏向近侧",
+      "尾到近侧极端",
+      "短滑并过中线",
+      "尾偏远侧",
+      "尾摆近末段回中"
+    ],
+    "fixed": "眼、头及全部侧线小斑",
+    "body_axis_px_target": 24,
+    "body_bbox_area_max": 576,
+    "palette_max": 6,
+    "display_scale": 1,
+    "cell_px_target": [
+      35,
+      22
+    ],
+    "anchor_px": [
+      8,
+      11
+    ],
+    "frame_count": 6,
+    "columns": 3,
+    "rows": 2,
+    "key_hex": "#FF00FF",
+    "reference_size_m": 0.24,
+    "source_accessed": "2026-11-27",
+    "raw": "04-raw.png",
+    "phase_plan": [
+      {
+        "frame": 1,
+        "phase": "0/6",
+        "pose": "尾鳍拉直开始",
+        "fixed": "眼、头及全部侧线小斑",
+        "duration_ms": 135
+      },
+      {
+        "frame": 2,
+        "phase": "1/6",
+        "pose": "尾偏向近侧",
+        "fixed": "眼、头及全部侧线小斑",
+        "duration_ms": 130
+      },
+      {
+        "frame": 3,
+        "phase": "2/6",
+        "pose": "尾到近侧极端",
+        "fixed": "眼、头及全部侧线小斑",
+        "duration_ms": 130
+      },
+      {
+        "frame": 4,
+        "phase": "3/6",
+        "pose": "短滑并过中线",
+        "fixed": "眼、头及全部侧线小斑",
+        "duration_ms": 150
+      },
+      {
+        "frame": 5,
+        "phase": "4/6",
+        "pose": "尾偏远侧",
+        "fixed": "眼、头及全部侧线小斑",
+        "duration_ms": 135
+      },
+      {
+        "frame": 6,
+        "phase": "5/6",
+        "pose": "尾摆近末段回中",
+        "fixed": "眼、头及全部侧线小斑",
+        "duration_ms": 140
+      }
+    ],
+    "movement_evidence": "DFO 调查的 fork length 分布；Monterey ‘Natural history’ 的近同步群游；SICB 摘要的同物种高速摄影辨识 stroke-and-glide 与鱼体中线运动。群游在场景层复制单体并设轻微相位差。",
+    "measurement_status": "raw-layout-candidate",
+    "prompt": "Use case: scientific-educational. Asset type: pixel-game specimen animation for a 240x320 ocean observation screen. Produce one raster pixel-art sprite atlas with SIX poses of the same individual. EXACTLY 3 equal columns by 2 equal rows, row-major. One separated complete sprite per cell with comfortable clear margins. Each cell has exactly the same footprint, individual scale and repeated fixed body anchor. Use a plain, perfectly uniform, opaque saturated chroma-key #FF00FF RGB(255,0,255) background everywhere not occupied by the animal, including all margins. Never use any purple-pink or magenta hues in the creature. Flat clusters of uniform opaque paint, clean square stair-step edges, genuine simple low-resolution pixel-art enlarged by nearest neighbor, no soft gradients, anti-aliasing, blur, rays, glow, shadow, ambient water, water surface, extra creatures, titles, numbers, boxes or guide lines. Realistic zoological anatomy with restrained readable pixel shapes; no caricature or anthropomorphism. Only the named moving structures change. Do not repeat frame 1 at frame 6.\nA Pacific sardine Sardinops sagax from the northeastern Pacific. One same fish per cell (school assembled later), adult-sized individual with 24 cm fork length. Strict horizontal lateral profile facing left: slim elongated blue-silver body with a subtly rounded belly, small pointed head on left, single small stable eye, a line of several isolated ink-dark marks high on flank behind the gills, pale silver belly, one low short triangular dorsal fin around the middle of the back, modest clear fins, deeply forked symmetric tail at right. Restrained navy/cool steel gray/gray-blue/light silver/cream with five or six flat opaque colors. This is a low-detail 24 px slender sprite with sparse 1-pixel spots; no scales or reflective sparkles, no big eye or angry mouth. Cell 35x22 logical px, eye anchored at x8 y11, side profile fork projection under 24 px plus the trailing fork ends if needed. Gentle stroke-and-glide: F1 full tail, near axis; F2 tail slightly turns toward camera; F3 near-side swing reaches maximum showing gently narrowed projection; F4 through center with dorsal steady; F5 turns away; F6 approaching center after other-side stroke. Only rear third of fish and tail vary. Tail flaps horizontally in depth: do not lift or lower it into a dolphin fluke. Full sheet equal landscape.",
+    "references": [],
+    "known_issues": [
+      "RGB 键色底，待抠底、限制共享六色。",
+      "尾部摆幅很小，最终 1× 可能吞掉相邻相位；图集画一条是供场景复用。"
+    ],
+    "review": [
+      "RGB 键色底，待抠底、限制共享六色。",
+      "尾部摆幅很小，最终 1× 可能吞掉相邻相位；图集画一条是供场景复用。"
+    ],
+    "raw_image": "04-raw.png",
+    "generation": {
+      "tool": "Built-in ImageGen",
+      "transparent_background": false,
+      "key_hex": "#FF00FF",
+      "calls_for_selected_atlas": 1,
+      "external_reference_media_in_asset": false
+    },
+    "actual_image_px": [
+      1536,
+      1024
+    ],
+    "raw_png_mode": "RGB",
+    "raw_has_alpha": false,
+    "raw_cell_px": [
+      512,
+      512
+    ],
+    "raw_diagnostics": {
+      "method": "RGB key threshold r>160, b>150, g<110, r-g>90, b-g>90; raw bbox diagnostics only",
+      "row_major_bbox_xywh_px": [
+        [
+          42,
+          192,
+          431,
+          138
+        ],
+        [
+          42,
+          192,
+          423,
+          138
+        ],
+        [
+          42,
+          192,
+          407,
+          138
+        ],
+        [
+          42,
+          192,
+          423,
+          137
+        ],
+        [
+          42,
+          192,
+          435,
+          137
+        ],
+        [
+          42,
+          192,
+          428,
+          137
+        ]
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "name": "翻车鱼",
+    "scientific_name": "Mola mola",
+    "size_m": 1,
+    "size_metric": "total_length",
+    "size_cn": "全长，从吻至截状尾端",
+    "source_size_kind": "实测个体校准",
+    "source_size_range": "印度 Veraval 四个标为 Mola mola 的记录约 0.87–1.03 m，全长含 1.00 m 个体",
+    "life_stage": "大型个体，不断言成熟年龄",
+    "tier": "L",
+    "colors": 8,
+    "scale": 1,
+    "cell": [
+      52,
+      68
+    ],
+    "anchor": [
+      8,
+      34
+    ],
+    "durations_ms": [
+      320,
+      320,
+      320,
+      320,
+      320,
+      320
+    ],
+    "source_urls": [
+      "https://eprints.cmfri.org.in/8147/1/Marine_Fisheries_Information_Service_Vol_157.pdf",
+      "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0003446",
+      "https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/ocean-sunfish"
+    ],
+    "point": "CMFRI 记录号 877 的表 Total length。Watanabe & Sato 2008 摘要、Fig.2 和讨论，长背鳍与臀鳍同步产生升力式推力。Monterey ‘Slow movers?’ 给出截状尾端的方向舵作用。",
+    "motion": "背鳍和臀鳍同步向同一侧摆动，并在侧视产生投影变化；截状尾端几乎不动。",
+    "phases": [
+      "背臀鳍中位",
+      "同步向近侧成角",
+      "近侧最短投影",
+      "同步回摆过中位",
+      "同步转向另一侧",
+      "远侧摆末向中位过渡"
+    ],
+    "fixed": "眼、嘴、圆盘躯干、截尾边缘",
+    "body_axis_px_target": 40,
+    "body_bbox_area_max": 1600,
+    "palette_max": 8,
+    "display_scale": 1,
+    "cell_px_target": [
+      52,
+      68
+    ],
+    "anchor_px": [
+      8,
+      34
+    ],
+    "frame_count": 6,
+    "columns": 3,
+    "rows": 2,
+    "key_hex": "#FF00FF",
+    "reference_size_m": 1,
+    "source_accessed": "2026-11-27",
+    "raw": "05-raw.png",
+    "phase_plan": [
+      {
+        "frame": 1,
+        "phase": "0/6",
+        "pose": "背臀鳍中位",
+        "fixed": "眼、嘴、圆盘躯干、截尾边缘",
+        "duration_ms": 320
+      },
+      {
+        "frame": 2,
+        "phase": "1/6",
+        "pose": "同步向近侧成角",
+        "fixed": "眼、嘴、圆盘躯干、截尾边缘",
+        "duration_ms": 320
+      },
+      {
+        "frame": 3,
+        "phase": "2/6",
+        "pose": "近侧最短投影",
+        "fixed": "眼、嘴、圆盘躯干、截尾边缘",
+        "duration_ms": 320
+      },
+      {
+        "frame": 4,
+        "phase": "3/6",
+        "pose": "同步回摆过中位",
+        "fixed": "眼、嘴、圆盘躯干、截尾边缘",
+        "duration_ms": 320
+      },
+      {
+        "frame": 5,
+        "phase": "4/6",
+        "pose": "同步转向另一侧",
+        "fixed": "眼、嘴、圆盘躯干、截尾边缘",
+        "duration_ms": 320
+      },
+      {
+        "frame": 6,
+        "phase": "5/6",
+        "pose": "远侧摆末向中位过渡",
+        "fixed": "眼、嘴、圆盘躯干、截尾边缘",
+        "duration_ms": 320
+      }
+    ],
+    "movement_evidence": "CMFRI 记录号 877 的表 Total length。Watanabe & Sato 2008 摘要、Fig.2 和讨论，长背鳍与臀鳍同步产生升力式推力。Monterey ‘Slow movers?’ 给出截状尾端的方向舵作用。",
+    "measurement_status": "raw-layout-candidate",
+    "prompt": "Use case: scientific-educational. Asset type: pixel-game specimen animation for a 240x320 ocean observation screen. Produce one raster pixel-art sprite atlas with SIX poses of the same individual. EXACTLY 3 equal columns by 2 equal rows, row-major. One separated complete sprite per cell with comfortable clear margins. Each cell has exactly the same footprint, individual scale and repeated fixed body anchor. Use a plain, perfectly uniform, opaque saturated chroma-key #FF00FF RGB(255,0,255) background everywhere not occupied by the animal, including all margins. Never use any purple-pink or magenta hues in the creature. Flat clusters of uniform opaque paint, clean square stair-step edges, genuine simple low-resolution pixel-art enlarged by nearest neighbor, no soft gradients, anti-aliasing, blur, rays, glow, shadow, ambient water, water surface, extra creatures, titles, numbers, boxes or guide lines. Realistic zoological anatomy with restrained readable pixel shapes; no caricature or anthropomorphism. Only the named moving structures change. Do not repeat frame 1 at frame 6.\nA single ocean sunfish Mola mola, one 1.0 m individual. Show in locked horizontal anatomical side view facing left, blunt round slab body abruptly terminating on right in an almost vertical rounded scalloped clavus fringe, no tail stalk or fork or separate tail fin. Mouth is a tiny puckered slit at left. Eye small and constant. It should read as a large truncated fish, not a deep torso with normal tail, not a shark or blowfish. High narrow curved triangular dorsal fin from the rear of the back, and downward crescent-shaped anal fin below the SAME rear point. These two main fins have almost equal size and are the only strong movement. In side view both change projected reach/curvature together as they swing laterally in depth. They are dorsal/anal, attached along the midline, not bilateral pectoral flippers or independently flapping; the tiny near-side pectoral fin and abruptly blunt clavus stay nearly fixed. F1 both fins tall and neutral; F2 BOTH fins smoothly foreshorten by about 10%; F3 BOTH foreshortened by 25% into the near-side stroke; F4 both open/tall again; F5 both tips lean slightly aft together in the far-side stroke; F6 both curve back toward the neutral state but not fully. Stable body/eye at logical anchor (8,34). 52x68 logical cell. L-tier length max 40 pixels horizontally including clavus, total fin span vertical should be around 48 px. Single muted blue-gray body with broad soft slate-gray areas using three hard shading values, no more than 8 colors shared; 1-pixel subtle eye. Contour and the TWO tall fins are the identifiers. No grain or drifting. 3:2 landscape sheet.",
+    "references": [],
+    "known_issues": [
+      "RGB 键色底，待抠底。",
+      "背鳍和臀鳍伸缩同步清楚，第一和第四帧的剪影相近；同时按比例核对 1600 px² 外接框预算，不能拉扁高鳍。"
+    ],
+    "review": [
+      "RGB 键色底，待抠底。",
+      "背鳍和臀鳍伸缩同步清楚，第一和第四帧的剪影相近；同时按比例核对 1600 px² 外接框预算，不能拉扁高鳍。"
+    ],
+    "raw_image": "05-raw.png",
+    "generation": {
+      "tool": "Built-in ImageGen",
+      "transparent_background": false,
+      "key_hex": "#FF00FF",
+      "calls_for_selected_atlas": 1,
+      "external_reference_media_in_asset": false
+    },
+    "actual_image_px": [
+      1536,
+      1024
+    ],
+    "raw_png_mode": "RGB",
+    "raw_has_alpha": false,
+    "raw_cell_px": [
+      512,
+      512
+    ],
+    "raw_diagnostics": {
+      "method": "RGB key threshold r>160, b>150, g<110, r-g>90, b-g>90; raw bbox diagnostics only",
+      "row_major_bbox_xywh_px": [
+        [
+          97,
+          31,
+          305,
+          432
+        ],
+        [
+          97,
+          52,
+          305,
+          389
+        ],
+        [
+          98,
+          68,
+          303,
+          359
+        ],
+        [
+          97,
+          31,
+          305,
+          432
+        ],
+        [
+          97,
+          38,
+          305,
+          425
+        ],
+        [
+          98,
+          51,
+          304,
+          401
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "name": "鲸鲨",
+    "scientific_name": "Rhincodon typus",
+    "size_m": 7,
+    "size_metric": "total_length",
+    "size_cn": "全长，含尾鳍",
+    "source_size_kind": "水族馆报道常见范围内选定，亦有研究个体",
+    "source_size_range": "Georgia Aquarium 5.5–9.8 m；Gleiss 等研究含 7 m 个体",
+    "life_stage": "大型个体",
+    "tier": "XXL",
+    "colors": 12,
+    "scale": 2,
+    "cell": [
+      112,
+      58
+    ],
+    "anchor": [
+      10,
+      29
+    ],
+    "durations_ms": [
+      260,
+      260,
+      260,
+      260,
+      260,
+      260
+    ],
+    "source_urls": [
+      "https://www.georgiaaquarium.org/resource-center/deep-dive/whale-sharks/",
+      "https://www.frontiersin.org/journals/marine-science/articles/10.3389/fmars.2015.00064/full"
+    ],
+    "point": "Georgia Aquarium ‘An intro to the world’s largest fish’；Gleiss 等 Methods 与 Figure 1，侧向尾摆记录与含 7 m 个体。循环选巡游段，滑行另属动作。",
+    "motion": "后躯与尾鳍横向摆动，头保持平稳；侧视主要表现尾部投影，斑纹固定。",
+    "phases": [
+      "尾中位",
+      "偏向近侧，尾柄投影微缩",
+      "近侧极端",
+      "回过中位",
+      "偏向远侧",
+      "远侧极端后趋中"
+    ],
+    "fixed": "眼、吻、躯干和同一套斑纹",
+    "body_axis_px_target": 96,
+    "body_bbox_area_max": 9216,
+    "palette_max": 12,
+    "display_scale": 2,
+    "cell_px_target": [
+      112,
+      58
+    ],
+    "anchor_px": [
+      10,
+      29
+    ],
+    "frame_count": 6,
+    "columns": 3,
+    "rows": 2,
+    "key_hex": "#FF00FF",
+    "reference_size_m": 7,
+    "source_accessed": "2026-11-27",
+    "raw": "06-raw.png",
+    "phase_plan": [
+      {
+        "frame": 1,
+        "phase": "0/6",
+        "pose": "尾中位",
+        "fixed": "眼、吻、躯干和同一套斑纹",
+        "duration_ms": 260
+      },
+      {
+        "frame": 2,
+        "phase": "1/6",
+        "pose": "偏向近侧，尾柄投影微缩",
+        "fixed": "眼、吻、躯干和同一套斑纹",
+        "duration_ms": 260
+      },
+      {
+        "frame": 3,
+        "phase": "2/6",
+        "pose": "近侧极端",
+        "fixed": "眼、吻、躯干和同一套斑纹",
+        "duration_ms": 260
+      },
+      {
+        "frame": 4,
+        "phase": "3/6",
+        "pose": "回过中位",
+        "fixed": "眼、吻、躯干和同一套斑纹",
+        "duration_ms": 260
+      },
+      {
+        "frame": 5,
+        "phase": "4/6",
+        "pose": "偏向远侧",
+        "fixed": "眼、吻、躯干和同一套斑纹",
+        "duration_ms": 260
+      },
+      {
+        "frame": 6,
+        "phase": "5/6",
+        "pose": "远侧极端后趋中",
+        "fixed": "眼、吻、躯干和同一套斑纹",
+        "duration_ms": 260
+      }
+    ],
+    "movement_evidence": "Georgia Aquarium ‘An intro to the world’s largest fish’；Gleiss 等 Methods 与 Figure 1，侧向尾摆记录与含 7 m 个体。循环选巡游段，滑行另属动作。",
+    "measurement_status": "raw-layout-candidate",
+    "prompt": "Use case: scientific-educational. Asset type: pixel-game specimen animation for a 240x320 ocean observation screen. Produce one raster pixel-art sprite atlas with SIX poses of the same individual. EXACTLY 3 equal columns by 2 equal rows, row-major. One separated complete sprite per cell with comfortable clear margins. Each cell has exactly the same footprint, individual scale and repeated fixed body anchor. Use a plain, perfectly uniform, opaque saturated chroma-key #FF00FF RGB(255,0,255) background everywhere not occupied by the animal, including all margins. Never use any purple-pink or magenta hues in the creature. Flat clusters of uniform opaque paint, clean square stair-step edges, genuine simple low-resolution pixel-art enlarged by nearest neighbor, no soft gradients, anti-aliasing, blur, rays, glow, shadow, ambient water, water surface, extra creatures, titles, numbers, boxes or guide lines. Realistic zoological anatomy with restrained readable pixel shapes; no caricature or anthropomorphism. Only the named moving structures change. Do not repeat frame 1 at frame 6.\nSubject: one same 7 m total length Rhincodon typus, whale shark. Large specimen with a big flattened broad blunt head, a thin horizontal forward-facing mouth at the LEFT tip mostly closed, a tiny steady eye behind the corner, narrowing long dark slate-blue and cool blue-gray shark body, creamy underside and consistent neat rows of small cream spots / short pale bars, tall triangular first dorsal and shorter back dorsal, natural pectoral and pelvic fins, and distinct upright crescent shark tail on the RIGHT with the dorsal lobe slightly larger. Preserve spot marks and fin count, put characteristic pale points on both flank and dorsum with restraint. No barbs, tusks or air bubbles. Fixed strict horizontal fish side view at same body depth. Shape and 3–4 large shade facets echo the subject style in Image 1, but the animal is a zoologically accurate whale shark here and the entire backdrop is solid magenta. XXL size, 96 logical px long, cell 112×58, head anchor centered vertically near x10 and y29, up to 12 flat colors with only three-four major shade tones; each frame is one complete approximately 90–96 px long silhouette. Motion copied from biological lateral propulsion: pelvis barely flexes, hull and head steady, sideways movement chiefly occurs on the back third, only in the horizontal plane so appearance in side view is gentle tail fin foreshortening/twist and very slight rear flex. Pose order: tail straight; tail angles toward the viewer showing slight thickening and projected shortening; toward-viewer extreme, rear peduncle distinctly foreshortened; straighten; away-viewer moderate angle; away-viewer extreme easing back. No vertical up/down fluke or major body angle changes. 3:2 landscape sheet.",
+    "references": [
+      "humpback-scale-v4-refined-ocean.png"
+    ],
+    "known_issues": [
+      "原图为 RGB 键色素材，待抠底、整数网格化、调色板和循环验证。",
+      "末帧尾鳍投影略细，需在循环中检查回接；吻部比典型正侧参考更尖。"
+    ],
+    "review": [
+      "原图为 RGB 键色素材，待抠底、整数网格化、调色板和循环验证。",
+      "末帧尾鳍投影略细，需在循环中检查回接；吻部比典型正侧参考更尖。"
+    ],
+    "raw_image": "06-raw.png",
+    "generation": {
+      "tool": "Built-in ImageGen",
+      "transparent_background": false,
+      "key_hex": "#FF00FF",
+      "calls_for_selected_atlas": 1,
+      "external_reference_media_in_asset": false
+    },
+    "actual_image_px": [
+      1536,
+      1024
+    ],
+    "raw_png_mode": "RGB",
+    "raw_has_alpha": false,
+    "raw_cell_px": [
+      512,
+      512
+    ],
+    "raw_diagnostics": {
+      "method": "RGB key threshold r>160, b>150, g<110, r-g>90, b-g>90; raw bbox diagnostics only",
+      "row_major_bbox_xywh_px": [
+        [
+          22,
+          188,
+          468,
+          175
+        ],
+        [
+          22,
+          188,
+          462,
+          175
+        ],
+        [
+          22,
+          188,
+          446,
+          175
+        ],
+        [
+          22,
+          188,
+          468,
+          175
+        ],
+        [
+          22,
+          188,
+          468,
+          175
+        ],
+        [
+          22,
+          188,
+          468,
+          175
+        ]
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "name": "路氏双髻鲨",
+    "scientific_name": "Sphyrna lewini",
+    "size_m": 2.4,
+    "size_metric": "total_length",
+    "size_cn": "全长，含尾鳍",
+    "source_size_kind": "成年雄性研究范围内选定",
+    "source_size_range": "遥测样本成年雄鱼 2.04–2.70 m TL；NOAA 概述上限约 3.35 m",
+    "life_stage": "成年雄鱼",
+    "tier": "XL",
+    "colors": 10,
+    "scale": 2,
+    "cell": [
+      96,
+      48
+    ],
+    "anchor": [
+      12,
+      24
+    ],
+    "durations_ms": [
+      210,
+      210,
+      210,
+      210,
+      210,
+      210
+    ],
+    "source_urls": [
+      "https://www.fisheries.noaa.gov/species/scalloped-hammerhead-shark",
+      "https://link.springer.com/article/10.1186/s40317-020-00196-x",
+      "https://pubmed.ncbi.nlm.nih.gov/28705829/"
+    ],
+    "point": "NOAA Quick Facts 与物种照片；2019/2020 生物记录研究 Results Table 1 与 Swimming performance，记录成年个体体长、尾拍并确认白昼也有直立巡游段；幼体定量研究限作波动方式佐证。",
+    "motion": "白昼直立巡游片段，后躯和异尾鳍侧摆；胸鳍稳定辅助。",
+    "phases": [
+      "尾端中位",
+      "尾端偏近侧",
+      "尾柄近侧极端略缩",
+      "尾端重新经过中位",
+      "尾端偏远侧",
+      "尾部往中线回拢"
+    ],
+    "fixed": "稳定头前缘与眼、第一背鳍根、鳃裂",
+    "body_axis_px_target": 72,
+    "body_bbox_area_max": 5184,
+    "palette_max": 10,
+    "display_scale": 2,
+    "cell_px_target": [
+      96,
+      48
+    ],
+    "anchor_px": [
+      12,
+      24
+    ],
+    "frame_count": 6,
+    "columns": 3,
+    "rows": 2,
+    "key_hex": "#FF00FF",
+    "reference_size_m": 2.4,
+    "source_accessed": "2026-11-27",
+    "raw": "07-raw.png",
+    "phase_plan": [
+      {
+        "frame": 1,
+        "phase": "0/6",
+        "pose": "尾端中位",
+        "fixed": "稳定头前缘与眼、第一背鳍根、鳃裂",
+        "duration_ms": 210
+      },
+      {
+        "frame": 2,
+        "phase": "1/6",
+        "pose": "尾端偏近侧",
+        "fixed": "稳定头前缘与眼、第一背鳍根、鳃裂",
+        "duration_ms": 210
+      },
+      {
+        "frame": 3,
+        "phase": "2/6",
+        "pose": "尾柄近侧极端略缩",
+        "fixed": "稳定头前缘与眼、第一背鳍根、鳃裂",
+        "duration_ms": 210
+      },
+      {
+        "frame": 4,
+        "phase": "3/6",
+        "pose": "尾端重新经过中位",
+        "fixed": "稳定头前缘与眼、第一背鳍根、鳃裂",
+        "duration_ms": 210
+      },
+      {
+        "frame": 5,
+        "phase": "4/6",
+        "pose": "尾端偏远侧",
+        "fixed": "稳定头前缘与眼、第一背鳍根、鳃裂",
+        "duration_ms": 210
+      },
+      {
+        "frame": 6,
+        "phase": "5/6",
+        "pose": "尾部往中线回拢",
+        "fixed": "稳定头前缘与眼、第一背鳍根、鳃裂",
+        "duration_ms": 210
+      }
+    ],
+    "movement_evidence": "NOAA Quick Facts 与物种照片；2019/2020 生物记录研究 Results Table 1 与 Swimming performance，记录成年个体体长、尾拍并确认白昼也有直立巡游段；幼体定量研究限作波动方式佐证。",
+    "measurement_status": "raw-layout-candidate",
+    "prompt": "Use case: scientific-educational. Asset type: pixel-game specimen animation for a 240x320 ocean observation screen. Produce one raster pixel-art sprite atlas with SIX poses of the same individual. EXACTLY 3 equal columns by 2 equal rows, row-major. One separated complete sprite per cell with comfortable clear margins. Each cell has exactly the same footprint, individual scale and repeated fixed body anchor. Use a plain, perfectly uniform, opaque saturated chroma-key #FF00FF RGB(255,0,255) background everywhere not occupied by the animal, including all margins. Never use any purple-pink or magenta hues in the creature. Flat clusters of uniform opaque paint, clean square stair-step edges, genuine simple low-resolution pixel-art enlarged by nearest neighbor, no soft gradients, anti-aliasing, blur, rays, glow, shadow, ambient water, water surface, extra creatures, titles, numbers, boxes or guide lines. Realistic zoological anatomy with restrained readable pixel shapes; no caricature or anthropomorphism. Only the named moving structures change. Do not repeat frame 1 at frame 6.\nOne adult male Sphyrna lewini, scalloped hammerhead shark, 2.40 m total length. Locked near-lateral side profile head to the left and upright asymmetrical tail pointing right; camera is at body depth and only barely oblique so the nearest head lobe and median indentation remain readable. Silvery taupe-gray slender shark body, slightly taller triangular first dorsal fin, second dorsal fin small, actual unadorned swept pectoral fins behind gills, asymmetrical forked tail with long top lobe and smaller lower lobe, no long upper tip like a thresher. Critical head: long leftward widened scalloped cephalofoil transverse head tucked flat forward, near-side eye at outer tip and a small portion of the far-side lobe visible by the perspective, subtle notch at front center and arched scalloped front. The head is not T-shaped vertical bars, not an elongate snout like an ordinary shark, not a person or a ray. Mouth a tiny ventral seam, closed. Exact same head/eye and fin roots position in each cell. Shark poses only vary on rear 30 percent: lateral tail beat in depth; F1 vertical tail profile at neutral, F2 slight foreshorten toward camera, F3 strongest toward camera but fin never disappears entirely, F4 neutral through opposite stroke, F5 rotating away, F6 returning from away. Rear side flex only, no vertical tail flapping. XL 72 logical px long in 96x48 logical cell; body axis near horizontal at y24, eye near x12. Allow only 10 opaque graphite, warm silver, blue-gray, dark blue ink and gray-white simple shades, three value areas. Accurate restrained palette and no base contact. 3:2 landscape sheet.",
+    "references": [],
+    "known_issues": [
+      "RGB 键色底，待标准化。",
+      "侧向可见近远头叶，但中央凹口不够突出，轮廓是否精确区分路氏双髻鲨仍需人工判读。"
+    ],
+    "review": [
+      "RGB 键色底，待标准化。",
+      "侧向可见近远头叶，但中央凹口不够突出，轮廓是否精确区分路氏双髻鲨仍需人工判读。"
+    ],
+    "raw_image": "07-raw.png",
+    "generation": {
+      "tool": "Built-in ImageGen",
+      "transparent_background": false,
+      "key_hex": "#FF00FF",
+      "calls_for_selected_atlas": 1,
+      "external_reference_media_in_asset": false
+    },
+    "actual_image_px": [
+      1536,
+      1024
+    ],
+    "raw_png_mode": "RGB",
+    "raw_has_alpha": false,
+    "raw_cell_px": [
+      512,
+      512
+    ],
+    "raw_diagnostics": {
+      "method": "RGB key threshold r>160, b>150, g<110, r-g>90, b-g>90; raw bbox diagnostics only",
+      "row_major_bbox_xywh_px": [
+        [
+          15,
+          149,
+          481,
+          215
+        ],
+        [
+          16,
+          149,
+          473,
+          215
+        ],
+        [
+          16,
+          149,
+          454,
+          215
+        ],
+        [
+          15,
+          150,
+          481,
+          214
+        ],
+        [
+          16,
+          149,
+          480,
+          215
+        ],
+        [
+          16,
+          149,
+          477,
+          215
+        ]
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "name": "巨型蝠鲼",
+    "scientific_name": "Mobula birostris",
+    "size_m": 4,
+    "size_metric": "disc_width",
+    "size_cn": "盘宽，展开的胸鳍之间；精灵侧视轴另外记录",
+    "source_size_kind": "NOAA 恢复框架所述成年盘宽",
+    "source_size_range": "成年约 4 m 盘宽，另有 8.8 m 轶闻记录（未用）",
+    "life_stage": "成体、非滤食巡游",
+    "tier": "XL",
+    "colors": 10,
+    "scale": 3,
+    "cell": [
+      96,
+      64
+    ],
+    "anchor": [
+      23,
+      31
+    ],
+    "durations_ms": [
+      440,
+      440,
+      440,
+      440,
+      440,
+      440
+    ],
+    "projected_axis": "head_to_tail",
+    "logical_visible_width_target": [
+      60,
+      72
+    ],
+    "source_urls": [
+      "https://media.fisheries.noaa.gov/2022-09/Giant-Manta-Ray-Framework.pdf",
+      "https://sicb.org/abstracts/swimming-kinematics-of-manta-rays-oscillatory-winged-propulsion-by-a-large-pelagic-batoid/",
+      "https://www.fisheries.noaa.gov/species/giant-manta-ray"
+    ],
+    "point": "NOAA Giant Manta Ray Recovery Framework PDF p.2，盘宽与正常游动时成对头叶卷起；SICB Fish 等同物种摘要，胸鳍尖接近正弦轨迹，鳍可柔性弯曲，躯干保持稳定。",
+    "motion": "近侧胸鳍大幅背腹振荡，远鳍多被挡，尾被动跟随。",
+    "phases": [
+      "近侧鳍中位开始上行",
+      "胸鳍中等上举",
+      "胸鳍上举极端",
+      "胸鳍下行穿过中位",
+      "胸鳍明显下压",
+      "胸鳍由低位回起"
+    ],
+    "fixed": "眼、闭合窄缝嘴、头叶与水平尾基",
+    "body_axis_px_target": 72,
+    "body_bbox_area_max": 5184,
+    "palette_max": 10,
+    "display_scale": 3,
+    "cell_px_target": [
+      96,
+      64
+    ],
+    "anchor_px": [
+      23,
+      31
+    ],
+    "frame_count": 6,
+    "columns": 3,
+    "rows": 2,
+    "key_hex": "#FF00FF",
+    "reference_size_m": 4,
+    "source_accessed": "2026-11-27",
+    "raw": "08-raw.png",
+    "phase_plan": [
+      {
+        "frame": 1,
+        "phase": "0/6",
+        "pose": "近侧鳍中位开始上行",
+        "fixed": "眼、闭合窄缝嘴、头叶与水平尾基",
+        "duration_ms": 440
+      },
+      {
+        "frame": 2,
+        "phase": "1/6",
+        "pose": "胸鳍中等上举",
+        "fixed": "眼、闭合窄缝嘴、头叶与水平尾基",
+        "duration_ms": 440
+      },
+      {
+        "frame": 3,
+        "phase": "2/6",
+        "pose": "胸鳍上举极端",
+        "fixed": "眼、闭合窄缝嘴、头叶与水平尾基",
+        "duration_ms": 440
+      },
+      {
+        "frame": 4,
+        "phase": "3/6",
+        "pose": "胸鳍下行穿过中位",
+        "fixed": "眼、闭合窄缝嘴、头叶与水平尾基",
+        "duration_ms": 440
+      },
+      {
+        "frame": 5,
+        "phase": "4/6",
+        "pose": "胸鳍明显下压",
+        "fixed": "眼、闭合窄缝嘴、头叶与水平尾基",
+        "duration_ms": 440
+      },
+      {
+        "frame": 6,
+        "phase": "5/6",
+        "pose": "胸鳍由低位回起",
+        "fixed": "眼、闭合窄缝嘴、头叶与水平尾基",
+        "duration_ms": 440
+      }
+    ],
+    "movement_evidence": "NOAA Giant Manta Ray Recovery Framework PDF p.2，盘宽与正常游动时成对头叶卷起；SICB Fish 等同物种摘要，胸鳍尖接近正弦轨迹，鳍可柔性弯曲，躯干保持稳定。",
+    "measurement_status": "raw-layout-candidate",
+    "prompt": "Use case: scientific-educational. Asset type: pixel-game specimen animation for a 240x320 ocean observation screen. Produce one raster pixel-art sprite atlas with SIX poses of the same individual. EXACTLY 3 equal columns by 2 equal rows, row-major. One separated complete sprite per cell with comfortable clear margins. Each cell has exactly the same footprint, individual scale and repeated fixed body anchor. Use a plain, perfectly uniform, opaque saturated chroma-key #FF00FF RGB(255,0,255) background everywhere not occupied by the animal, including all margins. Never use any purple-pink or magenta hues in the creature. Flat clusters of uniform opaque paint, clean square stair-step edges, genuine simple low-resolution pixel-art enlarged by nearest neighbor, no soft gradients, anti-aliasing, blur, rays, glow, shadow, ambient water, water surface, extra creatures, titles, numbers, boxes or guide lines. Realistic zoological anatomy with restrained readable pixel shapes; no caricature or anthropomorphism. Only the named moving structures change. Do not repeat frame 1 at frame 6.\nImage 1 is the prior draft atlas: preserve its stable side-view profile, head on left and long whip tail on right, fixed eye and tail base, chest width and fin movement idea. Repaint the complete sheet on the specified magenta production backdrop. Replace the exaggerated circular gaping mouth in the prior draft: for a cruising giant oceanic manta (Mobula birostris), the same narrow nearly-closed horizontal slit at the left tip in all six frames, and two short, tightly rolled cephalic lobes seen as small blunt tabs around the corners, never an open ring, smile, horns or horns larger than the eye-to-mouth distance. A single tiny natural near-side eye behind the mouth at the head corner. Camera at body depth, no more than 10 degrees from pure lateral, never overhead or front view. Near-side pectoral is a single broad triangular fin joining the flank at its wide root, and its narrow tip clearly moves vertically; the far fin mostly hides behind the body. One little rear dorsal nub, long thin tapered tail held horizontal to the right with no sting or fan. Adult 4 m physical disc width; side projection separate. XL budget, three shading levels, at most 10 colors, 96x64 logical cell with approximate eye anchor (23,31). Target full head-to-tail projection 65–70 logical pixels so it occupies about 195–210 pixels at 3x; the width of the substantial body with fin root occupies at least half of that. Six evenly timed poses: TL neutral and upstroke begins; TC near tip moderately above axis; TR near tip at its upper extreme, edges flexible; BL near tip descending through center; BC near tip distinctly below axis; BR near tip low then returning toward center. Body, mouth and tail axes remain nearly horizontal throughout. Color palette near-black navy back, muted slate shoulder patches, light gray ivory throat; no sparse mist or shimmer. Tight flat pixel clusters. 3:2 landscape sheet.",
+    "references": [
+      "manta-side-atlas-v1.png"
+    ],
+    "known_issues": [
+      "原图为 RGB 键色素材，待标准化。",
+      "窄嘴已经闭合，但口缘浅色块与前伸浅色条仍需在小屏验证，不应像伸出的牙。胸鳍行程可见；二维画面无法单独测实际盘宽。"
+    ],
+    "review": [
+      "原图为 RGB 键色素材，待标准化。",
+      "窄嘴已经闭合，但口缘浅色块与前伸浅色条仍需在小屏验证，不应像伸出的牙。胸鳍行程可见；二维画面无法单独测实际盘宽。"
+    ],
+    "raw_image": "08-raw.png",
+    "generation": {
+      "tool": "Built-in ImageGen",
+      "transparent_background": false,
+      "key_hex": "#FF00FF",
+      "calls_for_selected_atlas": 1,
+      "external_reference_media_in_asset": false
+    },
+    "actual_image_px": [
+      1536,
+      1024
+    ],
+    "raw_png_mode": "RGB",
+    "raw_has_alpha": false,
+    "raw_cell_px": [
+      512,
+      512
+    ],
+    "raw_diagnostics": {
+      "method": "RGB key threshold r>160, b>150, g<110, r-g>90, b-g>90; raw bbox diagnostics only",
+      "row_major_bbox_xywh_px": [
+        [
+          30,
+          185,
+          452,
+          161
+        ],
+        [
+          30,
+          151,
+          453,
+          195
+        ],
+        [
+          31,
+          120,
+          452,
+          226
+        ],
+        [
+          30,
+          187,
+          452,
+          133
+        ],
+        [
+          30,
+          187,
+          453,
+          173
+        ],
+        [
+          31,
+          187,
+          452,
+          160
+        ]
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "name": "小口管眼鱼",
+    "scientific_name": "Macropinna microstoma",
+    "size_m": 0.15,
+    "size_metric": "total_length",
+    "size_cn": "全长项目口径；MBARI 原页只标 Maximum Size",
+    "source_size_kind": "按已知上限校准",
+    "source_size_range": "最大 0.15 m",
+    "life_stage": "成体",
+    "tier": "S",
+    "colors": 5,
+    "scale": 1,
+    "cell": [
+      32,
+      24
+    ],
+    "anchor": [
+      7,
+      12
+    ],
+    "durations_ms": [
+      245,
+      245,
+      245,
+      245,
+      255,
+      255
+    ],
+    "source_urls": [
+      "https://www.mbari.org/animal/barreleye-fish/",
+      "https://doi.org/10.1643/CG-07-082"
+    ],
+    "point": "MBARI Maximum Size 和 About，常在水平姿态悬停，板状鳍调向，管状眼镜位于透明头罩内。论文记录从朝上到朝前的眼睛旋转；当前悬停循环保留眼睛朝上。",
+    "motion": "平稳悬停，小幅调整胸鳍投影，透明头罩与内部眼睛保持稳定。",
+    "phases": [
+      "胸鳍放松",
+      "鳍轻微展开",
+      "胸鳍相对展开",
+      "开始收回",
+      "接近收拢",
+      "轻微过渡后返回"
+    ],
+    "fixed": "短吻、头罩与内部两根带绿镜的眼管",
+    "body_axis_px_target": 20,
+    "body_bbox_area_max": 400,
+    "palette_max": 5,
+    "display_scale": 1,
+    "cell_px_target": [
+      32,
+      24
+    ],
+    "anchor_px": [
+      7,
+      12
+    ],
+    "frame_count": 6,
+    "columns": 3,
+    "rows": 2,
+    "key_hex": "#FF00FF",
+    "reference_size_m": 0.15,
+    "source_accessed": "2026-11-27",
+    "raw": "09-raw.png",
+    "phase_plan": [
+      {
+        "frame": 1,
+        "phase": "0/6",
+        "pose": "胸鳍放松",
+        "fixed": "短吻、头罩与内部两根带绿镜的眼管",
+        "duration_ms": 245
+      },
+      {
+        "frame": 2,
+        "phase": "1/6",
+        "pose": "鳍轻微展开",
+        "fixed": "短吻、头罩与内部两根带绿镜的眼管",
+        "duration_ms": 245
+      },
+      {
+        "frame": 3,
+        "phase": "2/6",
+        "pose": "胸鳍相对展开",
+        "fixed": "短吻、头罩与内部两根带绿镜的眼管",
+        "duration_ms": 245
+      },
+      {
+        "frame": 4,
+        "phase": "3/6",
+        "pose": "开始收回",
+        "fixed": "短吻、头罩与内部两根带绿镜的眼管",
+        "duration_ms": 245
+      },
+      {
+        "frame": 5,
+        "phase": "4/6",
+        "pose": "接近收拢",
+        "fixed": "短吻、头罩与内部两根带绿镜的眼管",
+        "duration_ms": 255
+      },
+      {
+        "frame": 6,
+        "phase": "5/6",
+        "pose": "轻微过渡后返回",
+        "fixed": "短吻、头罩与内部两根带绿镜的眼管",
+        "duration_ms": 255
+      }
+    ],
+    "movement_evidence": "MBARI Maximum Size 和 About，常在水平姿态悬停，板状鳍调向，管状眼镜位于透明头罩内。论文记录从朝上到朝前的眼睛旋转；当前悬停循环保留眼睛朝上。",
+    "measurement_status": "raw-layout-candidate",
+    "prompt": "Use case: scientific-educational. Asset type: pixel-game specimen animation for a 240x320 ocean observation screen. Produce one raster pixel-art sprite atlas with SIX poses of the same individual. EXACTLY 3 equal columns by 2 equal rows, row-major. One separated complete sprite per cell with comfortable clear margins. Each cell has exactly the same footprint, individual scale and repeated fixed body anchor. Use a plain, perfectly uniform, opaque saturated chroma-key #FF00FF RGB(255,0,255) background everywhere not occupied by the animal, including all margins. Never use any purple-pink or magenta hues in the creature. Flat clusters of uniform opaque paint, clean square stair-step edges, genuine simple low-resolution pixel-art enlarged by nearest neighbor, no soft gradients, anti-aliasing, blur, rays, glow, shadow, ambient water, water surface, extra creatures, titles, numbers, boxes or guide lines. Realistic zoological anatomy with restrained readable pixel shapes; no caricature or anthropomorphism. Only the named moving structures change. Do not repeat frame 1 at frame 6.\nPacific barreleye fish, Macropinna microstoma, actual adult individual near 15 cm total length. SIDE PROFILE facing left with tiny blunt mouth, fixed head at left and small narrow forked tail at right. Small simple 20-pixel-wide handheld sprite in a 32x24 logical cell, 5 colors shared; use flat patches, maximum 2 shade levels on the charcoal body. Key feature: low clear dome covers ONLY top FRONT half of head, curved dark cyan rim, under that shield one or two small vertical green tubular eyes, each a short stalk topped by a simple green lens oriented toward the ceiling. Tubes are INSIDE the rim behind the small facial nostril and above the horizontal mouth, like short binocular barrels; the tiny dark pit just above the mouth is a nostril. Do not place a green eye outside, do not put human-sized looking eyeballs on the snout, do not draw giant glass helmet or halo; make organic head contour, glass margin subtle. Show subdued teal-gray transparent tissue using a limited flat color tint and open negative space where practical. Entire body behind and under shield is opaque blue charcoal without details or scales. Modest flat pectoral and pelvic fins; stable specular-free silhouette, no spikes. Park the tiny snout at the same place (approx logical x7 y12) across all cells. Six low-amplitude station-holding phases: TL relaxed near side paddle; TC slightly extended; TR fully extended below body; BL starts to close; BC mostly tucked; BR almost relaxed. No body travel, no dramatic tail swish; keep lenses upward throughout. Maximum two logical pixels of fin motion across the cycle so the head remains extremely consistent. 3:2 landscape sheet.",
+    "references": [],
+    "known_issues": [
+      "原图为 RGB 键色素材，蓝绿头罩仍是实色占位，须在标准化将透明组织处理成四级 alpha 内。",
+      "看得见绿色眼管和短吻；后两帧接近重复姿势，需循环核验。"
+    ],
+    "review": [
+      "原图为 RGB 键色素材，蓝绿头罩仍是实色占位，须在标准化将透明组织处理成四级 alpha 内。",
+      "看得见绿色眼管和短吻；后两帧接近重复姿势，需循环核验。"
+    ],
+    "raw_image": "09-raw.png",
+    "generation": {
+      "tool": "Built-in ImageGen",
+      "transparent_background": false,
+      "key_hex": "#FF00FF",
+      "calls_for_selected_atlas": 1,
+      "external_reference_media_in_asset": false
+    },
+    "actual_image_px": [
+      1536,
+      1024
+    ],
+    "raw_png_mode": "RGB",
+    "raw_has_alpha": false,
+    "raw_cell_px": [
+      512,
+      512
+    ],
+    "raw_diagnostics": {
+      "method": "RGB key threshold r>160, b>150, g<110, r-g>90, b-g>90; raw bbox diagnostics only",
+      "row_major_bbox_xywh_px": [
+        [
+          47,
+          160,
+          421,
+          207
+        ],
+        [
+          46,
+          160,
+          423,
+          214
+        ],
+        [
+          47,
+          160,
+          422,
+          227
+        ],
+        [
+          47,
+          160,
+          421,
+          213
+        ],
+        [
+          46,
+          160,
+          423,
+          207
+        ],
+        [
+          47,
+          160,
+          422,
+          207
+        ]
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "name": "约氏黑角鮟鱇",
+    "scientific_name": "Melanocetus johnsonii",
+    "size_m": 0.09,
+    "size_metric": "source_reported_body_length",
+    "size_cn": "实地报告个体所报体长，报告未明列尾计法",
+    "source_size_kind": "实地观察个体，另有公认雌鱼上限",
+    "source_size_range": "MBARI 观测个体约 0.09 m；澳大利亚博物馆成年雌鱼上限 0.18 m",
+    "life_stage": "雌性，有吻部诱饵结构",
+    "tier": "S",
+    "colors": 5,
+    "scale": 1,
+    "cell": [
+      32,
+      30
+    ],
+    "anchor": [
+      9,
+      16
+    ],
+    "durations_ms": [
+      235,
+      235,
+      235,
+      235,
+      235,
+      235
+    ],
+    "source_urls": [
+      "https://australian.museum/learn/animals/fishes/humpback-blackdevil-melanocetus-johnsonii-gunther-1864/",
+      "https://www.mbari.org/news/amazing-black-sea-devil-anglerfish-observed-in-monterey-bay/",
+      "https://www.mbari.org/wp-content/uploads/2015/10/2014ann_rpt.pdf",
+      "https://www.youtube.com/watch?v=VqPMP9X-89o"
+    ],
+    "point": "Australian Museum Introduction / Identification 确认雌性形态；MBARI 2014 年报 Fig. 39 确认体长；MBARI 同次观察报道与 ROV 原始影像为水中姿态与诱饵依据。只设计慢游和局部鳍、诱饵低幅度变化，不声称具体相位有机制测量。",
+    "motion": "低速悬游，胸鳍短划，吻部小诱饵杆有轻微滞后。",
+    "phases": [
+      "胸鳍自然放松",
+      "胸鳍微展",
+      "胸鳍展开到最大，诱饵尖微偏",
+      "胸鳍回收，诱饵保持短滞后",
+      "胸鳍近躯干，诱饵返中",
+      "近固定的过渡帧"
+    ],
+    "fixed": "眼点、大口、主体和诱饵根部",
+    "body_axis_px_target": 20,
+    "body_bbox_area_max": 400,
+    "palette_max": 5,
+    "display_scale": 1,
+    "cell_px_target": [
+      32,
+      30
+    ],
+    "anchor_px": [
+      9,
+      16
+    ],
+    "frame_count": 6,
+    "columns": 3,
+    "rows": 2,
+    "key_hex": "#FF00FF",
+    "reference_size_m": 0.09,
+    "source_accessed": "2026-11-27",
+    "raw": "10-raw.png",
+    "phase_plan": [
+      {
+        "frame": 1,
+        "phase": "0/6",
+        "pose": "胸鳍自然放松",
+        "fixed": "眼点、大口、主体和诱饵根部",
+        "duration_ms": 235
+      },
+      {
+        "frame": 2,
+        "phase": "1/6",
+        "pose": "胸鳍微展",
+        "fixed": "眼点、大口、主体和诱饵根部",
+        "duration_ms": 235
+      },
+      {
+        "frame": 3,
+        "phase": "2/6",
+        "pose": "胸鳍展开到最大，诱饵尖微偏",
+        "fixed": "眼点、大口、主体和诱饵根部",
+        "duration_ms": 235
+      },
+      {
+        "frame": 4,
+        "phase": "3/6",
+        "pose": "胸鳍回收，诱饵保持短滞后",
+        "fixed": "眼点、大口、主体和诱饵根部",
+        "duration_ms": 235
+      },
+      {
+        "frame": 5,
+        "phase": "4/6",
+        "pose": "胸鳍近躯干，诱饵返中",
+        "fixed": "眼点、大口、主体和诱饵根部",
+        "duration_ms": 235
+      },
+      {
+        "frame": 6,
+        "phase": "5/6",
+        "pose": "近固定的过渡帧",
+        "fixed": "眼点、大口、主体和诱饵根部",
+        "duration_ms": 235
+      }
+    ],
+    "movement_evidence": "Australian Museum Introduction / Identification 确认雌性形态；MBARI 2014 年报 Fig. 39 确认体长；MBARI 同次观察报道与 ROV 原始影像为水中姿态与诱饵依据。只设计慢游和局部鳍、诱饵低幅度变化，不声称具体相位有机制测量。",
+    "measurement_status": "raw-layout-candidate",
+    "prompt": "Use case: scientific-educational. Asset type: pixel-game specimen animation for a 240x320 ocean observation screen. Produce one raster pixel-art sprite atlas with SIX poses of the same individual. EXACTLY 3 equal columns by 2 equal rows, row-major. One separated complete sprite per cell with comfortable clear margins. Each cell has exactly the same footprint, individual scale and repeated fixed body anchor. Use a plain, perfectly uniform, opaque saturated chroma-key #FF00FF RGB(255,0,255) background everywhere not occupied by the animal, including all margins. Never use any purple-pink or magenta hues in the creature. Flat clusters of uniform opaque paint, clean square stair-step edges, genuine simple low-resolution pixel-art enlarged by nearest neighbor, no soft gradients, anti-aliasing, blur, rays, glow, shadow, ambient water, water surface, extra creatures, titles, numbers, boxes or guide lines. Realistic zoological anatomy with restrained readable pixel shapes; no caricature or anthropomorphism. Only the named moving structures change. Do not repeat frame 1 at frame 6.\nSubject is one 9 cm female Melanocetus johnsonii, genuinely tiny deep-sea black seadevil. Exact horizontal side profile facing left, hump-backed round charcoal body and bulbous head, very short tail stalk leading to a miniature rounded tail with no huge shark fork. Small eye, enormous curved mouth with a few clearly visible ivory needle teeth (about 3 distinct pixel marks in the low-res image, small mouth gap stays the same from frame to frame, no changing jaw anatomy). Attached to the top of the forehead is ONE thin short angling rod that curves forwards and ends in the one small cream-pale lure high ahead of the head. The lure is a solid 1–2 light pixels, no haze, bloom, star burst, circle or light ray. Tiny natural pectoral fin situated mid-side behind the cheeks, little rear dorsal and anal fins both close to the tail, not dragon wings or shark fins. Body dark navy charcoal with muted steel blue ventral cluster and small softly lit subtle cooler tone, only 5 hard opaque colors maximum including ivory pale and dark; at most two shade values for body. Design at S tier: fish snout to tail around 18–20 pixels, upward lure included in 32x30 logical cell, eye fixed near x9 y16. Motion is a slow same-depth hover/subtle sweep, only pectoral fin and small lure tip change: F1 pectoral rests, lure above mouth; F2 pectoral starts first adjustment; F3 pectoral extends visibly while lure tip trails one pixel; F4 pectoral halfway tucks while lure stays offset; F5 pectoral nearly tucked, stem returns gently; F6 tiny offset easing toward neutral. Fixed silhouette of head and body, teeth count, and lure stem root. No second lure and no disconnected bubbles. 3:2 landscape sheet.",
+    "references": [],
+    "known_issues": [
+      "RGB 键色底，待抠底与限制共享五色。",
+      "基础体型、三处牙点和单枚诱饵清楚；首尾近似，按 1× 验证细杆和牙齿像素是否保留。"
+    ],
+    "review": [
+      "RGB 键色底，待抠底与限制共享五色。",
+      "基础体型、三处牙点和单枚诱饵清楚；首尾近似，按 1× 验证细杆和牙齿像素是否保留。"
+    ],
+    "raw_image": "10-raw.png",
+    "generation": {
+      "tool": "Built-in ImageGen",
+      "transparent_background": false,
+      "key_hex": "#FF00FF",
+      "calls_for_selected_atlas": 1,
+      "external_reference_media_in_asset": false
+    },
+    "actual_image_px": [
+      1536,
+      1024
+    ],
+    "raw_png_mode": "RGB",
+    "raw_has_alpha": false,
+    "raw_cell_px": [
+      512,
+      512
+    ],
+    "raw_diagnostics": {
+      "method": "RGB key threshold r>160, b>150, g<110, r-g>90, b-g>90; raw bbox diagnostics only",
+      "row_major_bbox_xywh_px": [
+        [
+          85,
+          125,
+          360,
+          253
+        ],
+        [
+          84,
+          131,
+          361,
+          247
+        ],
+        [
+          88,
+          144,
+          359,
+          234
+        ],
+        [
+          85,
+          145,
+          360,
+          234
+        ],
+        [
+          83,
+          131,
+          362,
+          248
+        ],
+        [
+          88,
+          127,
+          359,
+          252
+        ]
+      ]
+    }
+  }
+]
