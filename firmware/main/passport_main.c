@@ -20,7 +20,7 @@
 LV_FONT_DECLARE(passport_cjk_16);
 
 enum { APP_LAUNCHER, APP_CHAT, APP_REEF, APP_SETTINGS };
-enum { LAUNCHER_ITEMS=3 };
+enum { LAUNCHER_ITEMS=3, CARD_HEIGHT=55, CARD_GAP=10 };
 enum { DISPLAY_TIMEOUT_MS=120000 };
 typedef struct { bsp_btn_t button; bsp_btn_ev_t event; } key_event_t;
 static atomic_int active;
@@ -52,7 +52,7 @@ static void paint_selection(void) {
     for (unsigned i=0;i<LAUNCHER_ITEMS;i++) {
         bool selected=i==selection;
         lv_obj_set_style_bg_color(launcher_cards[i],lv_color_hex(selected?0x284954:0x1a2e3e),0);
-        lv_obj_set_style_border_width(launcher_cards[i],selected?1:0,0);
+        lv_obj_set_style_outline_width(launcher_cards[i],selected?1:0,0);
     }
     lv_label_set_text(launcher_actions,selection==1 ?
         "上下选择   确定进海洋   长按确定保持亮屏" :
@@ -66,13 +66,18 @@ static bool launcher(void) {
     label(page,24,28,"Passport",0xfaf4e8);
     static const char *const names[]={"Cubee  随身问答","海洋观察窗","设备设置"};
     static const char *const details[]={"按住说话 " CHAT_RECORD_LIMIT_TEXT,"看海  收集图鉴","配网与校时"};
+    const int deck_height=LAUNCHER_ITEMS*CARD_HEIGHT+(LAUNCHER_ITEMS-1)*CARD_GAP;
     for(unsigned i=0;i<LAUNCHER_ITEMS;i++) {
-        lv_obj_t *card=panel(page,19,65+65*i,202,55,0x1a2e3e);
+        int y=(320-deck_height)/2+(CARD_HEIGHT+CARD_GAP)*i;
+        lv_obj_t *card=panel(page,19,y,202,CARD_HEIGHT,0x1a2e3e);
         launcher_cards[i]=card;
         lv_obj_set_style_radius(card,9,0);
-        lv_obj_set_style_border_color(card,lv_color_hex(0x83caba),0);
-        label(card,12,5,names[i],0xeff8f7);
-        label(card,12,27,details[i],0xa9c4cc);
+        lv_obj_set_style_outline_color(card,lv_color_hex(0x83caba),0);
+        lv_obj_set_style_outline_pad(card,-1,0);
+        lv_obj_t *name=label(card,0,0,names[i],0xeff8f7);
+        lv_obj_t *detail=label(card,0,0,details[i],0xa9c4cc);
+        lv_obj_align(name,LV_ALIGN_LEFT_MID,12,-13);
+        lv_obj_align(detail,LV_ALIGN_LEFT_MID,12,9);
     }
     launcher_actions=passport_footer(page,0x111d28,0xb5c8ce,"");
     paint_selection();
