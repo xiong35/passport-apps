@@ -1,13 +1,28 @@
 [English](README.md)
 
-# Passport 问答固件
+# Passport Apps 固件
 
-ESP32-C3 / 8 MB Flash / 无 PSRAM / ESP-IDF 5.5.3。第一版为独立深色语音问答，尚未包含深海 App 或双 App 启动器，待真机验收。
+ESP32-C3 / 8 MB / ESP-IDF 5.5.3。启动器提供 Cubee 语音问答、离线海洋观察窗和设备设置。两款 App 的真机体验待验收。
 
-实际编译入口为 `main/chat_main.c`；上游 `main/main.c` 和各 demo 只保留为参考及回归测试，不编入问答应用。BSP、依赖和验证工具来自 [FoloToy 固定快照](https://github.com/FoloToy/ai-passport/tree/c1edee11d69904eb9ff5040f368ad4980f40eeb5)，保留 [MIT 许可](LICENSE)。
+实际编译入口为 `main/passport_main.c`；上游 `main/main.c` 和各 demo 只保留为参考及回归测试，不编入问答应用。BSP、依赖和验证工具来自 [FoloToy 固定快照](https://github.com/FoloToy/ai-passport/tree/c1edee11d69904eb9ff5040f368ad4980f40eeb5)，保留 [MIT 许可](LICENSE)。
 
 激活 ESP-IDF 5.5.3 后运行 `./tools/validate.sh`。保留全部官方检查，并增加带 ASan/UBSan 的问答与存储主机测试。产物在忽略的 `build/` 下，合并镜像及对应 ELF 有哈希归档；构建成功不等于真机验收成功。
 
 详见 [交互](../apps/chat/docs/product-plan.md)、[接口与存储](../apps/chat/docs/integration.md)、[验收计划](../apps/chat/docs/acceptance.md)、[参考资料](../apps/chat/docs/references.md)、[中文字库来源](docs/chat-font.zh_CN.md)。
 
-分区已调整为 88 KiB NVS、4 KiB PHY、从 `0x20000` 开始的 7040 KiB 应用和从 `0x700000` 开始的 1 MiB 临时录音区。经验证的合并镜像从 `0x0` 刷入，可能重置设置和阅读记录；刷机仍需用户另行确认。本次没有刷机。
+分区已调整为 88 KiB NVS、4 KiB PHY、从 `0x20000` 开始的 7040 KiB 应用和从 `0x700000` 开始的 1 MiB 临时录音区。经验证的合并镜像从 `0x0` 刷入，可能重置设置和阅读记录；刷机仍需用户另行确认。在分区布局兼容的设备上，可只更新 `0x20000` 的应用区以保留数据。
+
+海洋观察窗包含六类环境、30 种生物、图鉴与物种详情。上键近看当前目标，下键回远看，确定键换目标，长按确定打开图鉴，长按上回启动器。在启动器选中海洋时长按确定进入，可在这次观察时保持亮屏。图鉴保存在 NVS。详情包含两句栖地或习性说明。游戏时钟默认使用 UTC+8 的设备时间，可在设备设置中联网校时，也可用热点网页同步手机或电脑时间。Cubee 使用同一个设备时钟，并在 TLS 连接需要时补做校时。海洋在时钟待校准时仍可离线使用，浅水显示偏暗配色。
+
+图像只读数据直接放在 Flash。安装 ffmpeg 后，在仓库根目录重新打包：
+
+```sh
+python3 firmware/tools/pack-reef.py apps/reef/assets/library-v2.2 \
+  apps/reef/docs/animal-catalogue-v1.md /tmp/reef-packed
+```
+
+生成的二进制放入 `firmware/assets/images/reef/reef_images.bin`，图像描述源文件放入 `firmware/main/reef_assets.c`。
+
+### 设备设置
+
+从启动器进入设备设置。连接设备屏幕所示的热点，用浏览器打开屏幕所示的 HTTP 地址。网页可分别保存 Wi-Fi、同步当前手机或电脑时间、保存方舟配置。长按上键关闭热点，也会在开启五分钟后自动关闭。配置在应用下次联网时生效。

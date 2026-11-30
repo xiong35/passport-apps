@@ -15,6 +15,8 @@
 
 **为什么没有两栖动物？** 现生两栖动物没有真正的海洋成员，少数能进入半咸水环境；把蛙类放入开放海洋或深海不合适。本版纳入海龟和海蛇，它们属于爬行动物。“水陆两处活动”也不等于“两栖纲”。来源：[夏威夷大学 · Amphibians](https://manoa.hawaii.edu/exploringourfluidearth/biological/amphibians-reptiles-and-birds/amphibians)。
 
+游戏中每个物种的个体数、共同活动或独行规则见[30 种生物的同框与群聚](group-behavior.md)。
+
 ## 一、鱼类 · 10 种
 
 ### 01 · 公子小丑鱼
@@ -53,7 +55,7 @@
 
 - **栖地与习性：** 选择东北太平洋沿岸开放水域场景；具有群游行为，鱼群会协调改变方向。
 - **图鉴短句：** 银色鱼群一起转弯，像一道在水中折过的光。
-- **画面动作：** 用少量个体组成小队，缓慢巡游、同步转向；“一群”是表现方式，图鉴只点亮这个物种一次。
+- **画面动作：** 以十几条组成鱼群巡游、转向，个体尾摆错开；“一群”是表现方式，图鉴只点亮这个物种一次。
 - **制作边界：** 不再使用“银色小鱼群”作为物种名；体形、背色与侧面斑点参考该物种。来源中的亚种写法不同，图鉴统一使用种级学名。
 - **资料：** [美国鱼类及野生动物管理局 · 种级名称](https://www.fws.gov/species/pacific-sardine-sardinops-sagax)、[蒙特雷湾水族馆 · 群游行为](https://www.montereybayaquarium.org/animals-the-ocean/animals-a-to-z/pacific-sardine)。
 
