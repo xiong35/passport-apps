@@ -1023,8 +1023,9 @@ static void paint_scene(int64_t now_ms) {
     visible(s.scale,now_ms<s.scale_until && now_ms>=s.stamp_until && *lv_label_get_text(s.scale));
 }
 
-static bool redraw_scheduled_scene(int64_t now_ms,uint32_t now) {
-    if(!bsp_lvgl_lock(50)) return false;
+static bool redraw_observation_scene(int64_t now_ms,uint32_t now,bool manual) {
+    if(!bsp_lvgl_lock(manual?1000:50)) return false;
+    if(manual) (void)reef_window_next_habitat(&s.window,now);
     (void)reef_window_select_habitat(&s.window,now);
     reset_visitors();
     redraw_locked(REEF_VIEW,now_ms,true);
@@ -1058,7 +1059,7 @@ void reef_app_tick(int64_t now_ms) {
         }
         uint32_t now=epoch();
         bool draining=reef_window_target_habitat(&s.window,now)!=s.window.saved.habitat;
-        if(update_encounters(draining) && redraw_scheduled_scene(now_ms,now)) return;
+        if(update_encounters(draining) && redraw_observation_scene(now_ms,now,false)) return;
         update_camera(now_ms,(unsigned)(elapsed>1000?1000:elapsed));
     }
     bool discovery=s.page==REEF_VIEW && s.focus!=REEF_NONE && !s.recorded_focus && !s.move_ms &&
@@ -1119,16 +1120,7 @@ bool reef_app_key(bsp_btn_t button,bsp_btn_ev_t event,int64_t now_ms) {
         bool switch_scene=button==BSP_BTN_OK && event==BSP_BTN_CLICK && now_ms<s.manual_switch_until;
         s.manual_switch_until=0;
         if(switch_scene) {
-            if(bsp_lvgl_lock(50)) {
-                reef_habitat_t habitat=reef_window_next_habitat(&s.window,epoch());
-                if(habitat==s.window.saved.habitat) show_stamp(now_ms);
-                else {
-                    lv_label_set_text_fmt(s.stamp,"即将前往 %s",names[habitat]);
-                    s.stamp_until=now_ms+3000;
-                    visible(s.stamp,true);
-                }
-                bsp_lvgl_unlock();
-            }
+            (void)redraw_observation_scene(now_ms,epoch(),true);
             return false;
         }
     }
