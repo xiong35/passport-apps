@@ -2,7 +2,8 @@
 
 #define SPECIES(n) (UINT32_C(1) << ((n)-1))
 #define ALL_HABITATS ((1u << REEF_HABITATS) - 1u)
-#define ALL_SPECIES ((UINT32_C(1) << REEF_SPECIES) - 1u)
+#define RETIRED_SPECIES (UINT32_C(1) << REEF_RETIRED_SPIDER_CRAB)
+#define ALL_SPECIES (((UINT32_C(1) << REEF_SPECIES) - 1u) & ~RETIRED_SPECIES)
 #define REGION_SLOTS 3
 
 /* Different regional populations may share artwork. Each observation uses one pool. */
@@ -15,7 +16,7 @@ static const uint32_t pools[REEF_HABITATS][REGION_SLOTS] = {
     {SPECIES(13)|SPECIES(24)|SPECIES(14)},
     {SPECIES(9)|SPECIES(12)|SPECIES(18)|SPECIES(26)|SPECIES(27),
      SPECIES(10)|SPECIES(12)|SPECIES(19)},
-    {SPECIES(20), SPECIES(28)},
+    {SPECIES(20)},
 };
 
 static unsigned region_count(unsigned habitat) {
@@ -34,8 +35,12 @@ void reef_window_init(reef_window_t *window, const reef_saved_t *saved) {
     window->saved.habitat = REEF_NONE;
     if (!saved) return;
     window->saved.discovered = saved->discovered & ALL_SPECIES;
-    if (!reef_region_species(saved->habitat, saved->region)) return;
+    unsigned region=saved->region;
+    /* Former North Pacific seafloor pool contained only species 28. */
+    if(saved->habitat==5 && region==1) region=0;
+    if (!reef_region_species(saved->habitat,region)) return;
     window->saved = *saved;
+    window->saved.region=region;
     window->saved.discovered &= ALL_SPECIES;
     window->saved.bag &= ALL_HABITATS & ~(1u << saved->habitat);
 }
@@ -120,6 +125,7 @@ static unsigned visitor_weight(unsigned id, uint32_t bit, uint32_t discovered,
 
 uint8_t reef_choose_species(uint32_t eligible, uint32_t discovered, uint32_t recent,
                             unsigned minute, uint32_t random) {
+    eligible&=ALL_SPECIES;
     unsigned count = 0;
     for (unsigned i=0; i<REEF_SPECIES; i++) {
         uint32_t bit = UINT32_C(1)<<i;
@@ -137,8 +143,17 @@ uint8_t reef_choose_species(uint32_t eligible, uint32_t discovered, uint32_t rec
     return REEF_NONE;
 }
 
+unsigned reef_catalogue_id(unsigned index) {
+    return index<REEF_RETIRED_SPIDER_CRAB?index:index+1;
+}
+
+unsigned reef_catalogue_index(unsigned species) {
+    return species<REEF_RETIRED_SPIDER_CRAB?species:species-1;
+}
+
 uint8_t reef_next_discovered(uint32_t mask, unsigned current, int direction) {
     if (current >= REEF_SPECIES) return REEF_NONE;
+    mask&=ALL_SPECIES;
     for (unsigned n=0; n<REEF_SPECIES; n++) {
         current=(current + (direction<0 ? REEF_SPECIES-1 : 1)) % REEF_SPECIES;
         if (mask & (UINT32_C(1)<<current)) return current;
@@ -187,7 +202,7 @@ static const struct { reef_group_t mode; uint8_t chance, min, max; } groups[REEF
     {REEF_DRIFT, 75,  3, 7},  /* 25 Pacific sea nettle */
     {REEF_PATCH,  8,  2, 2},  /* 26 Bloody-belly comb jelly */
     {REEF_SOLO,   0,  1, 1},  /* 27 Giant phantom jelly */
-    {REEF_PATCH, 12,  2, 2},  /* 28 Japanese spider crab */
+    {REEF_SOLO,   0,  1, 1},  /* 28 retired */
     {REEF_SOLO,   0,  1, 1},  /* 29 Peacock mantis shrimp */
     {REEF_PATCH, 28,  2, 4},  /* 30 Blue sea star */
 };
@@ -281,10 +296,10 @@ reef_member_t reef_group_member(unsigned species,unsigned member,uint32_t seed,u
     }
     int direction=member&1?1:-1;
     int space=mode==REEF_HOME?17:mode==REEF_DRIFT?23:31;
-    if(species==5 || species==7 || species==27) space=75;
+    if(species==5 || species==7) space=75;
     else if(species==13) space=42;
     int level=13+(int)(member/2)*7;
-    if(species==23 || species==27 || species==29) level=2;
+    if(species==23 || species==29) level=2;
     else if(species==5 || species==7) level=34;
     return (reef_member_t){direction*(space+(int)(member/2)*10)+x,
                            direction*level+y,205+random%55,90+random%22};

@@ -497,98 +497,77 @@ static const lv_image_dsc_t frames_27[6] = {
 
 static const lv_image_dsc_t silhouette_27[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=11,.h=31,.stride=12},.data_size=372,.data=reef_images_bin_start+1580464}};
 
-static const lv_image_dsc_t frames_28[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=100,.h=52,.stride=400},.data_size=20800,.data=reef_images_bin_start+1580836},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=100,.h=52,.stride=400},.data_size=20800,.data=reef_images_bin_start+1622436},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=100,.h=52,.stride=400},.data_size=20800,.data=reef_images_bin_start+1664036},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=100,.h=52,.stride=400},.data_size=20800,.data=reef_images_bin_start+1705636},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=100,.h=52,.stride=400},.data_size=20800,.data=reef_images_bin_start+1747236},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=100,.h=52,.stride=400},.data_size=20800,.data=reef_images_bin_start+1788836}
-};
-
-static const lv_image_dsc_t mirror_28[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=100,.h=52,.stride=400},.data_size=20800,.data=reef_images_bin_start+1601636},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=100,.h=52,.stride=400},.data_size=20800,.data=reef_images_bin_start+1643236},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=100,.h=52,.stride=400},.data_size=20800,.data=reef_images_bin_start+1684836},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=100,.h=52,.stride=400},.data_size=20800,.data=reef_images_bin_start+1726436},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=100,.h=52,.stride=400},.data_size=20800,.data=reef_images_bin_start+1768036},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=100,.h=52,.stride=400},.data_size=20800,.data=reef_images_bin_start+1809636}
-};
-
-static const lv_image_dsc_t silhouette_28[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=34,.h=18,.stride=36},.data_size=648,.data=reef_images_bin_start+1830436}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=34,.h=18,.stride=36},.data_size=648,.data=reef_images_bin_start+1831084}};
-
 static const lv_image_dsc_t frames_29[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1831732},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1833844},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1835956},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1838068},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1840180},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1842292}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1580836},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1582948},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1585060},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1587172},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1589284},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1591396}
 };
 
 static const lv_image_dsc_t mirror_29[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1832788},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1834900},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1837012},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1839124},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1841236},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1843348}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1581892},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1584004},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1586116},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1588228},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1590340},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=11,.stride=96},.data_size=1056,.data=reef_images_bin_start+1592452}
 };
 
-static const lv_image_dsc_t silhouette_29[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=24,.h=11,.stride=24},.data_size=264,.data=reef_images_bin_start+1844404}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=24,.h=11,.stride=24},.data_size=264,.data=reef_images_bin_start+1844668}};
+static const lv_image_dsc_t silhouette_29[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=24,.h=11,.stride=24},.data_size=264,.data=reef_images_bin_start+1593508}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=24,.h=11,.stride=24},.data_size=264,.data=reef_images_bin_start+1593772}};
 
 static const lv_image_dsc_t frames_30[6] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=13,.stride=96},.data_size=1248,.data=reef_images_bin_start+1844932},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=13,.stride=96},.data_size=1248,.data=reef_images_bin_start+1846180},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=13,.stride=96},.data_size=1248,.data=reef_images_bin_start+1847428},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=13,.stride=96},.data_size=1248,.data=reef_images_bin_start+1848676},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=13,.stride=96},.data_size=1248,.data=reef_images_bin_start+1849924},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=13,.stride=96},.data_size=1248,.data=reef_images_bin_start+1851172}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=13,.stride=96},.data_size=1248,.data=reef_images_bin_start+1594036},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=13,.stride=96},.data_size=1248,.data=reef_images_bin_start+1595284},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=13,.stride=96},.data_size=1248,.data=reef_images_bin_start+1596532},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=13,.stride=96},.data_size=1248,.data=reef_images_bin_start+1597780},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=13,.stride=96},.data_size=1248,.data=reef_images_bin_start+1599028},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=24,.h=13,.stride=96},.data_size=1248,.data=reef_images_bin_start+1600276}
 };
 
-static const lv_image_dsc_t silhouette_30[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=24,.h=13,.stride=24},.data_size=312,.data=reef_images_bin_start+1852420}};
+static const lv_image_dsc_t silhouette_30[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=24,.h=13,.stride=24},.data_size=312,.data=reef_images_bin_start+1601524}};
 
 const reef_species_asset_t reef_species[REEF_SPECIES] = {
-    {"公子小丑鱼", "它常住在热带浅礁的海葵旁。遇到危险时，海葵能为它提供庇护。", frames_01, mirror_01, silhouette_01, {145, 145, 145, 145, 145, 145}, 1, false, {0,0,20,12}},
-    {"叶海龙", "它生活在澳大利亚南部的凉水里。身上的叶片帮它藏进海藻。", frames_02, mirror_02, silhouette_02, {155, 155, 155, 155, 155, 155}, 1, false, {0,0,24,14}},
-    {"邦盖天竺鲷", "它在印度尼西亚邦盖群岛附近的浅水生活。育幼时，雄鱼会护着鱼卵。", frames_03, mirror_03, silhouette_03, {185, 180, 180, 180, 190, 185}, 1, false, {0,0,20,17}},
-    {"太平洋沙丁鱼", "银亮的鱼常成群巡游。整群一起转弯时，水里会掠过一片银光。", frames_04, mirror_04, silhouette_04, {135, 130, 130, 150, 135, 140}, 1, false, {0,0,24,7}},
-    {"翻车鱼", "它常在开阔海域活动。高背鳍和臀鳍协同摆动，能主动游动和下潜。", frames_05, mirror_05, silhouette_05, {320, 320, 320, 320, 320, 320}, 1, false, {0,0,28,40}},
-    {"鲸鲨", "它在热带外海和近岸水域滤食。皮肤上的斑纹有助于分辨个体。", frames_06, mirror_06, silhouette_06, {260, 260, 260, 260, 260, 260}, 2, false, {0,0,96,35}},
-    {"路氏双髻鲨", "它生活在温暖的海域。头部前缘有起伏，这是识别它的线索。", frames_07, mirror_07, silhouette_07, {210, 210, 210, 210, 210, 210}, 2, false, {0,0,72,32}},
-    {"巨型蝠鲼", "它在温暖外海靠胸鳍振荡前进。头旁两片头鳍把含有食物的水导向嘴边。", frames_08, mirror_08, silhouette_08, {440, 440, 440, 440, 440, 440}, 3, false, {0,0,68,19}},
-    {"小口管眼鱼", "它在北太平洋中层水域缓慢悬停。透明头罩里的管状眼能转动。", frames_09, mirror_09, silhouette_09, {245, 245, 245, 245, 255, 255}, 1, false, {0,0,20,9}},
-    {"约氏黑角鮟鱇", "图中是成年雌鱼。它独自在暗水活动，吻部的诱饵把猎物引到嘴边。", frames_10, mirror_10, silhouette_10, {235, 235, 235, 235, 235, 235}, 1, false, {0,0,19,14}},
-    {"座头鲸", "它会在不同海域之间迁徙。水里的食物包括磷虾和小鱼。", frames_11, mirror_11, silhouette_11, {260, 250, 250, 260, 250, 250}, 2, false, {0,6,96,41}},
-    {"抹香鲸", "它会潜入深水觅食。即使在最深处，也需要回到海面换气。", frames_12, mirror_12, silhouette_12, {290, 290, 290, 290, 290, 290}, 2, false, {1,1,95,25}},
-    {"宽吻海豚", "它会在沿岸或外海捕食鱼类。尾鳍上下摆动，需要到海面呼吸。", frames_13, mirror_13, silhouette_13, {155, 145, 145, 155, 145, 145}, 2, false, {1,0,70,29}},
-    {"绿海龟", "成年绿海龟常在浅水海草床活动。鳍肢划动后，它会轻轻滑行。", frames_14, mirror_14, silhouette_14, {220, 145, 170, 240, 250, 250}, 1, false, {0,0,40,18}},
-    {"棱皮龟", "它能够深潜，也会长距离迁徙。旅途中会取食水母等胶质动物。", frames_15, mirror_15, silhouette_15, {225, 185, 190, 285, 260, 255}, 1, false, {0,0,40,18}},
-    {"黄唇扁尾海蛇", "它在暖水岛礁下觅食。入水靠扁尾游动，上岸后会休息。", frames_16, mirror_16, silhouette_16, {135, 135, 135, 135, 135, 135}, 1, false, {0,0,39,6}},
-    {"北太平洋巨型章鱼", "它常躲在冷水岩礁的缝隙里。腕足贴着底面移动，也能变色伪装。", frames_17, mirror_17, silhouette_17, {225, 260, 230, 250, 270, 245}, 1, true, {0,0,96,36}},
-    {"洪堡鱿鱼", "它生活在东太平洋。夜间常到较浅的水层活动，白天往往下潜。", frames_18, mirror_18, silhouette_18, {170, 150, 150, 230, 250, 220}, 1, false, {0,0,62,19}},
-    {"吸血乌贼", "它常在含氧很低的深水生活。细丝能收集缓缓下沉的食物碎屑。", frames_19, mirror_19, silhouette_19, {220, 205, 200, 230, 225, 215}, 1, false, {0,0,46,30}},
-    {"鹦鹉螺", "它住在较深的热带礁坡。壳内的气室帮它调节浮力，也会喷流移动。", frames_20, mirror_20, silhouette_20, {200, 210, 235, 205, 180, 180}, 1, false, {0,0,33,23}},
-    {"夏威夷短尾鱿", "它白天常藏在浅海的沙里。夜里出游时，腹侧微光能帮它伪装。", frames_21, mirror_21, silhouette_21, {150, 125, 110, 125, 140, 150}, 1, false, {0,0,20,10}},
-    {"欧洲乌贼", "它常在沙泥底附近游动。两侧的鳍会起伏，体色也能随环境改变。", frames_22, mirror_22, silhouette_22, {160, 160, 160, 160, 160, 160}, 1, false, {0,0,32,12}},
-    {"北方裸海蝶", "它在冷水中用翼足轻拍前进。虽然像水母，其实是没有壳的海螺。", frames_23, NULL, silhouette_23, {125, 125, 130, 125, 130, 125}, 1, false, {0,0,17,20}},
-    {"大西洋海神海蛞蝓", "它倒悬在海面下，跟着水流漂移。蓝色的腹面朝向天空。", frames_24, NULL, silhouette_24, {260, 240, 280, 250, 230, 260}, 1, false, {0,0,12,6}},
-    {"太平洋海荨麻水母", "它常见于东北太平洋沿岸。伞部的收缩带动身体，触手随后飘动。", frames_25, NULL, silhouette_25, {230, 165, 125, 170, 205, 235}, 1, false, {1,0,23,59}},
-    {"血腹栉水母", "它用栉板上的纤毛游动。观察灯照过来时，栉板可能折出彩色光泽。", frames_26, NULL, silhouette_26, {135, 135, 135, 135, 135, 135}, 1, false, {0,0,16,20}},
-    {"巨型幽灵水母", "深水中曾记录到它的身影。四条带状口腕会随伞部缓慢飘动。", frames_27, NULL, silhouette_27, {360, 260, 220, 300, 355, 420}, 1, false, {1,6,41,111}},
-    {"日本蜘蛛蟹", "它在西北太平洋的深处海底活动。细长的步足把身体高高撑起。", frames_28, mirror_28, silhouette_28, {350, 215, 210, 300, 220, 320}, 1, true, {0,0,99,52}},
-    {"雀尾螳螂虾", "它常在热带礁区的洞口探头。显眼的眼柄和捕捉附肢都长在前部。", frames_29, mirror_29, silhouette_29, {190, 110, 160, 125, 140, 175}, 1, true, {0,1,24,10}},
-    {"蓝指海星", "它用腕下的管足贴住礁石爬行。移动很慢，常见的是五条细长腕。", frames_30, NULL, silhouette_30, {320, 360, 330, 360, 330, 380}, 1, true, {0,0,23,13}}
+    [0]={"公子小丑鱼", "它常住在热带浅礁的海葵旁。遇到危险时，海葵能为它提供庇护。", frames_01, mirror_01, silhouette_01, {145, 145, 145, 145, 145, 145}, 1, false, {0,0,20,12}},
+    [1]={"叶海龙", "它生活在澳大利亚南部的凉水里。身上的叶片帮它藏进海藻。", frames_02, mirror_02, silhouette_02, {155, 155, 155, 155, 155, 155}, 1, false, {0,0,24,14}},
+    [2]={"邦盖天竺鲷", "它在印度尼西亚邦盖群岛附近的浅水生活。育幼时，雄鱼会护着鱼卵。", frames_03, mirror_03, silhouette_03, {185, 180, 180, 180, 190, 185}, 1, false, {0,0,20,17}},
+    [3]={"太平洋沙丁鱼", "银亮的鱼常成群巡游。整群一起转弯时，水里会掠过一片银光。", frames_04, mirror_04, silhouette_04, {135, 130, 130, 150, 135, 140}, 1, false, {0,0,24,7}},
+    [4]={"翻车鱼", "它常在开阔海域活动。高背鳍和臀鳍协同摆动，能主动游动和下潜。", frames_05, mirror_05, silhouette_05, {320, 320, 320, 320, 320, 320}, 1, false, {0,0,28,40}},
+    [5]={"鲸鲨", "它在热带外海和近岸水域滤食。皮肤上的斑纹有助于分辨个体。", frames_06, mirror_06, silhouette_06, {260, 260, 260, 260, 260, 260}, 2, false, {0,0,96,35}},
+    [6]={"路氏双髻鲨", "它生活在温暖的海域。头部前缘有起伏，这是识别它的线索。", frames_07, mirror_07, silhouette_07, {210, 210, 210, 210, 210, 210}, 2, false, {0,0,72,32}},
+    [7]={"巨型蝠鲼", "它在温暖外海靠胸鳍振荡前进。头旁两片头鳍把含有食物的水导向嘴边。", frames_08, mirror_08, silhouette_08, {440, 440, 440, 440, 440, 440}, 3, false, {0,0,68,19}},
+    [8]={"小口管眼鱼", "它在北太平洋中层水域缓慢悬停。透明头罩里的管状眼能转动。", frames_09, mirror_09, silhouette_09, {245, 245, 245, 245, 255, 255}, 1, false, {0,0,20,9}},
+    [9]={"约氏黑角鮟鱇", "图中是成年雌鱼。它独自在暗水活动，吻部的诱饵把猎物引到嘴边。", frames_10, mirror_10, silhouette_10, {235, 235, 235, 235, 235, 235}, 1, false, {0,0,19,14}},
+    [10]={"座头鲸", "它会在不同海域之间迁徙。水里的食物包括磷虾和小鱼。", frames_11, mirror_11, silhouette_11, {260, 250, 250, 260, 250, 250}, 2, false, {0,6,96,41}},
+    [11]={"抹香鲸", "它会潜入深水觅食。即使在最深处，也需要回到海面换气。", frames_12, mirror_12, silhouette_12, {290, 290, 290, 290, 290, 290}, 2, false, {1,1,95,25}},
+    [12]={"宽吻海豚", "它会在沿岸或外海捕食鱼类。尾鳍上下摆动，需要到海面呼吸。", frames_13, mirror_13, silhouette_13, {155, 145, 145, 155, 145, 145}, 2, false, {1,0,70,29}},
+    [13]={"绿海龟", "成年绿海龟常在浅水海草床活动。鳍肢划动后，它会轻轻滑行。", frames_14, mirror_14, silhouette_14, {220, 145, 170, 240, 250, 250}, 1, false, {0,0,40,18}},
+    [14]={"棱皮龟", "它能够深潜，也会长距离迁徙。旅途中会取食水母等胶质动物。", frames_15, mirror_15, silhouette_15, {225, 185, 190, 285, 260, 255}, 1, false, {0,0,40,18}},
+    [15]={"黄唇扁尾海蛇", "它在暖水岛礁下觅食。入水靠扁尾游动，上岸后会休息。", frames_16, mirror_16, silhouette_16, {135, 135, 135, 135, 135, 135}, 1, false, {0,0,39,6}},
+    [16]={"北太平洋巨型章鱼", "它常躲在冷水岩礁的缝隙里。腕足贴着底面移动，也能变色伪装。", frames_17, mirror_17, silhouette_17, {225, 260, 230, 250, 270, 245}, 1, true, {0,0,96,36}},
+    [17]={"洪堡鱿鱼", "它生活在东太平洋。夜间常到较浅的水层活动，白天往往下潜。", frames_18, mirror_18, silhouette_18, {170, 150, 150, 230, 250, 220}, 1, false, {0,0,62,19}},
+    [18]={"吸血乌贼", "它常在含氧很低的深水生活。细丝能收集缓缓下沉的食物碎屑。", frames_19, mirror_19, silhouette_19, {220, 205, 200, 230, 225, 215}, 1, false, {0,0,46,30}},
+    [19]={"鹦鹉螺", "它住在较深的热带礁坡。壳内的气室帮它调节浮力，也会喷流移动。", frames_20, mirror_20, silhouette_20, {200, 210, 235, 205, 180, 180}, 1, false, {0,0,33,23}},
+    [20]={"夏威夷短尾鱿", "它白天常藏在浅海的沙里。夜里出游时，腹侧微光能帮它伪装。", frames_21, mirror_21, silhouette_21, {150, 125, 110, 125, 140, 150}, 1, false, {0,0,20,10}},
+    [21]={"欧洲乌贼", "它常在沙泥底附近游动。两侧的鳍会起伏，体色也能随环境改变。", frames_22, mirror_22, silhouette_22, {160, 160, 160, 160, 160, 160}, 1, false, {0,0,32,12}},
+    [22]={"北方裸海蝶", "它在冷水中用翼足轻拍前进。虽然像水母，其实是没有壳的海螺。", frames_23, NULL, silhouette_23, {125, 125, 130, 125, 130, 125}, 1, false, {0,0,17,20}},
+    [23]={"大西洋海神海蛞蝓", "它倒悬在海面下，跟着水流漂移。蓝色的腹面朝向天空。", frames_24, NULL, silhouette_24, {260, 240, 280, 250, 230, 260}, 1, false, {0,0,12,6}},
+    [24]={"太平洋海荨麻水母", "它常见于东北太平洋沿岸。伞部的收缩带动身体，触手随后飘动。", frames_25, NULL, silhouette_25, {230, 165, 125, 170, 205, 235}, 1, false, {1,0,23,59}},
+    [25]={"血腹栉水母", "它用栉板上的纤毛游动。观察灯照过来时，栉板可能折出彩色光泽。", frames_26, NULL, silhouette_26, {135, 135, 135, 135, 135, 135}, 1, false, {0,0,16,20}},
+    [26]={"巨型幽灵水母", "深水中曾记录到它的身影。四条带状口腕会随伞部缓慢飘动。", frames_27, NULL, silhouette_27, {360, 260, 220, 300, 355, 420}, 1, false, {1,6,41,111}},
+    [28]={"雀尾螳螂虾", "它常在热带礁区的洞口探头。显眼的眼柄和捕捉附肢都长在前部。", frames_29, mirror_29, silhouette_29, {190, 110, 160, 125, 140, 175}, 1, true, {0,1,24,10}},
+    [29]={"蓝指海星", "它用腕下的管足贴住礁石爬行。移动很慢，常见的是五条细长腕。", frames_30, NULL, silhouette_30, {320, 360, 330, 360, 330, 380}, 1, true, {0,0,23,13}}
 };
 const lv_image_dsc_t reef_backgrounds[REEF_HABITATS] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1852732},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1891132},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1929532},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1967932},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+2006332},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+2044732}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1601836},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1640236},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1678636},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1717036},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1755436},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+1793836}
 };
 const reef_light_asset_t reef_lights[2] = {
-    {.image={.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=155,.h=214,.stride=156},.data_size=33384,.data=reef_images_bin_start+2083132},.x=1,.y=0},
-    {.image={.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=140,.h=166,.stride=140},.data_size=23240,.data=reef_images_bin_start+2116516},.x=56,.y=74}
+    {.image={.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=155,.h=214,.stride=156},.data_size=33384,.data=reef_images_bin_start+1832236},.x=1,.y=0},
+    {.image={.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=140,.h=166,.stride=140},.data_size=23240,.data=reef_images_bin_start+1865620},.x=56,.y=74}
 };

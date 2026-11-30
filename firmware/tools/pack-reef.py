@@ -14,6 +14,8 @@ parser.add_argument('output', type=Path)
 args = parser.parse_args()
 manifest = json.loads((args.library/'manifest.json').read_text())
 catalogue = args.catalogue.read_text()
+# Keep old catalogue IDs stable while leaving retired assets out of the firmware.
+retired_ids = {28}
 habitats = ['tropical-reef', 'temperate-rocky', 'open-ocean', 'surface-margin', 'deep-midwater', 'deep-seafloor']
 intros = [
     '它常住在热带浅礁的海葵旁。遇到危险时，海葵能为它提供庇护。',
@@ -43,7 +45,7 @@ intros = [
     '它常见于东北太平洋沿岸。伞部的收缩带动身体，触手随后飘动。',
     '它用栉板上的纤毛游动。观察灯照过来时，栉板可能折出彩色光泽。',
     '深水中曾记录到它的身影。四条带状口腕会随伞部缓慢飘动。',
-    '它在西北太平洋的深处海底活动。细长的步足把身体高高撑起。',
+    None,
     '它常在热带礁区的洞口探头。显眼的眼柄和捕捉附肢都长在前部。',
     '它用腕下的管足贴住礁石爬行。移动很慢，常见的是五条细长腕。',
 ]
@@ -109,6 +111,8 @@ species_defs = []
 for i, animal in enumerate(manifest['animals']):
     if animal['id'] != i+1 or len(animal['output_boxes'])!=6 or len(animal['durations_ms'])!=6:
         raise ValueError('Manifest IDs and six-frame layouts must be stable')
+    if i+1 in retired_ids:
+        continue
     if not re.search(rf'^### {i+1:02d} · {re.escape(animal["name"])}', catalogue,re.M):
         raise ValueError(f'{animal["name"]}: no catalogue entry')
     w,h = animal['cell']
@@ -119,7 +123,7 @@ for i, animal in enumerate(manifest['animals']):
     frames, mirrors = [], []
     width, height = x1-x0, y1-y0
     # Directional atlases need a mirrored set because LVGL image zoom is unsigned.
-    directional = i < 22 or i in (27,28)
+    directional = i < 22 or i == 28
     for frame in range(6):
         x,y = x0+frame%3*w,y0+frame//3*h
         rows = [atlas[(row*w*3+x)*4:(row*w*3+x+width)*4] for row in range(y,y+height)]
@@ -151,7 +155,7 @@ for i, animal in enumerate(manifest['animals']):
     duration = ', '.join(map(str,animal['durations_ms']))
     first = boxes[0]
     thumb = ','.join(map(str,(first['x']-x0,first['y']-y0,first['w'],first['h'])))
-    species_defs.append(f'    {{{string(animal["name"])}, {string(intros[i])}, '
+    species_defs.append(f'    [{i}]={{{string(animal["name"])}, {string(intros[i])}, '
                         f'{frame_name}, {mirror_name}, {mask_name}, {{{duration}}}, {animal["scale"]}, {str(animal["bottom"]).lower()}, {{{thumb}}}}}')
 
 envs = {entry['id']:entry for entry in manifest['environments']}

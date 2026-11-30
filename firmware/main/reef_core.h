@@ -4,6 +4,8 @@
 #include <stdint.h>
 
 enum { REEF_HABITATS = 6, REEF_SPECIES = 30, REEF_SLOTS = 3, REEF_NONE = 255 };
+/* Keep the retired species' stored ID out of the display order. */
+enum { REEF_RETIRED_SPIDER_CRAB = 27, REEF_CATALOGUE_COUNT = REEF_SPECIES-1 };
 enum { REEF_AWAY_SEC = 180, REEF_HABITAT_SEC = 1800, REEF_DISCOVERY_MS = 2000 };
 typedef enum { REEF_VIEW, REEF_CATALOGUE, REEF_DETAIL } reef_page_t;
 typedef enum { REEF_RESUME, REEF_REFRESH, REEF_FIRST, REEF_ROTATE } reef_arrival_t;
@@ -34,6 +36,8 @@ uint16_t reef_game_minute(unsigned local_minutes);
 uint32_t reef_region_species(unsigned habitat, unsigned region);
 uint8_t reef_choose_species(uint32_t eligible, uint32_t discovered, uint32_t recent,
                             unsigned minute, uint32_t random);
+unsigned reef_catalogue_id(unsigned index);
+unsigned reef_catalogue_index(unsigned species);
 uint8_t reef_next_discovered(uint32_t mask, unsigned current, int direction);
 unsigned reef_seen_count(uint32_t mask);
 

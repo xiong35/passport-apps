@@ -468,12 +468,14 @@ static void grid_cell_style(unsigned slot,bool selected) {
 }
 
 static void refresh_catalogue(void) {
-    unsigned base=s.selected-(s.selected%GRID_COUNT);
+    unsigned selected=reef_catalogue_index(s.selected);
+    unsigned base=selected-(selected%GRID_COUNT);
     if(base!=s.grid_start) {
         for(unsigned i=0;i<GRID_COUNT;i++) {
-            unsigned id=base+i;
-            visible(s.cell[i],id<REEF_SPECIES);
-            if(id>=REEF_SPECIES) continue;
+            unsigned index=base+i;
+            visible(s.cell[i],index<REEF_CATALOGUE_COUNT);
+            if(index>=REEF_CATALOGUE_COUNT) continue;
+            unsigned id=reef_catalogue_id(index);
             const reef_species_asset_t *a=&reef_species[id];
             bool known=(s.window.saved.discovered & (UINT32_C(1)<<id))!=0;
             unsigned scale=640;
@@ -491,8 +493,8 @@ static void refresh_catalogue(void) {
         s.grid_selected=REEF_NONE;
     }
     if(s.grid_selected!=REEF_NONE) grid_cell_style(s.grid_selected%GRID_COUNT,false);
-    grid_cell_style(s.selected%GRID_COUNT,true);
-    s.grid_selected=s.selected;
+    grid_cell_style(selected%GRID_COUNT,true);
+    s.grid_selected=selected;
     bool known=(s.window.saved.discovered & (UINT32_C(1)<<s.selected))!=0;
     lv_label_set_text(s.grid_name,known?reef_species[s.selected].name:"尚未相遇");
 }
@@ -501,7 +503,7 @@ static void make_catalogue(void) {
     lv_obj_t *p=s.screen;
     text(p,22,20,155,0xe3f5fa,"海洋图鉴");
     lv_obj_t *count=text(p,163,20,56,0x9edbd7,"");
-    lv_label_set_text_fmt(count,"%u / 30",reef_seen_count(s.window.saved.discovered));
+    lv_label_set_text_fmt(count,"%u / %u",reef_seen_count(s.window.saved.discovered),REEF_CATALOGUE_COUNT);
     for(unsigned i=0;i<GRID_COUNT;i++) {
         lv_obj_t *cell=box(p,18+(i%3)*70,62+(i/3)*60,GRID_W,GRID_H,0x142f40);
         lv_obj_set_style_radius(cell,6,0);
@@ -636,7 +638,7 @@ static bool paint_sprite(lv_obj_t *o,const lv_image_dsc_t *frame,
 }
 
 static bool faces_opposite(unsigned species,bool leftward) {
-    bool native_left=species!=19 && species!=27 && species!=28;
+    bool native_left=species!=19 && species!=28;
     return reef_species[species].mirrored && leftward!=native_left;
 }
 
@@ -801,7 +803,9 @@ bool reef_app_key(bsp_btn_t button,bsp_btn_ev_t event,int64_t now_ms) {
     if(s.page==REEF_CATALOGUE) {
         if(button!=BSP_BTN_OK) {
             if(bsp_lvgl_lock(1000)) {
-                s.selected=(s.selected+(direction<0?REEF_SPECIES-1:1))%REEF_SPECIES;
+                unsigned index=reef_catalogue_index(s.selected);
+                index=(index+(direction<0?REEF_CATALOGUE_COUNT-1:1))%REEF_CATALOGUE_COUNT;
+                s.selected=reef_catalogue_id(index);
                 refresh_catalogue();
                 bsp_lvgl_unlock();
             }

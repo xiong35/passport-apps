@@ -95,7 +95,21 @@ int main(void) {
     uint32_t coverage=0;
     for(unsigned habitat=0;habitat<REEF_HABITATS;habitat++)
         for(unsigned region=0;region<3;region++)coverage|=reef_region_species(habitat,region);
-    assert(reef_seen_count(coverage)==30);
+    assert(reef_seen_count(coverage)==REEF_CATALOGUE_COUNT);
+    uint32_t crab=UINT32_C(1)<<REEF_RETIRED_SPIDER_CRAB;
+    assert(!(coverage&crab) && reef_choose_species(crab,0,0,0,0)==REEF_NONE);
+    reef_saved_t old_crab={.discovered=crab|1u|(UINT32_C(1)<<29),.habitat=5,.region=1,.entered_at=1700000000};
+    reef_window_init(&reef,&old_crab);
+    assert(reef.saved.habitat==5 && reef.saved.region==0 && reef.saved.entered_at==old_crab.entered_at);
+    assert(reef.saved.discovered==(old_crab.discovered&~crab));
+    assert(reef_next_discovered(crab|(UINT32_C(1)<<28),26,1)==28);
+    assert(reef_next_discovered(crab,26,1)==REEF_NONE);
+    for(unsigned index=0;index<REEF_CATALOGUE_COUNT;index++) {
+        unsigned species=reef_catalogue_id(index);
+        assert(species<REEF_SPECIES && species!=REEF_RETIRED_SPIDER_CRAB);
+        assert(reef_catalogue_index(species)==index);
+    }
+    assert(reef_catalogue_id(27)==28 && reef_catalogue_id(28)==29);
     assert(reef_choose_species(0,0,0,0,27)==REEF_NONE);
     assert(reef_choose_species(4,0,0,720,27)==2);
     assert(reef_next_discovered(5,0,1)==2 && reef_next_discovered(5,2,1)==0);
