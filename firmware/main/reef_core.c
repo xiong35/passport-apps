@@ -1,26 +1,27 @@
 #include "reef_core.h"
 
-#define SPECIES(n) (UINT32_C(1) << ((n)-1))
+#define LEGACY_SPECIES_MASK UINT32_C(0x3fffffff)
 #define ALL_HABITATS ((1u << REEF_HABITATS) - 1u)
-#define RETIRED_SPECIES (UINT32_C(1) << REEF_RETIRED_SPIDER_CRAB)
-#define ALL_SPECIES (((UINT32_C(1) << REEF_SPECIES) - 1u) & ~RETIRED_SPECIES)
+static const reef_mask_t all_species={{UINT32_C(0xf7ffffff), UINT32_C(0xffffffff), UINT32_C(0xffffffff), UINT32_C(0x0000001f)}};
 
-/* One candidate pool per scene. Green turtles can visit nearshore and open sea. */
-static const uint32_t pools[REEF_HABITATS] = {
-    [REEF_NEARSHORE]=SPECIES(1)|SPECIES(2)|SPECIES(3)|SPECIES(14)|SPECIES(16)|SPECIES(17)|
-                     SPECIES(21)|SPECIES(22)|SPECIES(25)|SPECIES(29)|SPECIES(30),
-    [REEF_OPEN_SEA]=SPECIES(4)|SPECIES(5)|SPECIES(6)|SPECIES(7)|SPECIES(8)|SPECIES(11)|
-                    SPECIES(13)|SPECIES(14)|SPECIES(15)|SPECIES(23)|SPECIES(24),
-    [REEF_DEEP_SEA]=SPECIES(9)|SPECIES(10)|SPECIES(12)|SPECIES(18)|SPECIES(19)|
-                    SPECIES(20)|SPECIES(26)|SPECIES(27),
+/* Atlas IDs, including the retired slot, match the v3.0 catalogue. */
+static const reef_mask_t pools[REEF_HABITATS] = {
+    [REEF_NEARSHORE]={{UINT32_C(0xf131a007), UINT32_C(0x001fffff), UINT32_C(0x00000000), UINT32_C(0x00000001)}},
+    [REEF_OPEN_SEA]={{UINT32_C(0x00c074f8), UINT32_C(0xffe00000), UINT32_C(0x000001ff), UINT32_C(0x00000016)}},
+    [REEF_DEEP_SEA]={{UINT32_C(0x060e0b00), UINT32_C(0x00000000), UINT32_C(0xfffffe00), UINT32_C(0x00000008)}},
 };
 
-uint32_t reef_habitat_species(unsigned habitat) {
-    return habitat<REEF_HABITATS?pools[habitat]:0;
+static reef_mask_t intersect(reef_mask_t lhs, reef_mask_t rhs) {
+    for(unsigned w=0;w<REEF_MASK_WORDS;w++) lhs.words[w]&=rhs.words[w];
+    return lhs;
+}
+
+reef_mask_t reef_habitat_species(unsigned habitat) {
+    return habitat<REEF_HABITATS?pools[habitat]:(reef_mask_t){0};
 }
 
 void reef_saved_migrate(reef_saved_t *out,const reef_saved_v1_t *old) {
-    *out=(reef_saved_t){.discovered=old->discovered,.habitat=REEF_NONE,.visitors={.last=REEF_NONE}};
+    *out=(reef_saved_t){.discovered={{old->discovered&LEGACY_SPECIES_MASK}},.habitat=REEF_NONE,.visitors={.last=REEF_NONE}};
     if(old->habitat>=2*REEF_HABITATS) return;
     out->habitat=old->habitat/2;
     out->entered_at=old->entered_at;
@@ -31,19 +32,25 @@ void reef_saved_migrate(reef_saved_t *out,const reef_saved_v1_t *old) {
     }
 }
 
+void reef_saved_migrate_v2(reef_saved_t *out,const reef_saved_v2_t *old) {
+    *out=(reef_saved_t){.discovered={{old->discovered&LEGACY_SPECIES_MASK}},.entered_at=old->entered_at,.left_at=old->left_at,
+        .visitors={.remaining={{old->visitors.remaining&LEGACY_SPECIES_MASK}},.last=old->visitors.last},
+        .habitat=old->habitat,.bag=old->bag};
+}
+
 void reef_window_init(reef_window_t *window,const reef_saved_t *saved) {
     *window=(reef_window_t){0};
     window->saved.habitat=REEF_NONE;
     window->saved.visitors.last=REEF_NONE;
     if(!saved) return;
-    window->saved.discovered=saved->discovered&ALL_SPECIES;
-    uint32_t pool=reef_habitat_species(saved->habitat);
-    if(!pool) return;
+    window->saved.discovered=intersect(saved->discovered,all_species);
+    if(saved->habitat>=REEF_HABITATS) return;
+    reef_mask_t pool=reef_habitat_species(saved->habitat);
     window->saved=*saved;
-    window->saved.discovered&=ALL_SPECIES;
+    window->saved.discovered=intersect(saved->discovered,all_species);
     window->saved.bag&=ALL_HABITATS&~(1u<<saved->habitat);
-    window->saved.visitors.remaining&=pool;
-    if(saved->visitors.last>=REEF_SPECIES || !(pool&(UINT32_C(1)<<saved->visitors.last)))
+    window->saved.visitors.remaining=intersect(saved->visitors.remaining,pool);
+    if(!reef_has(pool,saved->visitors.last))
         window->saved.visitors.last=REEF_NONE;
 }
 
@@ -53,10 +60,16 @@ static bool aged(int64_t now_ms, int64_t before_ms, bool same_boot,
     return before_epoch && now_epoch >= before_epoch && now_epoch-before_epoch >= seconds;
 }
 
-unsigned reef_seen_count(uint32_t mask) {
+static unsigned word_count(uint32_t mask) {
     unsigned n = 0;
     for (; mask; mask &= mask-1) n++;
     return n;
+}
+
+unsigned reef_seen_count(reef_mask_t mask) {
+    unsigned count=0;
+    for(unsigned w=0;w<REEF_MASK_WORDS;w++) count+=word_count(mask.words[w]);
+    return count;
 }
 
 reef_arrival_t reef_window_open(reef_window_t *w, int64_t now_ms, uint32_t epoch, uint32_t random) {
@@ -72,7 +85,7 @@ reef_arrival_t reef_window_open(reef_window_t *w, int64_t now_ms, uint32_t epoch
     } else if (away && mature) {
         unsigned old = w->saved.habitat;
         unsigned available = w->saved.bag ? w->saved.bag : ALL_HABITATS & ~(1u << old);
-        unsigned ordinal = random % reef_seen_count(available);
+        unsigned ordinal = random % word_count(available);
         for (unsigned i=0; i<REEF_HABITATS; i++) {
             if (!(available & (1u << i))) continue;
             if (ordinal-- == 0) { w->saved.habitat = i; break; }
@@ -116,12 +129,20 @@ uint16_t reef_game_minute(unsigned local_minutes) {
  * even when the variety adjustment is active. Slot 28 is retired. */
 static const uint8_t encounter_weight[REEF_SPECIES]={
     14,7,12,16,6,3,7,4,5,4,4,3,7,8,5,8,5,8,5,5,8,6,8,6,12,7,2,0,7,10,
+    6,6,3,4,5,6,8,4,3,8,
+    11,7,5,9,5,4,7,6,8,5,
+    4,4,5,2,2,3,10,7,5,3,
+    9,4,2,6,8,8,8,5,9,8,
+    9,6,5,2,4,4,6,4,7,9,
+    5,6,5,6,5,7,6,6,10,5,
+    7,8,7,6,6,6,3,3,2,1,
+    2,
 };
 
-static unsigned visitor_weight(unsigned id,uint32_t bit,const reef_rotation_t *rotation,
-                               uint32_t discovered,unsigned minute) {
-    unsigned weight=encounter_weight[id]*(discovered&bit?4u:5u);
-    weight*=rotation->remaining&bit?4u:3u;
+static unsigned visitor_weight(unsigned id,const reef_rotation_t *rotation,
+                               reef_mask_t discovered,unsigned minute) {
+    unsigned weight=encounter_weight[id]*(reef_has(discovered,id)?4u:5u);
+    weight*=reef_has(rotation->remaining,id)?4u:3u;
     if(id==rotation->last) weight=(weight+3)/4;
     /* Sea kraits and bobtail squid are more active around twilight or at night. */
     if(minute<1440 && (id==15 || id==20)) {
@@ -132,26 +153,23 @@ static unsigned visitor_weight(unsigned id,uint32_t bit,const reef_rotation_t *r
     return weight;
 }
 
-uint8_t reef_draw_species(reef_rotation_t *rotation,uint32_t pool,uint32_t eligible,
-                          uint32_t discovered,unsigned minute,uint32_t random) {
-    pool&=ALL_SPECIES;
-    eligible&=pool;
-    if(!eligible) return REEF_NONE;
-    rotation->remaining&=pool;
-    if(!rotation->remaining) rotation->remaining=pool;
+uint8_t reef_draw_species(reef_rotation_t *rotation,reef_mask_t pool,reef_mask_t eligible,
+                          reef_mask_t discovered,unsigned minute,uint32_t random) {
+    pool=intersect(pool,all_species);
+    eligible=intersect(eligible,pool);
+    rotation->remaining=intersect(rotation->remaining,pool);
+    if(!reef_seen_count(rotation->remaining)) rotation->remaining=pool;
     unsigned weight=0;
     for(unsigned id=0;id<REEF_SPECIES;id++) {
-        uint32_t bit=UINT32_C(1)<<id;
-        if(eligible&bit) weight+=visitor_weight(id,bit,rotation,discovered,minute);
+        if(reef_has(eligible,id)) weight+=visitor_weight(id,rotation,discovered,minute);
     }
     if(!weight) return REEF_NONE;
     unsigned choice=random%weight;
     for(unsigned id=0;id<REEF_SPECIES;id++) {
-        uint32_t bit=UINT32_C(1)<<id;
-        if(!(eligible&bit)) continue;
-        unsigned w=visitor_weight(id,bit,rotation,discovered,minute);
+        if(!reef_has(eligible,id)) continue;
+        unsigned w=visitor_weight(id,rotation,discovered,minute);
         if(choice<w) {
-            rotation->remaining&=~bit;
+            reef_mark(&rotation->remaining,id,false);
             rotation->last=id;
             return id;
         }
@@ -175,12 +193,12 @@ unsigned reef_catalogue_index(unsigned species) {
     return species<REEF_RETIRED_SPIDER_CRAB?species:species-1;
 }
 
-uint8_t reef_next_discovered(uint32_t mask, unsigned current, int direction) {
+uint8_t reef_next_discovered(reef_mask_t mask, unsigned current, int direction) {
     if (current >= REEF_SPECIES) return REEF_NONE;
-    mask&=ALL_SPECIES;
+    mask=intersect(mask,all_species);
     for (unsigned n=0; n<REEF_SPECIES; n++) {
         current=(current + (direction<0 ? REEF_SPECIES-1 : 1)) % REEF_SPECIES;
-        if (mask & (UINT32_C(1)<<current)) return current;
+        if (reef_has(mask,current)) return current;
     }
     return REEF_NONE;
 }
@@ -194,6 +212,21 @@ static const struct { uint8_t speed, sway, waves, turn; } motion[REEF_SPECIES] =
     {16,22,3,35}, {5,4,2, 0}, {20,29,3,32}, {8,20,2,16}, {8,17,2,19},
     {14,11,3,16}, {13,12,2,25}, {8,24,3, 0}, {7,3,2, 0}, {7,26,2, 0},
     {7,21,2, 0}, {5,22,1, 0}, {5,4,2, 0}, {6,4,2, 0}, {3,2,1, 0},
+    {11,9,2,13}, {9,12,2,30}, {14,21,2,14}, {7,4,2,12}, {11,5,3,25},
+    {6,11,2,16}, {5,4,2,0}, {8,3,2,16}, {8,4,2,22}, {15,17,2,30},
+    {17,15,3,26}, {9,6,2,24}, {10,17,2,15}, {7,4,2,20}, {6,3,2,12},
+    {8,13,2,8}, {7,4,2,10}, {6,4,2,10}, {7,7,2,8}, {5,3,2,8},
+    {10,12,2,12}, {6,4,2,16}, {5,3,2,0}, {16,19,2,0}, {18,14,2,10},
+    {25,18,2,22}, {26,20,3,12}, {24,19,3,28}, {8,3,2,0}, {20,23,2,10},
+    {23,21,2,8}, {10,5,2,0}, {12,15,2,0}, {8,3,2,0}, {8,3,2,0},
+    {10,21,2,0}, {11,16,2,0}, {13,17,3,6}, {14,15,2,10}, {16,12,3,24},
+    {19,20,3,30}, {10,18,2,15}, {8,5,2,4}, {9,17,2,0}, {8,16,2,8},
+    {10,14,2,12}, {6,5,2,0}, {7,18,2,0}, {9,12,2,15}, {13,18,2,18},
+    {9,16,2,7}, {10,22,2,6}, {15,20,3,16}, {9,19,2,12}, {10,13,2,0},
+    {9,17,2,0}, {7,20,2,0}, {8,23,2,0}, {5,4,2,0}, {8,21,3,0},
+    {7,5,2,13}, {5,3,2,6}, {4,3,2,0}, {4,3,2,0}, {7,17,2,0},
+    {6,20,2,0}, {12,17,2,5}, {22,3,2,0}, {9,3,2,0}, {11,10,2,0},
+    {8,3,2,0},
 };
 
 /* Sorted by catalogue ID. Patch is independent individuals in the same
@@ -229,6 +262,77 @@ static const struct { reef_group_t mode; uint8_t chance, min, max; } groups[REEF
     {REEF_SOLO,   0,  1, 1},  /* 28 retired */
     {REEF_SOLO,   0,  1, 1},  /* 29 Peacock mantis shrimp */
     {REEF_PATCH, 28,  2, 4},  /* 30 Blue sea star */
+    {REEF_PATCH, 15, 2, 3},  /* 31 蓝点条尾魟 */
+    {REEF_SOLO, 0, 1, 1},  /* 32 红狮子鱼 */
+    {REEF_PATCH, 22, 2, 3},  /* 33 海獭 */
+    {REEF_SOLO, 0, 1, 1},  /* 34 斑点须鲨 */
+    {REEF_SOLO, 0, 1, 1},  /* 35 斑马裸胸鳝 */
+    {REEF_PATCH, 26, 2, 3},  /* 36 大腹海马 */
+    {REEF_HOME, 90, 4, 7},  /* 37 斑点花园鳗 */
+    {REEF_SOLO, 0, 1, 1},  /* 38 火焰乌贼 */
+    {REEF_SOLO, 0, 1, 1},  /* 39 大蓝环章鱼 */
+    {REEF_PATCH, 18, 2, 3},  /* 40 毕加索炮弹鱼 */
+    {REEF_SCHOOL, 72, 4, 8},  /* 41 蓝刺尾鱼 */
+    {REEF_PATCH, 32, 2, 3},  /* 42 麒麟鱼 */
+    {REEF_SOLO, 0, 1, 1},  /* 43 长角箱鲀 */
+    {REEF_HOME, 70, 2, 4},  /* 44 白条清洁虾 */
+    {REEF_SOLO, 0, 1, 1},  /* 45 装饰蟹 */
+    {REEF_SOLO, 0, 1, 1},  /* 46 西班牙舞娘 */
+    {REEF_HOME, 68, 2, 3},  /* 47 丝鳍虾虎鱼 */
+    {REEF_HOME, 24, 2, 3},  /* 48 兰氏鼓虾 */
+    {REEF_HOME, 58, 2, 5},  /* 49 黄头后颌鱼 */
+    {REEF_SOLO, 0, 1, 1},  /* 50 安娜多彩海蛞蝓 */
+    {REEF_SOLO, 0, 1, 1},  /* 51 尖翅燕鱼（幼体） */
+    {REEF_SOLO, 0, 1, 1},  /* 52 疣躄鱼 */
+    {REEF_SOLO, 0, 1, 1},  /* 53 虎斑法螺 */
+    {REEF_CALF, 24, 2, 2},  /* 54 虎鲸 */
+    {REEF_SOLO, 0, 1, 1},  /* 55 大白鲨 */
+    {REEF_SCHOOL, 48, 2, 4},  /* 56 印太旗鱼 */
+    {REEF_SCHOOL, 86, 5, 10},  /* 57 黄鳍金枪鱼 */
+    {REEF_SCHOOL, 66, 3, 6},  /* 58 鲯鳅 */
+    {REEF_DRIFT, 52, 2, 5},  /* 59 葡萄牙僧帽水母 */
+    {REEF_PATCH, 28, 2, 3},  /* 60 大西洋海鹦 */
+    {REEF_SCHOOL, 74, 4, 8},  /* 61 大西洋飞鱼 */
+    {REEF_PATCH, 17, 2, 3},  /* 62 大船蛸 */
+    {REEF_SOLO, 0, 1, 1},  /* 63 紫毯蛸 */
+    {REEF_DRIFT, 53, 2, 4},  /* 64 紫螺 */
+    {REEF_DRIFT, 88, 4, 9},  /* 65 帆水母 */
+    {REEF_DRIFT, 59, 3, 6},  /* 66 夜光游水母 */
+    {REEF_DRIFT, 61, 3, 6},  /* 67 梭形樽海鞘 */
+    {REEF_SOLO, 0, 1, 1},  /* 68 车轮螺 */
+    {REEF_SCHOOL, 85, 6, 12},  /* 69 红铠甲虾 */
+    {REEF_SCHOOL, 62, 3, 7},  /* 70 斑纹漂鱼 */
+    {REEF_SCHOOL, 58, 2, 5},  /* 71 领航鱼 */
+    {REEF_DRIFT, 23, 2, 4},  /* 72 刺鲀（幼体） */
+    {REEF_PATCH, 20, 2, 3},  /* 73 马尾藻躄鱼 */
+    {REEF_SOLO, 0, 1, 1},  /* 74 皇带鱼 */
+    {REEF_SOLO, 0, 1, 1},  /* 75 帝王小飞象章鱼 */
+    {REEF_SOLO, 0, 1, 1},  /* 76 宽咽囊鳗 */
+    {REEF_SOLO, 0, 1, 1},  /* 77 三脚鱼 */
+    {REEF_SOLO, 0, 1, 1},  /* 78 深海兜帽海蛞蝓 */
+    {REEF_SOLO, 0, 1, 1},  /* 79 尖牙鱼 */
+    {REEF_PATCH, 20, 2, 4},  /* 80 太平洋蝰鱼 */
+    {REEF_SOLO, 0, 1, 1},  /* 81 黑巨口鱼 */
+    {REEF_SOLO, 0, 1, 1},  /* 82 草莓鱿鱼 */
+    {REEF_SOLO, 0, 1, 1},  /* 83 断腕鱿鱼 */
+    {REEF_PATCH, 13, 2, 3},  /* 84 透明中层章鱼 */
+    {REEF_SOLO, 0, 1, 1},  /* 85 桶栖端足虾 */
+    {REEF_DRIFT, 27, 2, 4},  /* 86 深海瓜水母 */
+    {REEF_SOLO, 0, 1, 1},  /* 87 韦氏冠水母 */
+    {REEF_SOLO, 0, 1, 1},  /* 88 双列管水母 */
+    {REEF_PATCH, 74, 3, 6},  /* 89 海猪 */
+    {REEF_PATCH, 14, 2, 3},  /* 90 游泳海参 */
+    {REEF_PATCH, 30, 2, 4},  /* 91 马里亚纳狮子鱼 */
+    {REEF_PATCH, 55, 2, 4},  /* 92 粉红海胆 */
+    {REEF_PATCH, 31, 2, 4},  /* 93 鳞甲海参 */
+    {REEF_PATCH, 39, 2, 4},  /* 94 筐蛇尾 */
+    {REEF_DRIFT, 43, 2, 4},  /* 95 气球蠕虫 */
+    {REEF_PATCH, 19, 2, 3},  /* 96 红头住囊虫 */
+    {REEF_SOLO, 0, 1, 1},  /* 97 水肺潜水员 */
+    {REEF_SOLO, 0, 1, 1},  /* 98 皮划艇 */
+    {REEF_SOLO, 0, 1, 1},  /* 99 漂流瓶 */
+    {REEF_SOLO, 0, 1, 1},  /* 100 载人科考潜水艇 */
+    {REEF_SOLO, 0, 1, 1},  /* 101 一颗路过的椰子 */
 };
 
 reef_group_t reef_group_mode(unsigned species) {

@@ -13,12 +13,12 @@ See the [application specification](../apps/chat/docs/product-plan.md), [integra
 The partition table differs from upstream: NVS 88 KiB, PHY 4 KiB, factory at `0x20000` (7424 KiB), audio scratch at `0x760000` (640 KiB, up to 20 seconds). Only flash a verified merged image at `0x0` after authorization. It can reset stored settings/answers. For an earlier Passport layout, upgrade the application first and the partition table second, preserving the NVS and PHY sectors. Subsequent updates with the same layout can update the application only at `0x20000`.
 
 
-Reef uses three observation scenes and 29 animated species. Up follows the selected visitor, Down returns to the wide view, OK selects the next visitor, holding OK opens the catalogue, holding Down in the catalogue turns pages until release, and holding Up returns to the launcher. Hold OK on Reef in the launcher to keep the display awake during that session. The catalogue stores discovery status in NVS. Species details include two sentences on habitat or behavior. Reef uses local time (default UTC+8) once the device clock is valid. Device Settings can sync the clock over saved Wi-Fi or from a browser connected to the Passport hotspot. Cubee uses the shared clock and synchronizes it when required for TLS. Reef can run offline with a dim shallow-water palette before that.
+Reef uses three observation scenes with 100 animated catalogue entries. The catalogue migrates earlier discoveries and scene progress into the expanded save. Up follows the selected visitor, Down returns to the wide view, OK selects the next visitor, holding OK opens the catalogue, holding Down in the catalogue turns pages until release, and holding Up returns to the launcher. Hold OK on Reef in the launcher to keep the display awake during that session. The catalogue stores discovery status in NVS. Species details include two sentences on habitat or behavior. Reef uses local time (default UTC+8) once the device clock is valid. Device Settings can sync the clock over saved Wi-Fi or from a browser connected to the Passport hotspot. Cubee uses the shared clock and synchronizes it when required for TLS. Reef can run offline with a dim shallow-water palette before that.
 
 The Reef frame data lives in Flash as RGB565 with a separate 8-bit alpha plane; light layers use alpha-only masks. To repack the approved PNGs with ffmpeg installed, run from the repository root:
 
 ```sh
-python3 firmware/tools/pack-reef.py apps/reef/assets/library-v2.2 \
+python3 firmware/tools/pack-reef.py apps/reef/assets/library-v3.0 \
   apps/reef/docs/animal-catalogue-v1.md /tmp/reef-packed
 ```
 

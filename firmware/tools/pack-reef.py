@@ -132,6 +132,25 @@ def dimmed_sprite(rows, width, height, strengths):
     return filtered
 
 
+def far_mask(atlas, cell_w, cell_h, cell_x, cell_y, x, y, width, height):
+    # The device draws A8 in one cool tint. Convert the authored color and
+    # alpha to comparable luminance while retaining the one-pixel soft edge.
+    # Same tint as reef_app.c. Out-of-cell reads could bleed adjacent phases.
+    tint_luma = luma(0x83,0xb7,0xd1)
+    rows = []
+    for py in range(y-1,y+height+1):
+        row = bytearray()
+        for px in range(x-1,x+width+1):
+            alpha = 0
+            if cell_x <= px < cell_x+cell_w and cell_y <= py < cell_y+cell_h:
+                start = (py*cell_w*3+px)*4
+                r,g,b,a = atlas[start:start+4]
+                alpha = min(255,(luma(r,g,b)*a+tint_luma//2)//tint_luma)
+            row.append(alpha)
+        rows.append(row)
+    return rows
+
+
 def pack_a8(name, rows, width, height):
     stride = (width+3)&~3
     data = b''.join(row.ljust(stride,b'\x00') for row in rows)
@@ -162,32 +181,46 @@ def light_mask(key, rgba, w, h):
     return f'{{.image={image},.x={x0},.y={y0}}}'
 
 
+# The previous library kept a placeholder row for ID 28. The new one omits it.
+entries = [a for a in manifest['animals'] if a['id'] not in retired_ids]
+ids = [a['id'] for a in entries]
+if ids != [i for i in range(1, len(entries)+len(retired_ids)+1) if i not in retired_ids]:
+    raise ValueError('Manifest IDs must be in order with only the retired slot omitted')
 species_defs = []
-for i, animal in enumerate(manifest['animals']):
-    if animal['id'] != i+1 or len(animal['output_boxes'])!=6 or len(animal['durations_ms'])!=6:
-        raise ValueError('Manifest IDs and six-frame layouts must be stable')
-    if i+1 in retired_ids:
-        continue
-    if not re.search(rf'^### {i+1:02d} · {re.escape(animal["name"])}', catalogue,re.M):
-        raise ValueError(f'{animal["name"]}: no catalogue entry')
+for animal in entries:
+    i = animal['id']-1
+    if len(animal['output_boxes']) != 6 or len(animal['durations_ms']) != 6:
+        raise ValueError('Each atlas requires six frame boxes and durations')
+    intro = animal.get('description')
+    if not intro:
+        if i >= len(intros) or not re.search(rf'^### {i+1:02d} · {re.escape(animal["name"])}', catalogue,re.M):
+            raise ValueError(f'{animal["name"]}: no catalogue description')
+        intro = intros[i]
+    if animal.get('size_display'):
+        intro = animal['size_display']+'\n'+intro
     w,h = animal['cell']
     atlas = pixels(args.library/animal['sprite'],w*3,h*2)
-    strengths = highlight_strength(atlas) if i+1 in deep_ids else None
+    far = pixels(args.library/animal['far_sprite'],w*3,h*2) if animal.get('far_sprite') else None
+    strengths = highlight_strength(atlas) if far is None and i+1 in deep_ids else None
     boxes = animal['output_boxes']
     x0,y0 = min(b['x'] for b in boxes),min(b['y'] for b in boxes)
     x1,y1 = max(b['x']+b['w'] for b in boxes),max(b['y']+b['h'] for b in boxes)
     frames, mirrors, dimmed, dimmed_mirrors = [], [], [], []
     width, height = x1-x0, y1-y0
     # Directional atlases need a mirrored set because LVGL image zoom is unsigned.
-    directional = i < 22 or i == 28
+    directional = animal.get('directional', i < 22 or i == 28)
     for frame in range(6):
         x,y = x0+frame%3*w,y0+frame//3*h
         rows = [atlas[(row*w*3+x)*4:(row*w*3+x+width)*4] for row in range(y,y+height)]
         frames.append(sprite(rows,width,height))
         if directional:
             mirrors.append(sprite(mirror_sprite(rows),width,height))
-        if strengths is not None:
-            filtered = dimmed_sprite(rows,width,height,strengths)
+        if far is not None or strengths is not None:
+            if far is not None:
+                cell_x, cell_y = frame%3*w, frame//3*h
+                filtered = far_mask(far,w,h,cell_x,cell_y,x,y,width,height)
+            else:
+                filtered = dimmed_sprite(rows,width,height,strengths)
             dimmed.append(pack_a8('dimmed',filtered,width+2,height+2))
             if directional:
                 dimmed_mirrors.append(pack_a8('dimmed', [row[::-1] for row in filtered],width+2,height+2))
@@ -222,7 +255,7 @@ for i, animal in enumerate(manifest['animals']):
     duration = ', '.join(map(str,animal['durations_ms']))
     first = boxes[0]
     thumb = ','.join(map(str,(first['x']-x0,first['y']-y0,first['w'],first['h'])))
-    species_defs.append(f'    [{i}]={{{string(animal["name"])}, {string(intros[i])}, '
+    species_defs.append(f'    [{i}]={{{string(animal["name"])}, {string(intro)}, '
                         f'{frame_name}, {mirror_name}, {mask_name}, {{{duration}}}, {animal["scale"]}, '
                         f'{str(animal["bottom"]).lower()}, {{{thumb}}}, {dimmed_name}, {dimmed_mirror_name}}}')
 
@@ -239,7 +272,7 @@ for key in habitats + ['daylight-mask','observation-mask']:
 args.output.mkdir(exist_ok=True,parents=True)
 (args.output/'reef_images.bin').write_bytes(binary)
 (args.output/'reef_assets.c').write_text(
-    '/* Generated by tools/pack-reef.py from asset library v2.3. */\n#include "reef_assets.h"\n'
+    '/* Generated by tools/pack-reef.py. */\n#include "reef_assets.h"\n'
     f'extern const uint8_t {symbol}[] asm("_binary_reef_images_bin_start");\n\n'
     +'\n\n'.join(definitions)+'\n\n'
     +'const reef_species_asset_t reef_species[REEF_SPECIES] = {\n'+',\n'.join(species_defs)+'\n};\n'

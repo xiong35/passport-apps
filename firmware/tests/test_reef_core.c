@@ -2,6 +2,8 @@
 #include <assert.h>
 #include <stdio.h>
 
+static reef_mask_t legacy_bits(uint32_t bits) { return (reef_mask_t){{bits}}; }
+
 static void test_swimming(void) {
     unsigned max_group[REEF_SPECIES]={0};
     for(unsigned random=0;random<4096;random++) {
@@ -68,40 +70,82 @@ static void test_camera(void) {
 }
 
 static void test_encounter_weights(void) {
-    uint32_t shore=reef_habitat_species(REEF_NEARSHORE);
-    uint32_t sea=reef_habitat_species(REEF_OPEN_SEA);
-    uint32_t deep=reef_habitat_species(REEF_DEEP_SEA);
-    assert(reef_seen_count(shore)==11 && reef_seen_count(sea)==11 && reef_seen_count(deep)==8);
-    assert((shore&sea)==(UINT32_C(1)<<13) && !(deep&(shore|sea)));
-    assert(reef_seen_count(shore|sea|deep)==REEF_CATALOGUE_COUNT);
-    assert(!reef_habitat_species(REEF_HABITATS));
-    uint32_t retired=UINT32_C(1)<<REEF_RETIRED_SPIDER_CRAB;
+    reef_mask_t shore=reef_habitat_species(REEF_NEARSHORE);
+    reef_mask_t sea=reef_habitat_species(REEF_OPEN_SEA);
+    reef_mask_t deep=reef_habitat_species(REEF_DEEP_SEA);
+    assert(reef_seen_count(shore)==35 && reef_seen_count(sea)==34 && reef_seen_count(deep)==32);
+    for(unsigned id=0;id<REEF_SPECIES;id++) {
+        unsigned pools=reef_has(shore,id)+reef_has(sea,id)+reef_has(deep,id);
+        assert(pools==(id==13?2u:id==REEF_RETIRED_SPIDER_CRAB?0u:1u));
+    }
+    assert(!reef_seen_count(reef_habitat_species(REEF_HABITATS)));
+    assert(reef_has(shore,96) && reef_has(sea,97) && reef_has(deep,99));
+    reef_mask_t retired=legacy_bits(UINT32_C(1)<<REEF_RETIRED_SPIDER_CRAB);
     reef_rotation_t rotation={.last=REEF_NONE};
-    assert(reef_draw_species(&rotation,retired,retired,0,0,0)==REEF_NONE);
-    uint32_t common=UINT32_C(1)<<3, rare=UINT32_C(1)<<5;
+    reef_mask_t empty={0};
+    assert(reef_draw_species(&rotation,retired,retired,empty,0,0)==REEF_NONE);
+    reef_mask_t common=legacy_bits(UINT32_C(1)<<3);
+    reef_mask_t both=legacy_bits((UINT32_C(1)<<3)|(UINT32_C(1)<<5));
     unsigned common_count=0, rare_count=0, recent_count=0;
     for(unsigned seed=0;seed<4096;seed++) {
         rotation=(reef_rotation_t){.last=REEF_NONE};
-        uint8_t id=reef_draw_species(&rotation,sea,common|rare,0,720,seed);
+        uint8_t id=reef_draw_species(&rotation,sea,both,empty,720,seed);
         common_count+=id==3;
         rare_count+=id==5;
-        rotation=(reef_rotation_t){.remaining=sea&~common,.last=3};
-        recent_count+=reef_draw_species(&rotation,sea,common|rare,0,720,seed)==3;
+        rotation=(reef_rotation_t){.remaining=sea,.last=3};
+        reef_mark(&rotation.remaining,3,false);
+        recent_count+=reef_draw_species(&rotation,sea,both,empty,720,seed)==3;
     }
     assert(common_count>rare_count*4 && rare_count>0);
     assert(recent_count>0 && recent_count<common_count);
-    assert(reef_draw_species(&rotation,sea,common,0,720,0)==3);
-    assert(rotation.remaining!=0); /* Repeats do not require the rare species first. */
+    assert(reef_draw_species(&rotation,sea,common,empty,720,0)==3);
+    assert(reef_seen_count(rotation.remaining)!=0); /* Repeats do not require the rare species first. */
 
-    uint32_t squid=UINT32_C(1)<<20;
+    reef_mask_t squid=legacy_bits((UINT32_C(1)<<20)|1u);
     unsigned day=0, night=0;
     for(unsigned seed=0;seed<4096;seed++) {
         rotation=(reef_rotation_t){.last=REEF_NONE};
-        day+=reef_draw_species(&rotation,shore,squid|1u,0,720,seed)==20;
+        day+=reef_draw_species(&rotation,shore,squid,empty,720,seed)==20;
         rotation=(reef_rotation_t){.last=REEF_NONE};
-        night+=reef_draw_species(&rotation,shore,squid|1u,0,0,seed)==20;
+        night+=reef_draw_species(&rotation,shore,squid,empty,0,seed)==20;
     }
     assert(day>0 && night>day*3);
+    reef_mask_t only_coconut={0};
+    reef_mark(&only_coconut,100,true);
+    assert(reef_draw_species(&rotation,sea,only_coconut,empty,720,0)==100);
+    assert(!reef_has(rotation.remaining,100));
+    assert(reef_draw_species(&rotation,shore,only_coconut,empty,720,0)==REEF_NONE);
+}
+
+static void test_expanded_save(void) {
+    _Static_assert(sizeof(reef_saved_v1_t)==16,"old v1 save layout");
+    _Static_assert(sizeof(reef_saved_v2_t)==24,"old v2 save layout");
+    reef_saved_v2_t old={
+        .discovered=UINT32_C(0xc8000009),.entered_at=1700000000,.left_at=1700000420,
+        .visitors={.remaining=9,.last=3},.habitat=REEF_OPEN_SEA,.bag=3,
+    };
+    reef_saved_t migrated;
+    reef_window_t reef;
+    reef_saved_migrate_v2(&migrated,&old);
+    reef_window_init(&reef,&migrated);
+    assert(reef.saved.entered_at==old.entered_at && reef.saved.left_at==old.left_at);
+    assert(reef.saved.habitat==REEF_OPEN_SEA && reef.saved.visitors.last==3);
+    assert(reef_has(reef.saved.visitors.remaining,3) && !reef_has(reef.saved.visitors.remaining,0));
+    assert(reef_seen_count(reef.saved.discovered)==2);
+    assert(reef_has(reef.saved.discovered,0) && reef_has(reef.saved.discovered,3));
+    const unsigned high_ids[]={31,32,63,64,95,96,97,99,100};
+    for(unsigned i=0;i<sizeof(high_ids)/sizeof(high_ids[0]);i++)
+        reef_mark(&reef.saved.discovered,high_ids[i],true);
+    reef.saved.discovered.words[3]|=UINT32_C(1)<<31;
+    reef_saved_t persisted=reef.saved;
+    reef_window_init(&reef,&persisted);
+    assert(reef_seen_count(reef.saved.discovered)==11);
+    assert(reef_next_discovered(reef.saved.discovered,100,1)==0);
+    assert(reef_next_discovered(reef.saved.discovered,0,-1)==100);
+    assert(reef_catalogue_index(96)==95 && reef_catalogue_id(95)==96);
+    assert(reef_catalogue_id(99)==100);
+    assert(reef_next_catalogue_page(90)==99 && reef_next_catalogue_page(98)==99);
+    assert(reef_next_catalogue_page(99)==0);
 }
 
 static void test_deep_reveal(void) {
@@ -123,6 +167,7 @@ static void test_deep_reveal(void) {
 }
 
 int main(void) {
+    test_expanded_save();
     test_swimming();
     test_camera();
     test_deep_reveal();
@@ -133,26 +178,26 @@ int main(void) {
     assert(reef.saved.habitat==REEF_NEARSHORE);
     reef_window_close(&reef,100000,1700000100);
     assert(reef_window_open(&reef,279999,1700000279,0)==REEF_RESUME);
-    reef.saved.visitors=(reef_rotation_t){.remaining=1u<<2,.last=0};
+    reef.saved.visitors=(reef_rotation_t){.remaining={{1u<<2}},.last=0};
     reef_window_close(&reef,300000,1700000300);
     assert(reef_window_open(&reef,480000,1700000480,0)==REEF_REFRESH);
-    assert(reef.saved.habitat==REEF_NEARSHORE && reef.saved.visitors.remaining==1u<<2);
+    assert(reef.saved.habitat==REEF_NEARSHORE && reef_has(reef.saved.visitors.remaining,2) && reef_seen_count(reef.saved.visitors.remaining)==1);
     reef_window_close(&reef,2000000,1700002000);
     assert(reef_window_open(&reef,2050000,1700002050,0)==REEF_RESUME);
     reef_window_close(&reef,2100000,1700002100);
     reef_saved_t on_disk=reef.saved;
     reef_window_init(&reef,&on_disk);
     assert(reef_window_open(&reef,100,1700002279,0)==REEF_RESUME);
-    assert(reef.saved.visitors.remaining==1u<<2);
+    assert(reef_has(reef.saved.visitors.remaining,2) && reef_seen_count(reef.saved.visitors.remaining)==1);
     reef_window_init(&reef,&on_disk);
     assert(reef_window_open(&reef,100,1700002280,0)==REEF_ROTATE);
-    assert(reef.saved.habitat==REEF_OPEN_SEA && !reef.saved.visitors.remaining);
+    assert(reef.saved.habitat==REEF_OPEN_SEA && !reef_seen_count(reef.saved.visitors.remaining));
     reef_window_close(&reef,2000000,0);
     assert(reef_window_open(&reef,2180000,0,0)==REEF_ROTATE);
     assert(reef.saved.habitat==REEF_DEEP_SEA && !reef.saved.bag);
     reef_window_close(&reef,4000000,0);
     assert(reef_window_open(&reef,4180000,0,0)==REEF_ROTATE);
-    assert(reef.saved.habitat!=REEF_DEEP_SEA && reef_seen_count(reef.saved.bag)==2);
+    assert(reef.saved.habitat!=REEF_DEEP_SEA && reef_seen_count(legacy_bits(reef.saved.bag))==2);
 
     uint32_t crab=UINT32_C(1)<<REEF_RETIRED_SPIDER_CRAB;
     for(unsigned id=0;id<6;id++) {
@@ -162,11 +207,11 @@ int main(void) {
         reef_saved_migrate(&migrated,&old);
         reef_window_init(&reef,&migrated);
         assert(reef.saved.habitat==id/2 && reef.saved.entered_at==old.entered_at);
-        assert(reef.saved.left_at==old.left_at && reef.saved.discovered==(old.discovered&~crab));
+        assert(reef.saved.left_at==old.left_at && reef.saved.discovered.words[0]==(old.discovered&~crab));
         assert(!(reef.saved.bag&(1u<<reef.saved.habitat)));
     }
-    assert(reef_next_discovered(crab|(UINT32_C(1)<<28),26,1)==28);
-    assert(reef_next_discovered(crab,26,1)==REEF_NONE);
+    assert(reef_next_discovered(legacy_bits(crab|(UINT32_C(1)<<28)),26,1)==28);
+    assert(reef_next_discovered(legacy_bits(crab),26,1)==REEF_NONE);
     for(unsigned index=0;index<REEF_CATALOGUE_COUNT;index++) {
         unsigned species=reef_catalogue_id(index);
         assert(species<REEF_SPECIES && species!=REEF_RETIRED_SPIDER_CRAB);
@@ -174,9 +219,9 @@ int main(void) {
     }
     assert(reef_catalogue_id(27)==28 && reef_catalogue_id(28)==29);
     assert(reef_next_catalogue_page(0)==9 && reef_next_catalogue_page(9)==18);
-    assert(reef_next_catalogue_page(18)==27 && reef_next_catalogue_page(27)==0);
-    assert(reef_next_catalogue_page(26)==28);
-    assert(reef_next_discovered(5,0,1)==2 && reef_next_discovered(5,2,1)==0);
+    assert(reef_next_catalogue_page(18)==27 && reef_next_catalogue_page(27)==36);
+    assert(reef_next_catalogue_page(26)==35);
+    assert(reef_next_discovered(legacy_bits(5),0,1)==2 && reef_next_discovered(legacy_bits(5),2,1)==0);
     assert(reef_game_minute(0)==0 && reef_game_minute(720)==0 && reef_game_minute(360)==720);
     puts("Reef core: PASS (three scenes, save migration, weighted encounters, paging, swimming, camera, deep reveal)");
 }

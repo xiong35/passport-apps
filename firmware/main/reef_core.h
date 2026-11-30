@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 typedef enum { REEF_NEARSHORE, REEF_OPEN_SEA, REEF_DEEP_SEA, REEF_HABITATS } reef_habitat_t;
-enum { REEF_SPECIES = 30, REEF_SLOTS = 3, REEF_NONE = 255, REEF_GRID_COUNT = 9 };
+enum { REEF_SPECIES = 101, REEF_SLOTS = 3, REEF_NONE = 255, REEF_GRID_COUNT = 9 };
 /* Keep the retired species' stored ID out of the display order. */
 enum { REEF_RETIRED_SPIDER_CRAB = 27, REEF_CATALOGUE_COUNT = REEF_SPECIES-1 };
 enum { REEF_AWAY_SEC = 180, REEF_HABITAT_SEC = 1800, REEF_DISCOVERY_MS = 2000 };
@@ -22,12 +22,35 @@ typedef struct {
 } reef_saved_v1_t;
 
 typedef struct {
-    uint32_t remaining;
+    uint32_t discovered;
+    uint32_t entered_at;
+    uint32_t left_at;
+    struct { uint32_t remaining; uint8_t last; } visitors;
+    uint8_t habitat;
+    uint8_t bag;
+} reef_saved_v2_t;
+
+enum { REEF_MASK_WORDS = (REEF_SPECIES+31)/32 };
+typedef struct { uint32_t words[REEF_MASK_WORDS]; } reef_mask_t;
+
+static inline bool reef_has(reef_mask_t mask, unsigned id) {
+    return id<REEF_SPECIES && (mask.words[id/32]&(UINT32_C(1)<<(id%32)))!=0;
+}
+
+static inline void reef_mark(reef_mask_t *mask, unsigned id, bool set) {
+    if(id>=REEF_SPECIES) return;
+    uint32_t bit=UINT32_C(1)<<(id%32);
+    if(set) mask->words[id/32]|=bit;
+    else mask->words[id/32]&=~bit;
+}
+
+typedef struct {
+    reef_mask_t remaining;
     uint8_t last;
 } reef_rotation_t;
 
 typedef struct {
-    uint32_t discovered;
+    reef_mask_t discovered;
     uint32_t entered_at;
     uint32_t left_at;
     reef_rotation_t visitors;
@@ -44,19 +67,20 @@ typedef struct {
 } reef_window_t;
 
 void reef_saved_migrate(reef_saved_t *out, const reef_saved_v1_t *old);
+void reef_saved_migrate_v2(reef_saved_t *out, const reef_saved_v2_t *old);
 void reef_window_init(reef_window_t *window, const reef_saved_t *saved);
 reef_arrival_t reef_window_open(reef_window_t *window, int64_t now_ms,
                                uint32_t epoch, uint32_t random);
 void reef_window_close(reef_window_t *window, int64_t now_ms, uint32_t epoch);
 uint16_t reef_game_minute(unsigned local_minutes);
-uint32_t reef_habitat_species(unsigned habitat);
-uint8_t reef_draw_species(reef_rotation_t *rotation, uint32_t pool, uint32_t eligible,
-                          uint32_t discovered, unsigned minute, uint32_t random);
+reef_mask_t reef_habitat_species(unsigned habitat);
+uint8_t reef_draw_species(reef_rotation_t *rotation, reef_mask_t pool, reef_mask_t eligible,
+                          reef_mask_t discovered, unsigned minute, uint32_t random);
 unsigned reef_next_catalogue_page(unsigned index);
 unsigned reef_catalogue_id(unsigned index);
 unsigned reef_catalogue_index(unsigned species);
-uint8_t reef_next_discovered(uint32_t mask, unsigned current, int direction);
-unsigned reef_seen_count(uint32_t mask);
+uint8_t reef_next_discovered(reef_mask_t mask, unsigned current, int direction);
+unsigned reef_seen_count(reef_mask_t mask);
 
 enum { REEF_W = 240, REEF_WATER_TOP = 34, REEF_WATER_BOTTOM = 272,
        REEF_CENTER_X = REEF_W / 2, REEF_CENTER_Y = 151,
