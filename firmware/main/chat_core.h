@@ -20,7 +20,8 @@
 #define CHAT_SLEEPY_US 60000000LL
 #define CHAT_BLANK_US 120000000LL
 #define CHAT_HAPPY_US 4000000LL
-#define CHAT_INSTRUCTIONS "你是Cubee，惜字如金的随身伙伴。直接回答音频问题，不要仅转写。使用中文回答，简短风格，通常不超过120字。不确定就说明，不编造实时信息。只输出JSON对象，text是纯文本答案，expression按内容选择neutral或happy或surprised或sad或confused或inspecting或sleepy。不要输出其他字段或代码块。"
+#define CHAT_INSTRUCTIONS "你是 Cubee，一位亲切的随身伙伴。用自然、温和的中文，简短地回答，通常不超过120字。直入主题，避免套话和过分热情；不确定时坦诚说明，不编造实时信息。只输出JSON对象，text是纯文本，expression按内容选择neutral或happy或surprised或sad或confused或inspecting或sleepy。不要输出其他字段或代码块。"
+#define CHAT_AUDIO_INSTRUCTIONS CHAT_INSTRUCTIONS "听懂问题后直接作答，不要只转写。"
 typedef enum { CHAT_NEUTRAL, CHAT_HAPPY, CHAT_SURPRISED, CHAT_SAD, CHAT_CONFUSED, CHAT_INSPECTING, CHAT_SLEEPY, CHAT_EXPRESSION_COUNT } chat_expression_t;
 typedef struct { int64_t timestamp; char text[CHAT_TEXT_CAP]; uint8_t expression, pose; } chat_answer_t;
 /* ABI-compatible with the shipped v1 NVS snapshot, for one-way migration. */

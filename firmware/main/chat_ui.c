@@ -54,7 +54,7 @@ bool chat_ui_init(void) {
     s_tail = box(screen,40,187,14,14,0xeadfcb,3);
     lv_obj_set_style_transform_pivot_x(s_tail,7,0); lv_obj_set_style_transform_pivot_y(s_tail,7,0); lv_obj_set_style_transform_rotation(s_tail,450,0);
     s_avatar = lv_image_create(screen);
-    s_hint = passport_footer(screen,0x302925,0xddc4b1,"稍等片刻  问答正在准备");
+    s_hint = passport_footer(screen,0x302925,0xddc4b1,"我准备一下，很快就好");
     lv_screen_load(screen);
     if(old) lv_obj_delete(old);
     bsp_lvgl_unlock();
@@ -64,7 +64,7 @@ bool chat_ui_init(void) {
 static void set_body(const char *text) {
     size_t len = strlen(text), out = 0;
     char *safe = malloc(len + 1);
-    if (!safe) { lv_label_set_text(s_body,"显示内存不足"); return; }
+    if (!safe) { lv_label_set_text(s_body,"这段文字暂时显示不了。"); return; }
     for (size_t i = 0; i < len;) {
         size_t start = i; unsigned char c = text[i++]; uint32_t cp = c;
         unsigned extra = c < 0x80 ? 0 : c < 0xe0 ? 1 : c < 0xf0 ? 2 : 3;

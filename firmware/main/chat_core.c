@@ -67,7 +67,7 @@ int chat_request_head(char *out, size_t cap, const char *model, const char *prev
         "{\"model\":\"%s\",\"instructions\":\"%s\",\"store\":true,\"stream\":false,"
         "\"thinking\":{\"type\":\"disabled\"},\"max_output_tokens\":600,%s%s%s"
         "\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_audio\","
-        "\"audio_url\":\"data:audio/wav;base64,", model, CHAT_INSTRUCTIONS,
+        "\"audio_url\":\"data:audio/wav;base64,", model, CHAT_AUDIO_INSTRUCTIONS,
         *previous_id ? "\"previous_response_id\":\"" : "", previous_id, *previous_id ? "\"," : "");
     return n < 0 || (size_t)n >= cap ? -1 : n;
 }
@@ -138,6 +138,6 @@ int chat_thought_request(char *out, size_t cap, const char *model, uint32_t seed
         "{\"model\":\"%s\",\"instructions\":\"%s\",\"store\":false,\"stream\":false,"
         "\"thinking\":{\"type\":\"disabled\"},\"max_output_tokens\":180,"
         "\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\","
-        "\"text\":\"随机说一句12到24字的小想法，安静、有一点幽默，不提问，不涉及实时消息，不超过40字。随机种子%u。这个种子不重要，只用于带来一些变化；不要解读种子，不要在回答中出现种子、随机数或任何与种子相关的内容。仍用text和expression的JSON对象。\"}]}]}", model, CHAT_INSTRUCTIONS, (unsigned)seed);
+        "\"text\":\"分享一个日常里小小的念头，用温和自然的语气说一句，12到24字，最多40字。可以有一点俏皮，不提问，不谈实时消息。随机种子%u。这个种子不重要，只用于带来一些变化；不要解读种子，不要在回答中出现种子、随机数或任何与种子相关的内容。仍用text和expression的JSON对象。\"}]}]}", model, CHAT_INSTRUCTIONS, (unsigned)seed);
     return n < 0 || (size_t)n >= cap ? -1 : n;
 }

@@ -34,7 +34,7 @@ int main(void) {
         assert(cJSON_IsFalse(cJSON_GetObjectItem(root, "stream")));
         const cJSON *prev = cJSON_GetObjectItem(root, "previous_response_id");
         assert(previous ? prev && !strcmp(prev->valuestring, "resp_13") : !prev);
-        assert(strstr(cJSON_GetObjectItem(root, "instructions")->valuestring, "使用中文回答，简短风格"));
+        assert(strstr(cJSON_GetObjectItem(root, "instructions")->valuestring, "用自然、温和的中文，简短地回答"));
         assert(cJSON_GetArraySize(cJSON_GetObjectItem(root, "input")) == 1);
         assert(!strstr(request, "第13条") && !strstr(request, "第4条"));
         cJSON_Delete(root);

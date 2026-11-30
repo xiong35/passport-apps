@@ -21,7 +21,7 @@ static esp_err_t request(const chat_config_t *cfg, const char *previous,
                       char answer[CHAT_TEXT_CAP], char id[CHAT_ID_CAP], char error[160]) {
     esp_err_t result = ESP_FAIL;
     answer[0] = id[0] = 0;
-    snprintf(error, 160, "连接中断或超时。没有自动重发，请重新提问。");
+    snprintf(error, 160, "刚才连接断了，可以再问一次。");
     if (!chat_config_valid(cfg) || (audio && (!pcm_bytes || pcm_bytes > CHAT_MAX_PCM))) return ESP_ERR_INVALID_ARG;
     char head[2048], auth[CHAT_KEY_CAP + 8];
     int head_len = audio ? chat_request_head(head, sizeof(head), cfg->model, previous) :
@@ -64,13 +64,13 @@ static esp_err_t request(const chat_config_t *cfg, const char *previous,
     if (advertised < 0) goto done;
     int status = esp_http_client_get_status_code(h);
     if (status != 200) {
-        snprintf(error, 160, status == 401 || status == 403 ? "Key 或模型权限有误，请进入连接设置。" :
-                 status == 429 ? "额度不足或请求过多，请稍后再试。" :
-                 status == 400 || status == 404 ? "请求被拒绝。会话可能已失效，请尝试新对话或检查模型。" :
-                 "服务暂时不可用，请稍后重试。");
+        snprintf(error, 160, status == 401 || status == 403 ? "方舟暂时连不上，请在设备设置里检查 Key 和模型权限。" :
+                 status == 429 ? "方舟额度不足或请求太多，过会儿再试试。" :
+                 status == 400 || status == 404 ? "这段对话可能过期了，可以开个新对话，或检查模型设置。" :
+                 "方舟这会儿没回应，过会儿再试试。");
         goto done;
     }
-    if (advertised > REPLY_LIMIT) { snprintf(error, 160, "服务响应过大，请简短重问。"); goto done; }
+    if (advertised > REPLY_LIMIT) { snprintf(error, 160, "这次回答有点长，可以换个问法。"); goto done; }
     reply = malloc(REPLY_LIMIT + 1);
     if (!reply) { result = ESP_ERR_NO_MEM; goto done; }
     size_t got = 0;
@@ -85,7 +85,7 @@ static esp_err_t request(const chat_config_t *cfg, const char *previous,
     /* Release TLS before allocating the JSON tree. */
     esp_http_client_cleanup(h); h = NULL;
     if (!chat_parse_response(reply, answer, id)) {
-        snprintf(error, 160, "回答未完整返回、过长或格式不符，未推进会话。请重问。"); goto done;
+        snprintf(error, 160, "这次没接好回答，原来的对话还在。可以再问一次。"); goto done;
     }
     result = ESP_OK;
 done:
