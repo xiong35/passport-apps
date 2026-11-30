@@ -26,7 +26,8 @@ static bool s_hotspot;
 static unsigned s_revision, s_selected;
 static int64_t s_hotspot_until, s_clock_at;
 static lv_obj_t *s_card[SETTINGS_ITEMS], *s_idx[SETTINGS_ITEMS], *s_title[SETTINGS_ITEMS], *s_sub[SETTINGS_ITEMS];
-static lv_obj_t *s_hotspot_card, *s_body, *s_status_box, *s_status, *s_actions, *s_time;
+static lv_obj_t *s_hotspot_card, *s_body, *s_status_box, *s_status, *s_time;
+static passport_keybar_t s_actions;
 
 static lv_obj_t *box(lv_obj_t *parent, int x, int y, int w, int h, unsigned color, int radius) {
     lv_obj_t *o = lv_obj_create(parent);
@@ -68,9 +69,15 @@ static void cards(void) {
         show(s_card[i], !s_hotspot);
     }
     show(s_hotspot_card, s_hotspot);
-    lv_label_set_text(s_actions, s_hotspot
-        ? "长上 关闭热点   手机浏览器配网"
-        : "上下 选择   确定 确认   长上 返回");
+    if (s_hotspot) {
+        passport_keybar_slot(&s_actions, 0, "↑长", "关闭热点", 0xff8c5a);
+        passport_keybar_slot(&s_actions, 1, "", "手机浏览器配网", 0);
+        passport_keybar_slot(&s_actions, 2, "", "", 0);
+    } else {
+        passport_keybar_slot(&s_actions, 0, "↑↓", "选择", 0xf4fbf9);
+        passport_keybar_slot(&s_actions, 1, "●", "确认", 0xff8c5a);
+        passport_keybar_slot(&s_actions, 2, "↑长", "返回", 0xf4fbf9);
+    }
 }
 
 static void refresh_time(void) {
@@ -125,7 +132,7 @@ bool passport_settings_open(void) {
     s_status = label(s_status_box, 9, 6, 194, 0x88d9c8, "", false);
     lv_obj_set_style_text_line_space(s_status, -2, 0);
 
-    s_actions = passport_keybar(page, 0x1b3140, 0x86b1bc, "");
+    s_actions = passport_keybar_create(page, 0x1b3140, 0xf4fbf9, 0x86b1bc);
     s_selected = 0;
     s_clock_at = 0;
     cards();

@@ -29,7 +29,8 @@ static atomic_int active;
 static QueueHandle_t keys;
 static unsigned selection;
 static lv_obj_t *launcher_index, *launcher_stage, *launcher_slides[LAUNCHER_ITEMS];
-static lv_obj_t *launcher_title, *launcher_sub, *launcher_dots[LAUNCHER_ITEMS], *launcher_actions;
+static lv_obj_t *launcher_title, *launcher_sub, *launcher_dots[LAUNCHER_ITEMS];
+static passport_keybar_t launcher_actions;
 
 static lv_obj_t *panel(lv_obj_t *parent, int x, int y, int w, int h, unsigned color) {
     lv_obj_t *o = lv_obj_create(parent);
@@ -80,9 +81,8 @@ static void paint_selection(void) {
         x += w + 6;
     }
 
-    lv_label_set_text(launcher_actions, selection == 1
-        ? "上下 切换   确定 进入   长按常亮"
-        : "上下 切换   确定 进入");
+    passport_keybar_slot(&launcher_actions, 0, "↑↓", "切换", 0xf4fbf9);
+    passport_keybar_slot(&launcher_actions, 1, "●", selection == 1 ? "进入 · 长按常亮" : "进入", 0xf4fbf9);
 }
 
 static bool launcher(void) {
@@ -103,15 +103,17 @@ static bool launcher(void) {
         lv_label_set_text(right_meta, "READY");
     }
 
-    /* Hero preview stage (10px rounded frame, clipped) */
+    /* Hero preview stage (10px rounded frame, border drawn on top of clipped slides) */
     launcher_stage = panel(page, 15, 36, 210, 152, 0x142636);
     lv_obj_set_style_radius(launcher_stage, 10, 0);
     lv_obj_set_style_border_width(launcher_stage, 2, 0);
     lv_obj_set_style_border_color(launcher_stage, lv_color_hex(0xf0c987), 0);
+    lv_obj_set_style_border_post(launcher_stage, true, 0);
     lv_obj_set_style_clip_corner(launcher_stage, true, 0);
 
     /* Slide 0: Cubee Voice AI */
     lv_obj_t *s0 = panel(launcher_stage, 0, 0, 206, 148, 0x221819);
+    lv_obj_set_style_radius(s0, 8, 0);
     launcher_slides[0] = s0;
     lv_obj_t *s0_glow = panel(s0, 48, 24, 110, 100, 0x362422);
     lv_obj_set_style_radius(s0_glow, LV_RADIUS_CIRCLE, 0);
@@ -126,6 +128,8 @@ static bool launcher(void) {
 
     /* Slide 1: Reef Ocean Window */
     lv_obj_t *s1 = panel(launcher_stage, 0, 0, 206, 148, 0x0b2230);
+    lv_obj_set_style_radius(s1, 8, 0);
+    lv_obj_set_style_clip_corner(s1, true, 0);
     launcher_slides[1] = s1;
     lv_obj_t *reef_bg = lv_image_create(s1);
     lv_image_set_src(reef_bg, &reef_backgrounds[0]);
@@ -155,6 +159,7 @@ static bool launcher(void) {
 
     /* Slide 2: Settings */
     lv_obj_t *s2 = panel(launcher_stage, 0, 0, 206, 148, 0x10202e);
+    lv_obj_set_style_radius(s2, 8, 0);
     launcher_slides[2] = s2;
     lv_obj_t *s2_icon = panel(s2, 81, 34, 44, 44, 0x162d3f);
     lv_obj_set_style_radius(s2_icon, 10, 0);
@@ -180,7 +185,7 @@ static bool launcher(void) {
         lv_obj_set_style_radius(launcher_dots[i], 3, 0);
     }
 
-    launcher_actions = passport_keybar(page, 0x1b3140, 0x86b1bc, "");
+    launcher_actions = passport_keybar_create(page, 0x1b3140, 0xf4fbf9, 0x86b1bc);
     paint_selection();
     lv_screen_load(page);
     if (old) lv_obj_delete(old);

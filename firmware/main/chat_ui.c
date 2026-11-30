@@ -249,8 +249,8 @@ void chat_ui_result(const chat_answer_t *answer, bool history) {
     set_body(answer->text);
     avatar(answer->expression, answer->pose);
     lv_label_set_text(s_hint, history
-        ? "上下滚动   确定回历史   长上回问答"
-        : "长按说话   长下历史   长上菜单");
+        ? "↑↓ 滚动   ● 回历史   ↑长 回问答"
+        : "●长 说话   ↓长 历史   ↑长 菜单");
     lv_obj_scroll_to_y(s_panel, 0, LV_ANIM_OFF);
     bsp_lvgl_unlock();
 }
@@ -286,7 +286,7 @@ void chat_ui_menu(int selected) {
         lv_obj_set_style_text_color(s_menu_titles[i], lv_color_hex(sel ? 0x1a1516 : 0xefe7da), 0);
         lv_obj_set_style_text_color(s_menu_subs[i], lv_color_hex(sel ? 0x453524 : 0xb8a391), 0);
     }
-    lv_label_set_text(s_hint, "上下 切换   确定 进入   长上 返回");
+    lv_label_set_text(s_hint, "↑↓ 切换   ● 进入   ↑长 返回");
     bsp_lvgl_unlock();
 }
 
@@ -316,7 +316,7 @@ void chat_ui_history(int index, int count, const char *body) {
         lv_obj_set_style_bg_color(s_hist_dots[i], lv_color_hex(sel ? 0xf0c987 : 0x3e3436), 0);
         x += w + 4;
     }
-    lv_label_set_text(s_hint, "上下 切换   确定 全文   长上 返回");
+    lv_label_set_text(s_hint, "↑↓ 切换   ● 全文   ↑长 返回");
     lv_obj_scroll_to_y(s_panel, 0, LV_ANIM_OFF);
     bsp_lvgl_unlock();
 }
