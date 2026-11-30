@@ -73,13 +73,13 @@ unsigned reef_seen_count(reef_mask_t mask) {
 }
 
 reef_habitat_t reef_habitat_at(uint32_t epoch) {
-    if(!epoch) return REEF_OPEN_SEA;
+    if(!epoch) return REEF_DEEP_SEA;
     enum { LOCAL_OFFSET_SEC = 8 * 60 * 60 };
-    /* The game day beginning on 2026-11-30 at 12:00 (UTC+8) is open sea. */
+    /* The game day beginning on 2026-11-30 at 12:00 (UTC+8) is deep sea. */
     const uint32_t anchor=UINT32_C(1796011200);
     unsigned anchor_slot=(anchor+LOCAL_OFFSET_SEC)/REEF_GAME_DAY_SEC%REEF_HABITATS;
     unsigned slot=((uint64_t)epoch+LOCAL_OFFSET_SEC)/REEF_GAME_DAY_SEC%REEF_HABITATS;
-    return (slot+REEF_HABITATS-anchor_slot+REEF_OPEN_SEA)%REEF_HABITATS;
+    return (slot+REEF_HABITATS-anchor_slot+REEF_DEEP_SEA)%REEF_HABITATS;
 }
 
 bool reef_window_select_habitat(reef_window_t *w,uint32_t epoch) {
@@ -125,7 +125,7 @@ static const uint8_t encounter_weight[REEF_SPECIES]={
 };
 
 static unsigned visitor_weight(unsigned id,const reef_rotation_t *rotation,
-                               reef_mask_t discovered,reef_mask_t preferred,unsigned minute) {
+                               reef_mask_t discovered,reef_mask_t large,unsigned large_percent,unsigned minute) {
     unsigned weight=encounter_weight[id]*(reef_has(discovered,id)?4u:5u);
     weight*=reef_has(rotation->remaining,id)?4u:3u;
     if(id==rotation->last) weight=(weight+3)/4;
@@ -135,24 +135,28 @@ static unsigned visitor_weight(unsigned id,const reef_rotation_t *rotation,
         if(low_light) weight*=2;
         else if(id==20) weight=(weight+3)/4;
     }
-    return reef_has(preferred,id)?weight+weight/2:weight;
+    enum { FIRST_SPECIAL_VISITOR = 96 };
+    if(id>=FIRST_SPECIAL_VISITOR) weight=(weight+2)/3;
+    if(reef_has(large,id)) weight=(weight*large_percent+99)/100;
+    return weight;
 }
 
 static uint8_t draw_species(reef_rotation_t *rotation,reef_mask_t pool,reef_mask_t eligible,
-                            reef_mask_t discovered,reef_mask_t preferred,unsigned minute,uint32_t random) {
+                            reef_mask_t discovered,reef_mask_t large,unsigned large_percent,
+                            unsigned minute,uint32_t random) {
     pool=intersect(pool,all_species);
     eligible=intersect(eligible,pool);
     rotation->remaining=intersect(rotation->remaining,pool);
     if(!reef_seen_count(rotation->remaining)) rotation->remaining=pool;
     unsigned weight=0;
     for(unsigned id=0;id<REEF_SPECIES;id++) {
-        if(reef_has(eligible,id)) weight+=visitor_weight(id,rotation,discovered,preferred,minute);
+        if(reef_has(eligible,id)) weight+=visitor_weight(id,rotation,discovered,large,large_percent,minute);
     }
     if(!weight) return REEF_NONE;
     unsigned choice=random%weight;
     for(unsigned id=0;id<REEF_SPECIES;id++) {
         if(!reef_has(eligible,id)) continue;
-        unsigned w=visitor_weight(id,rotation,discovered,preferred,minute);
+        unsigned w=visitor_weight(id,rotation,discovered,large,large_percent,minute);
         if(choice<w) {
             reef_mark(&rotation->remaining,id,false);
             rotation->last=id;
@@ -164,13 +168,13 @@ static uint8_t draw_species(reef_rotation_t *rotation,reef_mask_t pool,reef_mask
 }
 
 uint8_t reef_draw_species(reef_rotation_t *rotation,reef_mask_t pool,reef_mask_t eligible,
-                          reef_mask_t discovered,unsigned minute,uint32_t random) {
-    return draw_species(rotation,pool,eligible,discovered,(reef_mask_t){0},minute,random);
+                          reef_mask_t discovered,reef_mask_t large,unsigned minute,uint32_t random) {
+    return draw_species(rotation,pool,eligible,discovered,large,60,minute,random);
 }
 
 uint8_t reef_draw_silhouette(reef_rotation_t *rotation,reef_mask_t pool,reef_mask_t eligible,
                              reef_mask_t large,unsigned minute,uint32_t random) {
-    return draw_species(rotation,pool,eligible,(reef_mask_t){0},large,minute,random);
+    return draw_species(rotation,pool,eligible,(reef_mask_t){0},large,80,minute,random);
 }
 
 enum {
@@ -405,6 +409,18 @@ reef_position_t reef_swim_position(reef_swim_t swim,unsigned progress,int height
     return (reef_position_t){x,y,leftward};
 }
 
+/* Midpoint quantiles of N(0,1), scaled by 32. Sample each axis once per member. */
+static const int8_t normal_quantile[64]={
+    -77, -64, -56, -51, -47, -44, -41, -38,
+    -36, -33, -31, -29, -27, -26, -24, -22,
+    -21, -19, -18, -16, -15, -14, -12, -11,
+    -10,  -8,  -7,  -6,  -4,  -3,  -2,  -1,
+      1,   2,   3,   4,   6,   7,   8,  10,
+     11,  12,  14,  15,  16,  18,  19,  21,
+     22,  24,  26,  27,  29,  31,  33,  36,
+     38,  41,  44,  47,  51,  56,  64,  77,
+};
+
 reef_member_t reef_group_member(unsigned species,unsigned member,uint32_t seed,unsigned age_ms) {
     if(!member) return (reef_member_t){0,0,256,100};
     uint32_t random=seed+UINT32_C(0x9e3779b9)*member;
@@ -418,11 +434,12 @@ reef_member_t reef_group_member(unsigned species,unsigned member,uint32_t seed,u
     y+=wave(beat+256)*4/1024;
     reef_group_t mode=groups[species].mode;
     if(mode==REEF_CALF) return (reef_member_t){66+x,28+y,141+random%28,88+random%18};
-    if(species==3) {
-        /* Four staggered lanes with jitter around each lane's centre. */
-        int lane=(int)(member%4), rank=(int)(member/4);
-        return (reef_member_t){(rank*2-3)*15+lane*3-4+x,
-                               (lane*2-3)*13+y,198+random%58,89+random%25};
+    if(mode==REEF_SCHOOL) {
+        bool wide=species==6 || species==12 || species==55 || species==56;
+        int dx=normal_quantile[(random>>12)&63]*(wide?38:26)/32;
+        int dy=normal_quantile[(random>>18)&63]*(wide?20:15)/32;
+        return (reef_member_t){dx+wave(beat)*5/1024,dy+wave(beat+256)*3/1024,
+                               198+random%58,89+random%25};
     }
     int direction=member&1?1:-1;
     int space=mode==REEF_HOME?17:mode==REEF_DRIFT?23:31;

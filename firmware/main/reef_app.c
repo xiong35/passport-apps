@@ -59,6 +59,7 @@ static struct {
     unsigned move_ms;
     int64_t fast_turn_at;
     reef_rotation_t shadows;
+    reef_mask_t large_species;
     reef_camera_t camera, camera_from;
     visitor_t visitors[REEF_SLOTS];
     silhouette_t silhouettes[SHADOW_GROUPS];
@@ -274,8 +275,12 @@ static void reset_visitors(void) {
     s.scale_until=0;
     s.shadows=(reef_rotation_t){.last=REEF_NONE};
     reef_mask_t pool=visitor_pool();
+    s.large_species=(reef_mask_t){0};
+    for(unsigned id=0;id<REEF_SPECIES;id++) {
+        if(reef_has(pool,id) && is_large(id)) reef_mark(&s.large_species,id,true);
+    }
     uint8_t id=reef_draw_species(&s.window.saved.visitors,pool,pool,s.window.saved.discovered,
-                                 game_time(),esp_random());
+                                 s.large_species,game_time(),esp_random());
     if(id!=REEF_NONE) spawn(0,id,FOREGROUND_COUNT);
     for(unsigned i=0;i<SHADOW_GROUPS;i++) s.silhouettes[i].species=REEF_NONE;
     s.next_shadow=s.live_ms+5000+esp_random()%9001;
@@ -294,17 +299,17 @@ static void update_visitors(bool draining) {
             continue;
         }
         reef_mark(&eligible,v->species,false);
-        large|=is_large(v->species);
+        large|=reef_has(s.large_species,v->species);
         used+=v->count;
     }
     if(draining || s.live_ms<s.next_visitor || free_slot==REEF_SLOTS || used==FOREGROUND_COUNT) return;
     if(large) {
         for(unsigned id=0;id<REEF_SPECIES;id++) {
-            if(reef_has(eligible,id) && is_large(id)) reef_mark(&eligible,id,false);
+            if(reef_has(s.large_species,id)) reef_mark(&eligible,id,false);
         }
     }
     uint8_t next=reef_draw_species(&s.window.saved.visitors,pool,eligible,
-                                   s.window.saved.discovered,game_time(),esp_random());
+                                   s.window.saved.discovered,s.large_species,game_time(),esp_random());
     if(next!=REEF_NONE) {
         spawn(free_slot,next,FOREGROUND_COUNT-used);
         s.next_visitor=s.live_ms+17000+esp_random()%10001;
@@ -312,7 +317,7 @@ static void update_visitors(bool draining) {
 }
 
 static void update_silhouettes(bool draining) {
-    reef_mask_t pool=visitor_pool(), eligible=pool, large={0};
+    reef_mask_t pool=visitor_pool(), eligible=pool;
     unsigned free_slot=SHADOW_GROUPS;
     for(unsigned i=0;i<SHADOW_GROUPS;i++) {
         silhouette_t *v=&s.silhouettes[i];
@@ -322,11 +327,8 @@ static void update_silhouettes(bool draining) {
         } else reef_mark(&eligible,v->species,false);
     }
     if(draining || free_slot==SHADOW_GROUPS || s.live_ms<s.next_shadow) return;
-    for(unsigned id=0;id<REEF_SPECIES;id++) {
-        if(reef_has(eligible,id) && is_large(id)) reef_mark(&large,id,true);
-    }
     unsigned minute=game_time();
-    uint8_t id=reef_draw_silhouette(&s.shadows,pool,eligible,large,minute,esp_random());
+    uint8_t id=reef_draw_silhouette(&s.shadows,pool,eligible,s.large_species,minute,esp_random());
     if(id!=REEF_NONE) spawn_silhouette(free_slot,id,minute);
     s.next_shadow=s.live_ms+42000+esp_random()%21001;
 }
@@ -435,16 +437,27 @@ static void begin_move(bool near,bool via_wide,int64_t now_ms) {
     s.move_ms=via_wide?800:480;
 }
 
+static void paint_caption(int64_t now_ms) {
+    const char *shown=lv_label_get_text(s.caption);
+    if(now_ms>=s.message_until || !*shown) {
+        unsigned id=s.focus<REEF_SLOTS?s.visitors[s.focus].species:REEF_NONE;
+        const char *name=id<REEF_SPECIES?reef_species[id].name:"";
+        if(strcmp(shown,name)!=0) lv_label_set_text_static(s.caption,name);
+        shown=name;
+    }
+    visible(s.caption,*shown!=0);
+}
+
 static void target(unsigned slot,int64_t now_ms) {
     if(s.focus!=slot) {
         s.focus=slot;
         s.visible_since=-1;
         unsigned species=s.visitors[slot].species;
         s.recorded_focus=reef_has(s.window.saved.discovered,species);
-        lv_label_set_text(s.caption,reef_species[species].name);
     }
     s.mark_until=now_ms+1600;
-    s.message_until=now_ms+2400;
+    s.message_until=0;
+    paint_caption(now_ms);
 }
 
 static int follow_axis(int old,int goal,int slack,int max_step) {
@@ -993,7 +1006,7 @@ static void paint_scene(int64_t now_ms) {
         if(s.dimmed[sprite]) visible(s.dimmed[sprite],false);
     }
     paint_marker(now_ms);
-    visible(s.caption,now_ms<s.message_until && *lv_label_get_text(s.caption));
+    paint_caption(now_ms);
     visible(s.stamp,now_ms<s.stamp_until);
     visible(s.scale,now_ms<s.scale_until && now_ms>=s.stamp_until && *lv_label_get_text(s.scale));
 }
@@ -1016,7 +1029,7 @@ void reef_app_tick(int64_t now_ms) {
     if(s.page==REEF_VIEW) {
         if(s.focus!=REEF_NONE) {
             const visitor_t *v=&s.visitors[s.focus];
-            bool gone=v->species==REEF_NONE;
+            bool gone=v->species==REEF_NONE || s.live_ms-v->born_ms>=v->stay_ms;
             if(!gone) {
                 const reef_species_asset_t *a=&reef_species[v->species];
                 int x=location(s.focus).x;
@@ -1049,7 +1062,6 @@ void reef_app_tick(int64_t now_ms) {
         stored=save();
         if(!stored) reef_mark(&s.window.saved.discovered,species,false);
         s.recorded_focus=true;
-        s.message_until=now_ms+1500;
     }
     if(!bsp_lvgl_lock(50)) return;
     if(s.page==REEF_DETAIL) {
@@ -1063,6 +1075,7 @@ void reef_app_tick(int64_t now_ms) {
         scroll_catalogue(now_ms);
     } else if(s.page==REEF_VIEW) {
         if(discovery) {
+            s.message_until=now_ms+1500;
             if(stored) lv_label_set_text_fmt(s.caption,"%s  记下了",reef_species[s.visitors[s.focus].species].name);
             else lv_label_set_text(s.caption,"这次未能保存");
         }

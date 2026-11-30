@@ -75,7 +75,7 @@ void reef_window_close(reef_window_t *window, int64_t now_ms, uint32_t epoch);
 uint16_t reef_game_minute(unsigned local_minutes);
 reef_mask_t reef_habitat_species(unsigned habitat);
 uint8_t reef_draw_species(reef_rotation_t *rotation, reef_mask_t pool, reef_mask_t eligible,
-                          reef_mask_t discovered, unsigned minute, uint32_t random);
+                          reef_mask_t discovered, reef_mask_t large, unsigned minute, uint32_t random);
 uint8_t reef_draw_silhouette(reef_rotation_t *rotation, reef_mask_t pool, reef_mask_t eligible,
                              reef_mask_t large, unsigned minute, uint32_t random);
 unsigned reef_catalogue_start(unsigned start, unsigned selected);
