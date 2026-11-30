@@ -8,7 +8,7 @@ enum { REEF_SPECIES = 101, REEF_SLOTS = 3, REEF_NONE = 255 };
 enum { REEF_GRID_COLUMNS = 4, REEF_GRID_ROWS = 4, REEF_GRID_COUNT = REEF_GRID_COLUMNS * REEF_GRID_ROWS };
 /* Keep the retired species' stored ID out of the display order. */
 enum { REEF_RETIRED_SPIDER_CRAB = 27, REEF_CATALOGUE_COUNT = REEF_SPECIES-1 };
-enum { REEF_AWAY_SEC = 180, REEF_HABITAT_SEC = 1800, REEF_DISCOVERY_MS = 2000 };
+enum { REEF_AWAY_SEC = 180, REEF_GAME_DAY_SEC = 12 * 60 * 60, REEF_DISCOVERY_MS = 2000 };
 typedef enum { REEF_VIEW, REEF_CATALOGUE, REEF_DETAIL, REEF_MENU } reef_page_t;
 typedef enum { REEF_RESUME, REEF_REFRESH, REEF_FIRST, REEF_ROTATE } reef_arrival_t;
 
@@ -61,22 +61,23 @@ typedef struct {
 
 typedef struct {
     reef_saved_t saved;
-    int64_t entered_ms;
     int64_t left_ms;
-    bool entered_this_boot;
     bool left_this_boot;
 } reef_window_t;
 
 void reef_saved_migrate(reef_saved_t *out, const reef_saved_v1_t *old);
 void reef_saved_migrate_v2(reef_saved_t *out, const reef_saved_v2_t *old);
 void reef_window_init(reef_window_t *window, const reef_saved_t *saved);
-reef_arrival_t reef_window_open(reef_window_t *window, int64_t now_ms,
-                               uint32_t epoch, uint32_t random);
+reef_arrival_t reef_window_open(reef_window_t *window, int64_t now_ms, uint32_t epoch);
+reef_habitat_t reef_habitat_at(uint32_t epoch);
+bool reef_window_select_habitat(reef_window_t *window, uint32_t epoch);
 void reef_window_close(reef_window_t *window, int64_t now_ms, uint32_t epoch);
 uint16_t reef_game_minute(unsigned local_minutes);
 reef_mask_t reef_habitat_species(unsigned habitat);
 uint8_t reef_draw_species(reef_rotation_t *rotation, reef_mask_t pool, reef_mask_t eligible,
                           reef_mask_t discovered, unsigned minute, uint32_t random);
+uint8_t reef_draw_silhouette(reef_rotation_t *rotation, reef_mask_t pool, reef_mask_t eligible,
+                             reef_mask_t large, unsigned minute, uint32_t random);
 unsigned reef_catalogue_start(unsigned start, unsigned selected);
 unsigned reef_catalogue_next_start(unsigned start);
 unsigned reef_catalogue_adjacent(unsigned species, int direction);

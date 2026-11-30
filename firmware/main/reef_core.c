@@ -72,53 +72,38 @@ unsigned reef_seen_count(reef_mask_t mask) {
     return count;
 }
 
-reef_arrival_t reef_window_open(reef_window_t *w, int64_t now_ms, uint32_t epoch, uint32_t random) {
-    reef_arrival_t arrival = REEF_RESUME;
-    bool first = w->saved.habitat == REEF_NONE;
-    bool away = aged(now_ms,w->left_ms,w->left_this_boot,epoch,w->saved.left_at,REEF_AWAY_SEC);
-    bool mature = aged(now_ms,w->entered_ms,w->entered_this_boot,
-                       epoch,w->saved.entered_at,REEF_HABITAT_SEC);
-    if (first) {
-        w->saved.habitat = REEF_NEARSHORE;
-        w->saved.bag = ALL_HABITATS & ~1u;
-        arrival = REEF_FIRST;
-    } else if (away && mature) {
-        unsigned old = w->saved.habitat;
-        unsigned available = w->saved.bag ? w->saved.bag : ALL_HABITATS & ~(1u << old);
-        unsigned ordinal = random % word_count(available);
-        for (unsigned i=0; i<REEF_HABITATS; i++) {
-            if (!(available & (1u << i))) continue;
-            if (ordinal-- == 0) { w->saved.habitat = i; break; }
-        }
-        /* If this starts a new bag, put the old habitat back for later in this bag. */
-        w->saved.bag = (w->saved.bag ? w->saved.bag : ALL_HABITATS) & ~(1u << w->saved.habitat);
-        arrival = REEF_ROTATE;
-    } else if (away) {
-        arrival = REEF_REFRESH;
-    }
-    if (first || arrival == REEF_ROTATE) {
-        w->saved.visitors=(reef_rotation_t){.last=REEF_NONE};
-        w->entered_ms = now_ms;
-        w->saved.entered_at = epoch;
-    } else if (!w->entered_this_boot) {
-        w->entered_ms = now_ms;
-        if (epoch && w->saved.entered_at && epoch >= w->saved.entered_at)
-            w->entered_ms -= (int64_t)(epoch-w->saved.entered_at)*1000;
-    }
-    w->entered_this_boot = true;
-    if (!w->saved.entered_at && epoch && (now_ms-w->entered_ms)/1000 < epoch)
-        w->saved.entered_at = epoch-(uint32_t)((now_ms-w->entered_ms)/1000);
-    w->saved.left_at = 0;
-    w->left_this_boot = false;
-    return arrival;
+reef_habitat_t reef_habitat_at(uint32_t epoch) {
+    if(!epoch) return REEF_OPEN_SEA;
+    enum { LOCAL_OFFSET_SEC = 8 * 60 * 60 };
+    /* The game day beginning on 2026-11-30 at 12:00 (UTC+8) is open sea. */
+    const uint32_t anchor=UINT32_C(1796011200);
+    unsigned anchor_slot=(anchor+LOCAL_OFFSET_SEC)/REEF_GAME_DAY_SEC%REEF_HABITATS;
+    unsigned slot=((uint64_t)epoch+LOCAL_OFFSET_SEC)/REEF_GAME_DAY_SEC%REEF_HABITATS;
+    return (slot+REEF_HABITATS-anchor_slot+REEF_OPEN_SEA)%REEF_HABITATS;
 }
 
-void reef_window_close(reef_window_t *w, int64_t now_ms, uint32_t epoch) {
-    w->left_ms = now_ms;
-    w->left_this_boot = true;
-    w->saved.left_at = epoch;
-    if (!w->saved.entered_at && epoch && w->entered_this_boot && (now_ms-w->entered_ms)/1000 < epoch)
-        w->saved.entered_at = epoch-(uint32_t)((now_ms-w->entered_ms)/1000);
+bool reef_window_select_habitat(reef_window_t *w,uint32_t epoch) {
+    reef_habitat_t habitat=reef_habitat_at(epoch);
+    if(w->saved.habitat==habitat) return false;
+    w->saved.habitat=habitat;
+    w->saved.entered_at=epoch;
+    w->saved.visitors=(reef_rotation_t){.last=REEF_NONE};
+    return true;
+}
+
+reef_arrival_t reef_window_open(reef_window_t *w,int64_t now_ms,uint32_t epoch) {
+    bool first=w->saved.habitat==REEF_NONE;
+    bool away=aged(now_ms,w->left_ms,w->left_this_boot,epoch,w->saved.left_at,REEF_AWAY_SEC);
+    bool changed=reef_window_select_habitat(w,epoch);
+    w->saved.left_at=0;
+    w->left_this_boot=false;
+    return first?REEF_FIRST:changed?REEF_ROTATE:away?REEF_REFRESH:REEF_RESUME;
+}
+
+void reef_window_close(reef_window_t *w,int64_t now_ms,uint32_t epoch) {
+    w->left_ms=now_ms;
+    w->left_this_boot=true;
+    w->saved.left_at=epoch;
 }
 
 uint16_t reef_game_minute(unsigned local_minutes) {
@@ -140,7 +125,7 @@ static const uint8_t encounter_weight[REEF_SPECIES]={
 };
 
 static unsigned visitor_weight(unsigned id,const reef_rotation_t *rotation,
-                               reef_mask_t discovered,unsigned minute) {
+                               reef_mask_t discovered,reef_mask_t preferred,unsigned minute) {
     unsigned weight=encounter_weight[id]*(reef_has(discovered,id)?4u:5u);
     weight*=reef_has(rotation->remaining,id)?4u:3u;
     if(id==rotation->last) weight=(weight+3)/4;
@@ -150,24 +135,24 @@ static unsigned visitor_weight(unsigned id,const reef_rotation_t *rotation,
         if(low_light) weight*=2;
         else if(id==20) weight=(weight+3)/4;
     }
-    return weight;
+    return reef_has(preferred,id)?weight+weight/2:weight;
 }
 
-uint8_t reef_draw_species(reef_rotation_t *rotation,reef_mask_t pool,reef_mask_t eligible,
-                          reef_mask_t discovered,unsigned minute,uint32_t random) {
+static uint8_t draw_species(reef_rotation_t *rotation,reef_mask_t pool,reef_mask_t eligible,
+                            reef_mask_t discovered,reef_mask_t preferred,unsigned minute,uint32_t random) {
     pool=intersect(pool,all_species);
     eligible=intersect(eligible,pool);
     rotation->remaining=intersect(rotation->remaining,pool);
     if(!reef_seen_count(rotation->remaining)) rotation->remaining=pool;
     unsigned weight=0;
     for(unsigned id=0;id<REEF_SPECIES;id++) {
-        if(reef_has(eligible,id)) weight+=visitor_weight(id,rotation,discovered,minute);
+        if(reef_has(eligible,id)) weight+=visitor_weight(id,rotation,discovered,preferred,minute);
     }
     if(!weight) return REEF_NONE;
     unsigned choice=random%weight;
     for(unsigned id=0;id<REEF_SPECIES;id++) {
         if(!reef_has(eligible,id)) continue;
-        unsigned w=visitor_weight(id,rotation,discovered,minute);
+        unsigned w=visitor_weight(id,rotation,discovered,preferred,minute);
         if(choice<w) {
             reef_mark(&rotation->remaining,id,false);
             rotation->last=id;
@@ -176,6 +161,16 @@ uint8_t reef_draw_species(reef_rotation_t *rotation,reef_mask_t pool,reef_mask_t
         choice-=w;
     }
     return REEF_NONE;
+}
+
+uint8_t reef_draw_species(reef_rotation_t *rotation,reef_mask_t pool,reef_mask_t eligible,
+                          reef_mask_t discovered,unsigned minute,uint32_t random) {
+    return draw_species(rotation,pool,eligible,discovered,(reef_mask_t){0},minute,random);
+}
+
+uint8_t reef_draw_silhouette(reef_rotation_t *rotation,reef_mask_t pool,reef_mask_t eligible,
+                             reef_mask_t large,unsigned minute,uint32_t random) {
+    return draw_species(rotation,pool,eligible,(reef_mask_t){0},large,minute,random);
 }
 
 enum {
