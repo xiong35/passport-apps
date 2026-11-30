@@ -117,6 +117,50 @@ static void test_encounter_weights(void) {
     assert(reef_draw_species(&rotation,shore,only_coconut,empty,empty,720,0)==REEF_NONE);
 }
 
+static void test_encounter_plan(void) {
+    unsigned totals[6]={0}, lone_shadows=0;
+    for(unsigned mix=0;mix<25;mix++) {
+        for(unsigned roll=0;roll<1000;roll++) {
+            reef_encounter_plan_t plan=reef_plan_encounters(mix*1000+roll);
+            unsigned count=plan.foreground+plan.shadows;
+            assert(count>=1 && count<=5);
+            assert(plan.foreground<=REEF_SLOTS && plan.shadows<=REEF_SHADOW_SLOTS);
+            totals[count]++;
+            lone_shadows+=count==1 && plan.shadows==1;
+        }
+    }
+    assert(totals[1]==22500 && totals[2]==1875 && totals[3]==425);
+    assert(totals[4]==125 && totals[5]==75 && lone_shadows==4500);
+    enum { DRAWS=5*18001 };
+    uint32_t sum=0;
+    unsigned immediate=0;
+    for(unsigned r=0;r<DRAWS;r++) {
+        unsigned quiet=reef_quiet_ms(r);
+        assert(quiet==0 || (quiet>=4000 && quiet<=22000));
+        immediate+=quiet==0;
+        sum+=quiet;
+    }
+    assert(immediate==18001 && sum/DRAWS==10400);
+}
+
+static void test_manual_habitat(void) {
+    const uint32_t deep_sea=UINT32_C(1796011200);
+    reef_window_t reef;
+    reef_window_init(&reef,NULL);
+    assert(reef_window_open(&reef,0,deep_sea)==REEF_FIRST);
+    assert(reef_window_next_habitat(&reef,deep_sea)==REEF_NEARSHORE);
+    assert(reef_window_next_habitat(&reef,deep_sea)==REEF_OPEN_SEA);
+    assert(reef.saved.habitat==REEF_DEEP_SEA);
+    assert(reef_window_select_habitat(&reef,deep_sea) && reef.saved.habitat==REEF_OPEN_SEA);
+    reef_window_close(&reef,1000,deep_sea+1);
+    assert(reef_window_open(&reef,2000,deep_sea+2)==REEF_RESUME);
+    assert(reef_window_target_habitat(&reef,deep_sea+REEF_GAME_DAY_SEC)==REEF_NEARSHORE);
+    assert(reef_window_target_habitat(&reef,deep_sea+3*REEF_GAME_DAY_SEC)==REEF_DEEP_SEA);
+    assert(reef_window_next_habitat(&reef,0)==REEF_DEEP_SEA);
+    assert(reef_window_target_habitat(&reef,0)==REEF_DEEP_SEA);
+    assert(reef_window_target_habitat(&reef,deep_sea-1)==REEF_OPEN_SEA);
+}
+
 static void test_quiet_encounters(void) {
     reef_mask_t empty={0}, large=legacy_bits(1u<<5);
     reef_mask_t pair=legacy_bits((1u<<3)|(1u<<5));
@@ -223,6 +267,8 @@ int main(void) {
     test_deep_reveal();
     test_encounter_weights();
     test_quiet_encounters();
+    test_encounter_plan();
+    test_manual_habitat();
     test_school_distribution();
     const uint32_t deep_sea=UINT32_C(1796011200);
     assert(reef_habitat_at(0)==REEF_DEEP_SEA);

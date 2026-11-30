@@ -4,7 +4,7 @@
 #include <stdint.h>
 
 typedef enum { REEF_NEARSHORE, REEF_OPEN_SEA, REEF_DEEP_SEA, REEF_HABITATS } reef_habitat_t;
-enum { REEF_SPECIES = 101, REEF_SLOTS = 3, REEF_NONE = 255 };
+enum { REEF_SPECIES = 101, REEF_SLOTS = 3, REEF_SHADOW_SLOTS = 2, REEF_NONE = 255 };
 enum { REEF_GRID_COLUMNS = 4, REEF_GRID_ROWS = 4, REEF_GRID_COUNT = REEF_GRID_COLUMNS * REEF_GRID_ROWS };
 /* Keep the retired species' stored ID out of the display order. */
 enum { REEF_RETIRED_SPIDER_CRAB = 27, REEF_CATALOGUE_COUNT = REEF_SPECIES-1 };
@@ -62,7 +62,9 @@ typedef struct {
 typedef struct {
     reef_saved_t saved;
     int64_t left_ms;
-    bool left_this_boot;
+    uint32_t manual_day;
+    reef_habitat_t manual_habitat;
+    bool left_this_boot, manual_habitat_set;
 } reef_window_t;
 
 void reef_saved_migrate(reef_saved_t *out, const reef_saved_v1_t *old);
@@ -70,10 +72,15 @@ void reef_saved_migrate_v2(reef_saved_t *out, const reef_saved_v2_t *old);
 void reef_window_init(reef_window_t *window, const reef_saved_t *saved);
 reef_arrival_t reef_window_open(reef_window_t *window, int64_t now_ms, uint32_t epoch);
 reef_habitat_t reef_habitat_at(uint32_t epoch);
+reef_habitat_t reef_window_target_habitat(reef_window_t *window, uint32_t epoch);
+reef_habitat_t reef_window_next_habitat(reef_window_t *window, uint32_t epoch);
 bool reef_window_select_habitat(reef_window_t *window, uint32_t epoch);
 void reef_window_close(reef_window_t *window, int64_t now_ms, uint32_t epoch);
 uint16_t reef_game_minute(unsigned local_minutes);
 reef_mask_t reef_habitat_species(unsigned habitat);
+typedef struct { uint8_t foreground, shadows; } reef_encounter_plan_t;
+reef_encounter_plan_t reef_plan_encounters(uint32_t random);
+unsigned reef_quiet_ms(uint32_t random);
 uint8_t reef_draw_species(reef_rotation_t *rotation, reef_mask_t pool, reef_mask_t eligible,
                           reef_mask_t discovered, reef_mask_t large, unsigned minute, uint32_t random);
 uint8_t reef_draw_silhouette(reef_rotation_t *rotation, reef_mask_t pool, reef_mask_t eligible,

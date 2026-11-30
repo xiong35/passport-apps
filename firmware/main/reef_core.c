@@ -72,18 +72,35 @@ unsigned reef_seen_count(reef_mask_t mask) {
     return count;
 }
 
+static uint32_t game_day(uint32_t epoch) {
+    enum { LOCAL_OFFSET_SEC = 8 * 60 * 60 };
+    return ((uint64_t)epoch+LOCAL_OFFSET_SEC)/REEF_GAME_DAY_SEC;
+}
+
 reef_habitat_t reef_habitat_at(uint32_t epoch) {
     if(!epoch) return REEF_DEEP_SEA;
-    enum { LOCAL_OFFSET_SEC = 8 * 60 * 60 };
     /* The game day beginning on 2026-11-30 at 12:00 (UTC+8) is deep sea. */
-    const uint32_t anchor=UINT32_C(1796011200);
-    unsigned anchor_slot=(anchor+LOCAL_OFFSET_SEC)/REEF_GAME_DAY_SEC%REEF_HABITATS;
-    unsigned slot=((uint64_t)epoch+LOCAL_OFFSET_SEC)/REEF_GAME_DAY_SEC%REEF_HABITATS;
+    unsigned anchor_slot=game_day(UINT32_C(1796011200))%REEF_HABITATS;
+    unsigned slot=game_day(epoch)%REEF_HABITATS;
     return (slot+REEF_HABITATS-anchor_slot+REEF_DEEP_SEA)%REEF_HABITATS;
 }
 
+reef_habitat_t reef_window_target_habitat(reef_window_t *w,uint32_t epoch) {
+    if(w->manual_habitat_set && w->manual_day!=game_day(epoch)) w->manual_habitat_set=false;
+    return w->manual_habitat_set?w->manual_habitat:reef_habitat_at(epoch);
+}
+
+reef_habitat_t reef_window_next_habitat(reef_window_t *w,uint32_t epoch) {
+    unsigned current=reef_window_target_habitat(w,epoch);
+    if(!w->manual_habitat_set && w->saved.habitat<REEF_HABITATS) current=w->saved.habitat;
+    w->manual_habitat=(current+1)%REEF_HABITATS;
+    w->manual_day=game_day(epoch);
+    w->manual_habitat_set=true;
+    return w->manual_habitat;
+}
+
 bool reef_window_select_habitat(reef_window_t *w,uint32_t epoch) {
-    reef_habitat_t habitat=reef_habitat_at(epoch);
+    reef_habitat_t habitat=reef_window_target_habitat(w,epoch);
     if(w->saved.habitat==habitat) return false;
     w->saved.habitat=habitat;
     w->saved.entered_at=epoch;
@@ -108,6 +125,23 @@ void reef_window_close(reef_window_t *w,int64_t now_ms,uint32_t epoch) {
 
 uint16_t reef_game_minute(unsigned local_minutes) {
     return (uint16_t)((2u * (local_minutes % 1440u)) % 1440u);
+}
+
+reef_encounter_plan_t reef_plan_encounters(uint32_t random) {
+    unsigned roll=random%1000;
+    unsigned count=roll<900?1:roll<975?2:roll<992?3:roll<997?4:5;
+    unsigned mix=random/1000;
+    if(count==1) {
+        return mix%5==0?(reef_encounter_plan_t){0,1}:(reef_encounter_plan_t){1,0};
+    }
+    unsigned min=count>REEF_SHADOW_SLOTS?count-REEF_SHADOW_SLOTS:1;
+    unsigned max=count<REEF_SLOTS?count:REEF_SLOTS;
+    unsigned foreground=min+mix%(max-min+1);
+    return (reef_encounter_plan_t){foreground,count-foreground};
+}
+
+unsigned reef_quiet_ms(uint32_t random) {
+    return random%5==0?0:4000+(random/5)%18001;
 }
 
 /* Relative encounter weights, in catalogue order. Common fish stay common
