@@ -1,0 +1,788 @@
+{
+  "luminanceMeasure": "Rec.709 8-bit luma difference, by sprite core pixel after compositing",
+  "canvas": [
+    240,
+    320
+  ],
+  "lightOpacities": [
+    0,
+    0.063
+  ],
+  "horizontalCenterPositions": [
+    60,
+    120,
+    180
+  ],
+  "framesPerAtlas": 6,
+  "visiblePixelMinLumaDelta": 14,
+  "detail": [
+    {
+      "id": 9,
+      "name": "小口管眼鱼",
+      "bottom": false,
+      "originalMinMedianLumaGain": 1.58,
+      "revisedMinMedianLumaGain": 25.96,
+      "originalMinVisibleFraction": 0.171,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        35,
+        106
+      ],
+      "max_alpha": 135,
+      "alpha_sum_ratio": 0.365,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 10,
+      "name": "约氏黑角鮟鱇",
+      "bottom": false,
+      "originalMinMedianLumaGain": 1.54,
+      "revisedMinMedianLumaGain": 25.91,
+      "originalMinVisibleFraction": 0.117,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        32,
+        92
+      ],
+      "max_alpha": 140,
+      "alpha_sum_ratio": 0.344,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 12,
+      "name": "抹香鲸",
+      "bottom": false,
+      "originalMinMedianLumaGain": 2.62,
+      "revisedMinMedianLumaGain": 35.13,
+      "originalMinVisibleFraction": 0.025,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        50,
+        97
+      ],
+      "max_alpha": 126,
+      "alpha_sum_ratio": 0.38,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 18,
+      "name": "洪堡鱿鱼",
+      "bottom": false,
+      "originalMinMedianLumaGain": 1.99,
+      "revisedMinMedianLumaGain": 34.88,
+      "originalMinVisibleFraction": 0,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        33,
+        69
+      ],
+      "max_alpha": 135,
+      "alpha_sum_ratio": 0.409,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 19,
+      "name": "吸血乌贼",
+      "bottom": false,
+      "originalMinMedianLumaGain": 1.34,
+      "revisedMinMedianLumaGain": 28.54,
+      "originalMinVisibleFraction": 0,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        19,
+        55
+      ],
+      "max_alpha": 135,
+      "alpha_sum_ratio": 0.392,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 20,
+      "name": "鹦鹉螺",
+      "bottom": false,
+      "originalMinMedianLumaGain": 11.76,
+      "revisedMinMedianLumaGain": 35.05,
+      "originalMinVisibleFraction": 0.493,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        87,
+        233
+      ],
+      "max_alpha": 131,
+      "alpha_sum_ratio": 0.402,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 26,
+      "name": "血腹栉水母",
+      "bottom": false,
+      "originalMinMedianLumaGain": 1.46,
+      "revisedMinMedianLumaGain": 27.2,
+      "originalMinVisibleFraction": 0,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        28,
+        119
+      ],
+      "max_alpha": 140,
+      "alpha_sum_ratio": 0.397,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 27,
+      "name": "巨型幽灵水母",
+      "bottom": false,
+      "originalMinMedianLumaGain": 1.74,
+      "revisedMinMedianLumaGain": 29.25,
+      "originalMinVisibleFraction": 0,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        32,
+        68
+      ],
+      "max_alpha": 130,
+      "alpha_sum_ratio": 0.376,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 74,
+      "name": "皇带鱼",
+      "bottom": false,
+      "originalMinMedianLumaGain": 3.73,
+      "revisedMinMedianLumaGain": 35.1,
+      "originalMinVisibleFraction": 0.293,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        69,
+        217
+      ],
+      "max_alpha": 126,
+      "alpha_sum_ratio": 0.37,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 75,
+      "name": "帝王小飞象章鱼",
+      "bottom": false,
+      "originalMinMedianLumaGain": 13.71,
+      "revisedMinMedianLumaGain": 34.93,
+      "originalMinVisibleFraction": 0.137,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        131,
+        179
+      ],
+      "max_alpha": 96,
+      "alpha_sum_ratio": 0.292,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 76,
+      "name": "宽咽囊鳗",
+      "bottom": false,
+      "originalMinMedianLumaGain": 1.81,
+      "revisedMinMedianLumaGain": 28.07,
+      "originalMinVisibleFraction": 0.05,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        45,
+        81
+      ],
+      "max_alpha": 135,
+      "alpha_sum_ratio": 0.368,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 77,
+      "name": "三脚鱼",
+      "bottom": true,
+      "originalMinMedianLumaGain": 2.4,
+      "revisedMinMedianLumaGain": 30.65,
+      "originalMinVisibleFraction": 0.09,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        85,
+        138
+      ],
+      "max_alpha": 140,
+      "alpha_sum_ratio": 0.387,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 78,
+      "name": "深海兜帽海蛞蝓",
+      "bottom": false,
+      "originalMinMedianLumaGain": 43.87,
+      "revisedMinMedianLumaGain": 34.92,
+      "originalMinVisibleFraction": 0.981,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        199,
+        235
+      ],
+      "max_alpha": 101,
+      "alpha_sum_ratio": 0.322,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 79,
+      "name": "尖牙鱼",
+      "bottom": false,
+      "originalMinMedianLumaGain": 2.04,
+      "revisedMinMedianLumaGain": 29.08,
+      "originalMinVisibleFraction": 0.117,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        49,
+        102
+      ],
+      "max_alpha": 140,
+      "alpha_sum_ratio": 0.389,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 80,
+      "name": "太平洋蝰鱼",
+      "bottom": false,
+      "originalMinMedianLumaGain": 5.63,
+      "revisedMinMedianLumaGain": 33.06,
+      "originalMinVisibleFraction": 0.064,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        69,
+        116
+      ],
+      "max_alpha": 135,
+      "alpha_sum_ratio": 0.377,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 81,
+      "name": "黑巨口鱼",
+      "bottom": false,
+      "originalMinMedianLumaGain": 2.1,
+      "revisedMinMedianLumaGain": 30.61,
+      "originalMinVisibleFraction": 0,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        48,
+        84
+      ],
+      "max_alpha": 125,
+      "alpha_sum_ratio": 0.394,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 82,
+      "name": "草莓鱿鱼",
+      "bottom": false,
+      "originalMinMedianLumaGain": 1.97,
+      "revisedMinMedianLumaGain": 28.48,
+      "originalMinVisibleFraction": 0.04,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        49,
+        85
+      ],
+      "max_alpha": 140,
+      "alpha_sum_ratio": 0.362,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 83,
+      "name": "断腕鱿鱼",
+      "bottom": false,
+      "originalMinMedianLumaGain": 1.52,
+      "revisedMinMedianLumaGain": 27.55,
+      "originalMinVisibleFraction": 0.008,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        31,
+        67
+      ],
+      "max_alpha": 125,
+      "alpha_sum_ratio": 0.388,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 84,
+      "name": "透明中层章鱼",
+      "bottom": false,
+      "originalMinMedianLumaGain": 3.84,
+      "revisedMinMedianLumaGain": 34.07,
+      "originalMinVisibleFraction": 0.15,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        126,
+        168
+      ],
+      "max_alpha": 140,
+      "alpha_sum_ratio": 0.373,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 85,
+      "name": "桶栖端足虾",
+      "bottom": false,
+      "originalMinMedianLumaGain": 20.22,
+      "revisedMinMedianLumaGain": 34.22,
+      "originalMinVisibleFraction": 0.663,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        173,
+        209
+      ],
+      "max_alpha": 115,
+      "alpha_sum_ratio": 0.371,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 86,
+      "name": "深海瓜水母",
+      "bottom": false,
+      "originalMinMedianLumaGain": 1.92,
+      "revisedMinMedianLumaGain": 32.08,
+      "originalMinVisibleFraction": 0,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        32,
+        86
+      ],
+      "max_alpha": 135,
+      "alpha_sum_ratio": 0.391,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 87,
+      "name": "韦氏冠水母",
+      "bottom": false,
+      "originalMinMedianLumaGain": 1.61,
+      "revisedMinMedianLumaGain": 26.36,
+      "originalMinVisibleFraction": 0.041,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        35,
+        87
+      ],
+      "max_alpha": 135,
+      "alpha_sum_ratio": 0.409,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 88,
+      "name": "双列管水母",
+      "bottom": false,
+      "originalMinMedianLumaGain": 3.94,
+      "revisedMinMedianLumaGain": 32.26,
+      "originalMinVisibleFraction": 0.143,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        130,
+        194
+      ],
+      "max_alpha": 125,
+      "alpha_sum_ratio": 0.393,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 89,
+      "name": "海猪",
+      "bottom": true,
+      "originalMinMedianLumaGain": 4.79,
+      "revisedMinMedianLumaGain": 35,
+      "originalMinVisibleFraction": 0.474,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        148,
+        196
+      ],
+      "max_alpha": 135,
+      "alpha_sum_ratio": 0.406,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 90,
+      "name": "游泳海参",
+      "bottom": false,
+      "originalMinMedianLumaGain": 2.2,
+      "revisedMinMedianLumaGain": 30.94,
+      "originalMinVisibleFraction": 0,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        51,
+        101
+      ],
+      "max_alpha": 135,
+      "alpha_sum_ratio": 0.404,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 91,
+      "name": "马里亚纳狮子鱼",
+      "bottom": true,
+      "originalMinMedianLumaGain": 19.09,
+      "revisedMinMedianLumaGain": 34.97,
+      "originalMinVisibleFraction": 0.746,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        169,
+        210
+      ],
+      "max_alpha": 129,
+      "alpha_sum_ratio": 0.381,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 92,
+      "name": "粉红海胆",
+      "bottom": true,
+      "originalMinMedianLumaGain": 3.12,
+      "revisedMinMedianLumaGain": 33.24,
+      "originalMinVisibleFraction": 0.005,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        97,
+        161
+      ],
+      "max_alpha": 135,
+      "alpha_sum_ratio": 0.402,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 93,
+      "name": "鳞甲海参",
+      "bottom": true,
+      "originalMinMedianLumaGain": 54.75,
+      "revisedMinMedianLumaGain": 34.93,
+      "originalMinVisibleFraction": 0.881,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        183,
+        243
+      ],
+      "max_alpha": 102,
+      "alpha_sum_ratio": 0.317,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 94,
+      "name": "筐蛇尾",
+      "bottom": true,
+      "originalMinMedianLumaGain": 0,
+      "revisedMinMedianLumaGain": 26.24,
+      "originalMinVisibleFraction": 0.103,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        45,
+        105
+      ],
+      "max_alpha": 140,
+      "alpha_sum_ratio": 0.336,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 95,
+      "name": "气球蠕虫",
+      "bottom": false,
+      "originalMinMedianLumaGain": 25.4,
+      "revisedMinMedianLumaGain": 35.1,
+      "originalMinVisibleFraction": 0.8,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        171,
+        207
+      ],
+      "max_alpha": 112,
+      "alpha_sum_ratio": 0.348,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 96,
+      "name": "红头住囊虫",
+      "bottom": false,
+      "originalMinMedianLumaGain": 4.59,
+      "revisedMinMedianLumaGain": 34.83,
+      "originalMinVisibleFraction": 0.28,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        43,
+        183
+      ],
+      "max_alpha": 126,
+      "alpha_sum_ratio": 0.44,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    },
+    {
+      "id": 100,
+      "name": "载人科考潜水艇",
+      "bottom": false,
+      "originalMinMedianLumaGain": 5,
+      "revisedMinMedianLumaGain": 35.05,
+      "originalMinVisibleFraction": 0.479,
+      "revisedMinVisibleFraction": 1,
+      "bright_luma_range": [
+        71,
+        231
+      ],
+      "max_alpha": 100,
+      "alpha_sum_ratio": 0.307,
+      "alpha_tint": "straight alpha, cool tint",
+      "tint_rgb": [
+        91,
+        132,
+        160
+      ],
+      "softness_px": 1,
+      "opaque_shadow_floor": 0.32,
+      "profile": "seafloor-contrast-v2"
+    }
+  ]
+}

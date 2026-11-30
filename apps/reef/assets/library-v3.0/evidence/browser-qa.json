@@ -1,0 +1,150 @@
+{
+  "near": {
+    "source": "/creatures/100-jiaolong-submersible.png",
+    "args": [
+      0,
+      0,
+      100,
+      41,
+      20,
+      119,
+      200,
+      82
+    ],
+    "alpha": 1,
+    "filter": "none"
+  },
+  "far": {
+    "source": "/far/100-jiaolong-submersible.png",
+    "args": [
+      0,
+      0,
+      100,
+      41,
+      20,
+      119,
+      200,
+      82
+    ],
+    "alpha": 1,
+    "filter": "none"
+  },
+  "surfaceEntries": [
+    {
+      "id": 24,
+      "top": 72
+    },
+    {
+      "id": 98,
+      "top": 65
+    },
+    {
+      "id": 99,
+      "top": 73
+    },
+    {
+      "id": 101,
+      "top": 71
+    }
+  ],
+  "oarfishNear": {
+    "source": "/creatures/74-regalecus-glesne.png",
+    "args": [
+      0,
+      0,
+      22,
+      102,
+      98,
+      58,
+      44,
+      204
+    ],
+    "alpha": 1,
+    "filter": "none"
+  },
+  "oarfishFar": {
+    "source": "/far/74-regalecus-glesne.png",
+    "args": [
+      0,
+      0,
+      22,
+      102,
+      98,
+      58,
+      44,
+      204
+    ],
+    "alpha": 1,
+    "filter": "none"
+  },
+  "farVisibilitySamples": [
+    {
+      "id": 75,
+      "source": "/far/75-grimpoteuthis-imperator.png",
+      "args": [
+        0,
+        0,
+        32,
+        28,
+        104,
+        146,
+        32,
+        28
+      ],
+      "alpha": 1,
+      "filter": "none"
+    },
+    {
+      "id": 77,
+      "source": "/far/77-bathypterois-grallator.png",
+      "args": [
+        0,
+        0,
+        32,
+        28,
+        104,
+        252,
+        32,
+        28
+      ],
+      "alpha": 1,
+      "filter": "none"
+    },
+    {
+      "id": 78,
+      "source": "/far/78-bathydevius-caudactylus.png",
+      "args": [
+        0,
+        0,
+        24,
+        17,
+        108,
+        152,
+        24,
+        17
+      ],
+      "alpha": 1,
+      "filter": "none"
+    },
+    {
+      "id": 83,
+      "source": "/far/83-octopoteuthis-deletron.png",
+      "args": [
+        0,
+        0,
+        35,
+        25,
+        103,
+        148,
+        35,
+        25
+      ],
+      "alpha": 1,
+      "filter": "none"
+    }
+  ],
+  "environmentCards": 19,
+  "liveVerified": 100,
+  "farLiveVerified": 32,
+  "consoleErrors": []
+}

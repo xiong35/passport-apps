@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海洋观察窗 · 素材预览</title>
+<style>
+:root{color-scheme:dark;--page:#101c26;--panel:#142531;--line:#2a414e;--muted:#a0b7c2;--ink:#ebf6f8;--active:#91dccb}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.6 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:38px 24px 70px}header{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:22px}h1{font-size:clamp(26px,4.8vw,48px);line-height:1.1;letter-spacing:-.04em;margin:0}h2{font-size:20px;margin:0 0 12px}p{color:var(--muted)}a{color:var(--active)}.count{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}.layout{display:grid;grid-template-columns:264px minmax(0,1fr);gap:24px;align-items:start}aside,.stage{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}.list{display:grid;gap:4px;max-height:590px;overflow:auto;padding-right:5px}.list button{width:100%;text-align:left;display:flex;align-items:center;gap:11px}.list button span{color:var(--muted);font:12px ui-monospace,monospace}button,select,input{font:inherit}button,select{background:#203743;border:1px solid #3b5560;color:var(--ink);border-radius:7px;padding:7px 10px;cursor:pointer}button:hover,select:hover{border-color:#78b3be}button[aria-current=true]{background:#284e53;border-color:#78cebb;color:#fff}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--active);outline-offset:2px}.focus{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}.screen{display:block;width:240px;height:320px;background:#142b3b;image-rendering:pixelated;box-shadow:0 0 0 1px #476472;border-radius:2px}.fields{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}.fields span{font-size:12px;border:1px solid var(--line);border-radius:5px;padding:2px 6px;color:var(--muted)}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.slider{display:flex;align-items:center;gap:10px;color:var(--muted);margin-top:10px}.slider input{width:min(170px,60%);accent-color:var(--active)}.small{color:var(--muted);font-size:13px}.phases{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}.phases button{padding:3px}.phases canvas{display:block;width:100%;height:65px;object-fit:contain;image-rendering:pixelated}.foot{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}.sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.sheet article{border:1px solid var(--line);border-radius:6px;padding:7px}.sheet h2{font-size:15px;margin:0}.sheet canvas{width:100%;height:100px;object-fit:contain;image-rendering:pixelated;background:#2b4653}.sheet .whole{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}.sheet .whole canvas{height:100px}.sheet .env canvas{height:218px}.issue{font-size:13px;color:#efc5a8}@media(max-width:890px){.layout{grid-template-columns:minmax(170px,.55fr) minmax(0,1.4fr)}.focus{grid-template-columns:1fr}.list{max-height:850px}.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:570px){.layout{grid-template-columns:1fr}.list{max-height:170px;grid-template-columns:repeat(2,minmax(0,1fr))}.stage,.screen{margin-inline:auto}header{align-items:start}.count{font-size:12px}.sheet,.sheet .whole{grid-template-columns:repeat(2,minmax(0,1fr))}}[hidden]{display:none!important}
+
+.viewport{position:relative;width:240px;margin-inline:auto}
+.arrival{position:absolute;inset:12px 12px auto;margin:0;padding:8px 11px;background:rgba(7,20,34,.82);border:1px solid #9ed9de42;border-radius:6px;color:#edf9fd;opacity:0;transition:opacity .3s;pointer-events:none}
+.arrival.visible{opacity:1}.arrival strong,.arrival time{display:block}.arrival time{font-size:13px;color:#cae8ef;font-variant-numeric:tabular-nums}
+.env-row{grid-column:1/-1;margin:6px 0 22px}.env-row>h2{margin:0 0 8px}.env-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.env-cards article{max-width:255px}.env-cards canvas{height:210px}
+@media(max-width:830px){.env-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.env-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.env-cards canvas{height:160px}}
+@media(prefers-reduced-motion:reduce){.arrival{transition:none}}
+
+.game-clock{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin-top:12px}
+.game-clock label{color:var(--muted);min-width:4em}
+.game-clock input[type=range]{accent-color:var(--active);flex:1;min-width:100px;max-width:250px}
+.game-clock input[type=time]{font:inherit;font-variant-numeric:tabular-nums;padding:5px 8px;color:var(--ink);background:#203743;border:1px solid #3b5560;border-radius:7px;min-width:96px}
+.search{display:grid;gap:4px;margin-bottom:12px;color:var(--muted);font-size:13px}
+.search input{min-width:0;padding:6px 9px;color:var(--ink);background:#101c26;border:1px solid #3b5560;border-radius:7px}
+.distance{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+.distance button[aria-pressed=true]{color:#fff;background:#284e53;border-color:#78cebb}
+.distance button:disabled{cursor:default;opacity:.58}
+</style>
+</head>
+<body>
+<main>
+<header><h1>海洋观察窗</h1><div id="count" class="count"></div></header>
+<div id="layout" class="layout">
+<aside><h2>图鉴</h2><label class="search" for="search">搜索图鉴<input id="search" type="search" placeholder="名称、学名或编号"></label><div class="list" id="list"></div><p class="small" id="emptyList" hidden>没有匹配的条目。</p></aside>
+<section class="stage">
+<div class="focus">
+<div><div class="viewport"><canvas id="screen" class="screen" width="240" height="320" aria-label="实尺寸海洋预览"></canvas><p id="arrival" class="arrival" role="status"><strong id="arrivalEnv"></strong><time id="arrivalTime"></time></p></div><p class="small">240 × 320 · 设备可见范围</p></div>
+<div>
+<h2 id="name"></h2><div class="small" id="latin"></div>
+<div class="fields" id="fields"></div>
+<p id="description"></p><p id="issue" class="issue"></p>
+<label class="small" for="environment">观察环境</label>
+<div class="controls"><select id="environment"></select><select id="daylight" aria-label="游戏时间模式"><option value="auto">随设备时间</option><option value="manual">指定时间</option><option value="day">白天</option><option value="dawn">清晨</option><option value="dusk">黄昏</option><option value="night">深夜</option></select><button id="toggleLight">关闭光效</button><button id="resetLight">重播光效</button></div>
+<div class="distance" role="group" aria-label="观察距离"><span class="small">观察距离</span><button id="near" aria-pressed="true">近看</button><button id="far" aria-pressed="false">远看</button><span class="small" id="distanceHint">深海可切换远近</span></div>
+<div class="game-clock">
+<label for="gameTimeRange">游戏时间</label>
+<input id="gameTimeRange" type="range" min="0" max="1439" step="1" value="0">
+<input id="gameTimeInput" type="time" step="60" aria-label="输入游戏时间" value="00:00">
+</div>
+<div class="slider"><label for="lightTime">光效相位</label><input type="range" min="0" max="24" step=".1" id="lightTime"><output id="lightValue"></output></div>
+<div class="controls"><button id="play">暂停</button><button id="next">下一帧</button><button id="restart">重播</button><output class="small" id="frameRead"></output></div>
+<div class="phases" id="phases"></div>
+<p id="sources" class="small"></p>
+</div>
+</div>
+</section>
+</div>
+<div class="sheet" id="sheet" hidden></div>
+<div class="foot small"><a href="index.html">观察预览</a> · <a href="manifest.json">素材、提示词与测量</a> · <a href="?sheet=animals">图鉴对照</a> · <a href="?sheet=live">图鉴播放</a> · <a href="?sheet=live&amp;distance=far">深海远看播放</a> · <a href="?sheet=environments">底图与光效对照</a></div>
+</main>
+<script src="library.js"></script>
+<script>
+const data = window.REEF_LIBRARY;
+const el = (id) => document.getElementById(id);
+const context = (canvas) => {
+  const ctx = canvas.getContext('2d');
+  ctx.imageSmoothingEnabled = false;
+  return ctx;
+};
+const load = (path) => new Promise((resolve, reject) => {
+  const image = new Image();
+  image.onload = () => resolve([path, image]);
+  image.onerror = () => reject(new Error('无法打开素材 ' + path));
+  image.src = data.image_urls?.[path] || path;
+});
+const params = new URLSearchParams(location.search);
+const clock = { animal: 0, light: 0, running: true, lit: true, distance: params.get('distance') === 'far' ? 'far' : 'near' };
+const sceneEnvironments = { reef: 'temperate-rocky', open: 'surface-margin', deep: 'deep-seafloor' };
+const surfaceAnchors = new Map([[24,0], [98,.68], [99,.5], [101,.5]]);
+const periods = {
+  night: {label:'深夜', minute:0, daylight:0.10, top:[6,13,46,.72], bottom:[3,10,29,.61], animal:.76},
+  dawn: {label:'清晨', minute:360, daylight:.40, top:[111,81,143,.41], bottom:[17,34,76,.33], animal:.89},
+  day: {label:'白天', minute:720, daylight:1, top:[0,0,0,0], bottom:[0,0,0,0], animal:1},
+  dusk: {label:'黄昏', minute:1080, daylight:.40, top:[175,79,100,.43], bottom:[28,20,66,.40], animal:.86}
+};
+const timeStops = [[0,'night'],[240,'night'],[360,'dawn'],[480,'day'],[960,'day'],[1080,'dusk'],[1200,'night'],[1440,'night']];
+function gameMinute(now = new Date()) {
+  return (2 * (now.getHours()*60 + now.getMinutes() + now.getSeconds()/60)) % 1440;
+}
+function blendPeriod(a, b, amount) {
+  const lerp = (x,y) => x+(y-x)*amount;
+  return {
+    daylight: lerp(a.daylight,b.daylight), animal: lerp(a.animal,b.animal),
+    top: a.top.map((x,i)=>lerp(x,b.top[i])), bottom: a.bottom.map((x,i)=>lerp(x,b.bottom[i]))
+  };
+}
+function periodAt(minute) {
+  const index = timeStops.findIndex(([end])=>end>minute);
+  const [start,a] = timeStops[index-1], [end,b] = timeStops[index];
+  const progress = (minute-start)/(end-start);
+  return blendPeriod(periods[a],periods[b],progress*progress*(3-2*progress));
+}
+function labelAt(minute) {
+  if (minute<300 || minute>=1140) return '深夜';
+  if (minute<420) return '清晨';
+  if (minute<1020) return '白天';
+  return '黄昏';
+}
+function timeText(minute) {
+  return [Math.floor(minute/60),Math.floor(minute)%60].map(n=>String(n).padStart(2,'0')).join(':');
+}
+function rgba(values) {
+  return 'rgba('+values.slice(0,3).map(Math.round).join(',')+','+values[3]+')';
+}
+const helpers = {
+  drawAnimal(ctx, atlas, entry, frame, x, y, scale) {
+    const [w, h] = entry.cell;
+    const sx = frame % 3 * w;
+    const sy = Math.floor(frame / 3) * h;
+    ctx.drawImage(atlas, sx, sy, w, h, x, y, w * scale, h * scale);
+  },
+  frameAt(t, durations) {
+    const cycle = durations.reduce((sum, n) => sum + n, 0);
+    let elapsed = t % cycle;
+    const i = durations.findIndex(ms => (elapsed -= ms) < 0);
+    return Math.max(0, i);
+  },
+  opacity(overlay, t) {
+    if (overlay === 'observation-mask') return 0.045 + 0.018 * Math.sin(t * Math.PI * 2 / 24);
+    return 0.16 + 0.115 * Math.sin(t * Math.PI * 2 / 12);
+  }
+};
+function variantFor(animal, useFar) {
+  if (!useFar) return 'near';
+  return animal.far_sprite ? 'far' : 'fallback';
+}
+function isDeepAnimal(animal) {
+  return animal.scene === 'deep' || animal.environment === 'deep-seafloor';
+}
+function drawVariant(ctx, images, animal, frame, x, y, scale, variant, brightness = 1) {
+  const path = variant === 'far' ? animal.far_sprite : animal.sprite;
+  ctx.save();
+  if (variant === 'fallback') {
+    ctx.globalAlpha = .42;
+    ctx.filter = 'brightness(.52) saturate(.65) blur(.6px)';
+  } else if (brightness < .999) {
+    ctx.filter = 'brightness('+brightness+')';
+  }
+  helpers.drawAnimal(ctx, images.get(path), animal, frame, x, y, scale);
+  ctx.restore();
+}
+async function start() {
+  if (!data) throw new Error('找不到 library.js 中的图鉴清单。');
+  el('count').textContent = data.animals.length + ' 条图鉴 · ' + data.environments.length + ' 张环境图层';
+  const assetPaths = new Set([
+    ...data.animals.flatMap(x=>[x.sprite,x.far_sprite].filter(Boolean)),
+    ...data.environments.map(x=>x.path)
+  ]);
+  const images = new Map(await Promise.all(Array.from(assetPaths,load)));
+  const envs = data.environments.filter(x => x.type === 'base');
+  const envMap = new Map(data.environments.map(x => [x.id,x]));
+  const paintEnvironment = (ctx, env, w, h, opacity, tone, lightSeconds = 0) => {
+    const base = images.get(env?.path);
+    const layer = images.get(envMap.get(env?.overlay)?.path);
+    if (base) ctx.drawImage(base, 0, 0, w, h);
+    if (tone && (tone.top[3] || tone.bottom[3])) {
+      const gradient = ctx.createLinearGradient(0,0,0,h);
+      gradient.addColorStop(0,rgba(tone.top));
+      gradient.addColorStop(1,rgba(tone.bottom));
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0,0,w,h);
+    }
+    if (layer && opacity) {
+      ctx.save();
+      if (env.id === 'surface-margin') {
+        ctx.beginPath();
+        ctx.rect(0, Math.ceil(h * (env.waterline ?? .26)), w, h);
+        ctx.clip();
+      }
+      ctx.globalAlpha = opacity;
+      if (env.overlay === 'daylight-mask') {
+        const pad = Math.round(w/40);
+        const drift = Math.round(pad*Math.sin(lightSeconds*Math.PI*2/12));
+        ctx.drawImage(layer, drift-pad, 0, w+2*pad, h);
+      } else {
+        ctx.drawImage(layer, 0, 0, w, h);
+      }
+      ctx.restore();
+    }
+  };
+  const sheetMode = params.get('sheet');
+  if (sheetMode) {
+    el('layout').hidden = true;
+    el('sheet').hidden = false;
+    const canvasCard = (name, label, width, height, paint, cls = '') => {
+      const card = document.createElement('article');
+      card.className = cls;
+      const heading = document.createElement('h2');
+      heading.textContent = name;
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      paint(context(canvas));
+      card.append(heading, canvas);
+      if (label) {
+        const text = document.createElement('div');
+        text.className = 'small';
+        text.textContent = label;
+        card.append(text);
+      }
+      return card;
+    };
+    if (sheetMode === 'environments') {
+      function environmentRow(name, cards) {
+        const row = document.createElement('section');
+        row.className = 'env-row';
+        const title = document.createElement('h2');
+        title.textContent = name;
+        const group = document.createElement('div');
+        group.className = 'env-cards';
+        group.append(...cards);
+        row.append(title,group);
+        el('sheet').append(row);
+      }
+      const requested = (params.get('envs') || '').split(',').filter(Boolean);
+      for (const env of envs.filter(env=>!requested.length || requested.includes(env.id))) {
+        const cards = [canvasCard('底图', '', 120, 160, ctx=>paintEnvironment(ctx, env, 120, 160, 0), 'env')];
+        if (env.overlay === 'observation-mask') {
+          cards.push(canvasCard('观察补光', '', 120, 160, ctx=>paintEnvironment(ctx, env, 120, 160, helpers.opacity(env.overlay,6)), 'env'));
+        } else {
+          for (const tone of [periods.day,periods.dawn,periods.dusk,periods.night]) {
+            cards.push(canvasCard(tone.label, '', 120, 160, ctx=>paintEnvironment(ctx, env, 120, 160, helpers.opacity(env.overlay,3)*tone.daylight,tone,3), 'env'));
+          }
+        }
+        environmentRow(env.name,cards);
+      }
+      const example = envMap.get('surface-margin');
+      environmentRow('浅水光晕循环',[0,3,6,9,12].map(t=>
+        canvasCard(t+' 秒', t===3?'最亮':t===9?'最弱':'', 120, 160, ctx=>
+          paintEnvironment(ctx,example,120,160,helpers.opacity(example.overlay,t),periods.day,t), 'env')));
+      environmentRow('独立光层',data.environments.filter(x=>x.type==='light').map(light=>
+        canvasCard(light.name, '', 120, 160, ctx=>ctx.drawImage(images.get(light.path),0,0), 'env')));
+    } else {
+      const subset = (params.get('ids') || '').split(',').map(Number).filter(Boolean);
+      const offset = Number(params.get('frame') || 0) % 6;
+      const live = sheetMode === 'live';
+      const active = [];
+      const animals = subset.length ? data.animals.filter(x=>subset.includes(x.id))
+        : live && clock.distance === 'far' ? data.animals.filter(isDeepAnimal) : data.animals;
+      for (const animal of animals) {
+        const [w,h] = animal.cell;
+        const all = sheetMode === 'frames';
+        const variant = variantFor(animal, clock.distance === 'far' && isDeepAnimal(animal));
+        const group = document.createElement('div');
+        if (all) group.className = 'whole';
+        const indexes = all ? [0,1,2,3,4,5] : [offset];
+        for (const i of indexes) {
+          const card = canvasCard(animal.id+' '+animal.name+(all?' · '+(i+1):''), all ? '' : animal.tier+' · '+animal.scale+'×', 240, 140, ctx=>{
+            const scale = all ? Math.min(3, Math.floor(230/w), Math.floor(130/h)) : animal.scale;
+            drawVariant(ctx,images,animal,i,Math.round((240-w*scale)/2),Math.round((140-h*scale)/2),scale,variant);
+          });
+          card.dataset.spriteVariant = variant;
+          if(all)group.append(card);
+          else {
+            el('sheet').append(card);
+            if (live) active.push({ animal, variant, ctx: context(card.querySelector('canvas')), frames: [], wraps: 0 });
+          }
+        }
+        if(all)el('sheet').append(group);
+      }
+      if (live) {
+        const origin = performance.now();
+        const playAll = now => {
+          const elapsed = now-origin;
+          let passed = 0;
+          for (const state of active) {
+            const {animal,ctx,variant} = state;
+            const current = helpers.frameAt(elapsed,animal.durations_ms);
+            const last = state.frames.at(-1);
+            if (last !== current) {
+              if (current === 0 && last === 5) state.wraps++;
+              state.frames.push(current);
+              if (state.frames.length > 36) state.frames.shift();
+              ctx.clearRect(0,0,240,140);
+              const [w,h]=animal.cell;
+              drawVariant(ctx,images,animal,current,
+                Math.round((240-w*animal.scale)/2),Math.round((140-h*animal.scale)/2),animal.scale,variant);
+            }
+            if (state.wraps >= 3) passed++;
+          }
+          document.body.dataset.loopVerified = String(passed);
+          requestAnimationFrame(playAll);
+        };
+        requestAnimationFrame(playAll);
+      }
+    }
+    document.body.dataset.ready = '1';
+    return;
+  }
+  if (!data.animals.length) return;
+  const ctx = context(el('screen'));
+  for(const env of envs)el('environment').add(new Option(env.name,env.id));
+  let selected = data.animals.find(x=>x.id===Number(params.get('id')||8)) || data.animals[0];
+  let tone = periodAt(gameMinute());
+  let arrivalTimeout;
+  let manualMinute = Math.floor(gameMinute());
+  const selectedMinute = () => {
+    const mode = el('daylight').value;
+    return mode === 'manual' ? manualMinute : periods[mode]?.minute ?? gameMinute();
+  };
+  function syncTimeControls(minute) {
+    const whole = Math.floor(minute);
+    const text = timeText(whole);
+    const slider = el('gameTimeRange');
+    if (slider.valueAsNumber !== whole) slider.valueAsNumber = whole;
+    if (slider.getAttribute('aria-valuetext') !== text) slider.setAttribute('aria-valuetext',text);
+    const input = el('gameTimeInput');
+    if (document.activeElement !== input && input.value !== text) input.value = text;
+  }
+  function useManualTime(minute) {
+    manualMinute = minute;
+    el('daylight').value = 'manual';
+    syncTimeControls(minute);
+    showArrival();
+  }
+  el('gameTimeRange').addEventListener('input',event=>{
+    const minute = event.currentTarget.valueAsNumber;
+    el('gameTimeInput').value = timeText(minute);
+    useManualTime(minute);
+  });
+  el('gameTimeInput').addEventListener('change',event=>{
+    const minutes = event.currentTarget.valueAsNumber/60000;
+    if (Number.isFinite(minutes)) useManualTime(minutes);
+  });
+  function showArrival() {
+    const env = envMap.get(el('environment').value);
+    const minute = selectedMinute();
+    el('arrivalEnv').textContent = env.name;
+    el('arrivalTime').textContent = '游戏时间 '+timeText(minute)+' · '+labelAt(minute);
+    el('arrival').classList.add('visible');
+    clearTimeout(arrivalTimeout);
+    arrivalTimeout = setTimeout(()=>el('arrival').classList.remove('visible'),3400);
+  }
+  const deepEnvironment = () => envMap.get(el('environment').value)?.overlay === 'observation-mask';
+  const displayDistance = () => deepEnvironment() ? clock.distance : 'near';
+  function updateDistance() {
+    const deep = deepEnvironment();
+    const far = displayDistance() === 'far';
+    el('near').setAttribute('aria-pressed',String(!far));
+    el('far').setAttribute('aria-pressed',String(far));
+    el('far').disabled = !deep;
+    el('distanceHint').hidden = deep;
+    const variant = variantFor(selected,far);
+    el('phases').replaceChildren(...Array.from({length:6},(_,i)=>{
+      const button=document.createElement('button');
+      button.setAttribute('aria-label','查看第 '+(i+1)+' 帧');
+      const canvas=document.createElement('canvas');
+      [canvas.width,canvas.height]=selected.cell;
+      drawVariant(context(canvas),images,selected,i,0,0,1,variant);
+      button.append(canvas);
+      button.onclick=()=>seek(i);
+      return button;
+    }));
+  }
+  el('environment').addEventListener('change',()=>{
+    updateDistance();
+    showArrival();
+  });
+  for (const distance of ['near','far']) {
+    el(distance).onclick=()=>{
+      clock.distance=distance;
+      updateDistance();
+    };
+  }
+  el('daylight').addEventListener('change',()=>{
+    syncTimeControls(selectedMinute());
+    showArrival();
+  });
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)showArrival();});
+  window.addEventListener('pageshow',event=>{if(event.persisted)showArrival();});
+  const select = (entry) => {
+    selected = entry;
+    clock.animal = 0;
+    el('name').textContent = entry.name;
+    el('latin').textContent = entry.scientific_name || '';
+    el('latin').hidden = !entry.scientific_name;
+    el('description').textContent = entry.description;
+    const boxes = (entry.output_boxes || []).filter(Boolean);
+    const maxW = Math.max(...(boxes.length ? boxes.map(x=>x.w) : [entry.cell[0]])) * entry.scale;
+    const realSize = entry.size_m ?? entry.reference_size_m;
+    const sizeLabel = entry.size_display ?? (Number.isFinite(realSize)
+      ? realSize+' 米'+(entry.size_metric_zh?' · '+entry.size_metric_zh:'') : '');
+    const fields = sizeLabel ? [sizeLabel] : [];
+    fields.push(entry.tier+' / '+entry.scale+'×', '最大宽 '+maxW+' 像素');
+    el('fields').replaceChildren(...fields.map(t=>{
+      const span=document.createElement('span');span.textContent=t;return span;
+    }));
+    el('issue').textContent = entry.visual_review || (entry.checks?.crop_risk ? '原图触及分格边缘，轮廓需复核。' : '');
+    const defaultEnv = sceneEnvironments[entry.scene] ?? entry.environment;
+    if(envs.some(env=>env.id===defaultEnv))el('environment').value=defaultEnv;
+    updateDistance();
+    showArrival();
+    for(const button of el('list').children)button.setAttribute('aria-current', String(Number(button.dataset.id)===entry.id));
+    el('sources').replaceChildren(...(entry.source_urls || []).slice(0,4).map((href,i)=>{
+      const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noreferrer';a.textContent='资料 '+(i+1)+'　';return a;
+    }));
+  };
+  function setRunning(value) {
+    clock.running=value;
+    el('play').textContent=value?'暂停':'播放';
+  }
+  function seek(index) {
+    setRunning(false);
+    clock.animal=selected.durations_ms.slice(0,index).reduce((sum,n)=>sum+n,0);
+  }
+  for (const entry of data.animals) {
+    const button=document.createElement('button');
+    button.dataset.id=entry.id;
+    button.dataset.search = [entry.id,String(entry.id).padStart(2,'0'),entry.name,entry.scientific_name].filter(Boolean).join(' ').toLowerCase();
+    const n=document.createElement('span');
+    n.textContent=String(entry.id).padStart(2,'0');
+    button.append(n,entry.name);
+    button.onclick=()=>select(entry);
+    el('list').append(button);
+  }
+  el('search').oninput=()=>{
+    const words=el('search').value.toLowerCase().trim().split(/\s+/);
+    let found=false;
+    for (const button of el('list').children) {
+      button.hidden=!words.every(word=>button.dataset.search.includes(word));
+      found ||= !button.hidden;
+    }
+    el('emptyList').hidden=found;
+  };
+  select(selected);
+  if (envs.some(env=>env.id===params.get('env'))) {
+    el('environment').value=params.get('env');
+    updateDistance();
+    showArrival();
+  }
+  el('play').onclick=()=>setRunning(!clock.running);
+  el('next').onclick=()=>seek((helpers.frameAt(clock.animal,selected.durations_ms)+1)%6);
+  el('restart').onclick=()=>{clock.animal=0;setRunning(true)};
+  el('toggleLight').onclick=()=>{clock.lit=!clock.lit;el('toggleLight').textContent=clock.lit?'关闭光效':'开启光效'};
+  el('resetLight').onclick=()=>{clock.light=0;delete el('lightTime').dataset.manual};
+  el('lightTime').oninput=()=>{
+    el('lightTime').dataset.manual='1';
+    clock.light=Number(el('lightTime').value);
+  };
+  let last = performance.now();
+  function render(now) {
+    const delta=Math.min(100,now-last);
+    last=now;
+    if(clock.running)clock.animal+=delta;
+    if(!el('lightTime').dataset.manual)clock.light+=delta/1000;
+    const env=envMap.get(el('environment').value);
+    const t=clock.light;
+    ctx.fillStyle='#203747';ctx.fillRect(0,0,240,320);
+    const deep = env.overlay === 'observation-mask';
+    const minute = selectedMinute();
+    syncTimeControls(minute);
+    const target = periodAt(minute);
+    tone = blendPeriod(tone,target,Math.min(1,delta/160));
+    const alpha = clock.lit ? helpers.opacity(env.overlay,t) * (deep ? 1 : tone.daylight) : 0;
+    paintEnvironment(ctx,env,240,320,alpha,deep ? null : tone,t);
+    const frame=helpers.frameAt(clock.animal,selected.durations_ms);
+    const [w,h]=selected.cell.map(n=>n*selected.scale);
+    const boxes = (selected.output_boxes || []).filter(Boolean);
+    const contentTop = boxes.length ? Math.min(...boxes.map(b=>b.y)) * selected.scale : 0;
+    const contentBottom = boxes.length ? Math.max(...boxes.map(b=>b.y+b.h)) * selected.scale : h;
+    let top = Math.round((320-h)/2);
+    if (selected.bottom) top = 278-contentBottom;
+    if (env.id === 'surface-margin' && surfaceAnchors.has(selected.id)) {
+      const waterline = 320*(env.waterline ?? .26);
+      const anchorY = contentTop + (contentBottom-contentTop)*surfaceAnchors.get(selected.id);
+      top = Math.round(waterline-anchorY);
+    }
+    const distance = displayDistance();
+    const variant = variantFor(selected,distance === 'far');
+    drawVariant(ctx,images,selected,frame,Math.round((240-w)/2),top,selected.scale,variant,deep?1:tone.animal);
+    if(!el('lightTime').dataset.manual)el('lightTime').value=t%24;
+    el('lightValue').textContent=alpha.toFixed(3);
+    el('frameRead').textContent=(frame+1)+' / 6';
+    document.body.dataset.frame=String(frame);
+    document.body.dataset.light=alpha.toFixed(4);
+    document.body.dataset.period=deep?'fixed':labelAt(minute);
+    document.body.dataset.environment=env.id;
+    document.body.dataset.distance=distance;
+    document.body.dataset.spriteVariant=variant;
+    requestAnimationFrame(render);
+  }
+  document.body.dataset.ready='1';
+  requestAnimationFrame(render);
+}
+start().catch(error=>{
+  el('count').textContent='资源加载失败';
+  document.body.dataset.error=String(error);
+  console.error(error);
+});
+</script>
+</body>
+</html>
