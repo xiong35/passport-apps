@@ -57,6 +57,14 @@ static void test_camera(void) {
     assert(close.x<half.x && half.x<far.x && far.zoom<half.zoom && half.zoom<close.zoom);
     assert(reef_camera_blend(far,close,0).zoom==far.zoom);
     assert(reef_camera_blend(far,close,1024).zoom==close.zoom);
+    for(int zoom=REEF_FAR;zoom<=512;zoom++) {
+        reef_camera_t left=reef_camera_fit((reef_camera_t){0,REEF_CENTER_Y,zoom});
+        reef_camera_t right=reef_camera_fit((reef_camera_t){REEF_W,REEF_CENTER_Y,zoom});
+        for(unsigned depth=63;depth<=256;depth+=193) {
+            assert(reef_project(left,(reef_position_t){-5,150,false},depth).x<0);
+            assert(reef_project(right,(reef_position_t){REEF_W+5,150,false},depth).x>REEF_W);
+        }
+    }
 }
 
 int main(void) {

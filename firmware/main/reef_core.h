@@ -71,4 +71,5 @@ reef_position_t reef_swim_position(reef_swim_t swim, unsigned progress, int heig
 reef_member_t reef_group_member(unsigned species, unsigned member, uint32_t seed, unsigned age_ms);
 int reef_near_zoom(int width, int height);
 reef_camera_t reef_camera_blend(reef_camera_t from, reef_camera_t to, unsigned progress);
+reef_camera_t reef_camera_fit(reef_camera_t camera);
 reef_position_t reef_project(reef_camera_t camera, reef_position_t position, unsigned depth);

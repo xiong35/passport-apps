@@ -319,6 +319,16 @@ reef_camera_t reef_camera_blend(reef_camera_t from,reef_camera_t to,unsigned pro
                            from.zoom+(to.zoom-from.zoom)*n/1024};
 }
 
+reef_camera_t reef_camera_fit(reef_camera_t camera) {
+    /* The near view stays inside the far view's sides. A visitor already
+       outside those edges must stay outside during a pan or zoom. */
+    if(camera.zoom<REEF_FAR) camera.zoom=REEF_FAR;
+    int half_width=(REEF_CENTER_X*REEF_FAR+camera.zoom-1)/camera.zoom;
+    if(camera.x<half_width) camera.x=half_width;
+    if(camera.x>REEF_W-half_width) camera.x=REEF_W-half_width;
+    return camera;
+}
+
 reef_position_t reef_project(reef_camera_t camera,reef_position_t position,unsigned depth) {
     int zoom=REEF_FAR+(camera.zoom-REEF_FAR)*(int)depth/256;
     int x=REEF_CENTER_X+(camera.x-REEF_CENTER_X)*(int)depth/256;
