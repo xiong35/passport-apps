@@ -45,6 +45,26 @@ static void test_swimming(void) {
     assert(member.size==later.size && (member.dx!=later.dx || member.dy!=later.dy));
 }
 
+static void test_edge_timing(void) {
+    /* Leave time for the observation loop to sample each boundary. */
+    assert(REEF_MAX_QUIET_MS+2*REEF_MAX_EDGE_MS<REEF_MAX_EMPTY_MS);
+    for(unsigned id=0;id<REEF_SPECIES;id++) {
+        for(unsigned seed=0;seed<100;seed++) {
+            unsigned width=264+seed*5;
+            reef_swim_t swim=reef_swim(id,(seed<<31)|(seed*UINT32_C(1987)),width);
+            unsigned regular_ms=swim.travel*1000u/swim.speed;
+            reef_travel_t route=reef_travel(swim,regular_ms);
+            assert(route.entry_ms<=REEF_MAX_EDGE_MS && route.total_ms-route.exit_ms<=REEF_MAX_EDGE_MS);
+            assert(route.exit_ms-route.entry_ms==regular_ms*(route.exit_progress-route.entry_progress)/1024);
+            assert(reef_travel_progress(route,0)==0 && reef_travel_progress(route,route.total_ms)==1024);
+            reef_position_t entry=reef_swim_position(swim,reef_travel_progress(route,route.entry_ms),150);
+            reef_position_t exit=reef_swim_position(swim,reef_travel_progress(route,route.exit_ms),150);
+            assert((swim.leftward?REEF_W-entry.x:entry.x)>=REEF_EDGE_INSET);
+            assert((swim.leftward?REEF_W-exit.x:exit.x)>=REEF_W-REEF_EDGE_INSET);
+        }
+    }
+}
+
 static void test_camera(void) {
     reef_camera_t far={REEF_CENTER_X,REEF_CENTER_Y,REEF_FAR};
     reef_position_t fish={70,130,false}, neighbor={110,150,false};
@@ -144,16 +164,16 @@ static void test_encounter_plan(void) {
     }
     assert(totals[1]==22500 && totals[2]==1875 && totals[3]==425);
     assert(totals[4]==125 && totals[5]==75 && lone_shadows==4500);
-    enum { DRAWS=5*18001 };
+    enum { DRAWS=5*(REEF_MAX_QUIET_MS-4000+1) };
     uint32_t sum=0;
     unsigned immediate=0;
     for(unsigned r=0;r<DRAWS;r++) {
         unsigned quiet=reef_quiet_ms(r);
-        assert(quiet==0 || (quiet>=4000 && quiet<=22000));
+        assert(quiet==0 || (quiet>=4000 && quiet<=REEF_MAX_QUIET_MS));
         immediate+=quiet==0;
         sum+=quiet;
     }
-    assert(immediate==18001 && sum/DRAWS==10400);
+    assert(immediate==DRAWS/5 && sum/DRAWS==4800);
 }
 
 static void test_manual_habitat(void) {
@@ -280,6 +300,7 @@ static void test_deep_reveal(void) {
 int main(void) {
     test_expanded_save();
     test_swimming();
+    test_edge_timing();
     test_camera();
     test_deep_reveal();
     test_encounter_weights();

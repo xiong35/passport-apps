@@ -142,7 +142,7 @@ reef_encounter_plan_t reef_plan_encounters(uint32_t random) {
 }
 
 unsigned reef_quiet_ms(uint32_t random) {
-    return random%5==0?0:4000+(random/5)%18001;
+    return random%5==0?0:4000+(random/5)%(REEF_MAX_QUIET_MS-4000+1);
 }
 
 /* Relative encounter weights, in catalogue order. Common fish stay common
@@ -464,6 +464,38 @@ reef_position_t reef_swim_position(reef_swim_t swim,unsigned progress,int height
     if(swim.leftward) x=REEF_W-x;
     int y=height+swim.sway*wave(t*swim.waves)/1024;
     return (reef_position_t){x,y,leftward};
+}
+
+static unsigned progress_at_x(reef_swim_t swim,int x) {
+    unsigned lo=0, hi=1024;
+    swim.leftward=false;
+    while(lo<hi) {
+        unsigned mid=(lo+hi)/2;
+        if(reef_swim_position(swim,mid,0).x<x) lo=mid+1;
+        else hi=mid;
+    }
+    return lo;
+}
+
+reef_travel_t reef_travel(reef_swim_t swim,unsigned natural_ms) {
+    unsigned entry=progress_at_x(swim,REEF_EDGE_INSET);
+    unsigned exit=progress_at_x(swim,REEF_W-REEF_EDGE_INSET);
+    unsigned approach=natural_ms*entry/1024;
+    unsigned departure=natural_ms*(1024-exit)/1024;
+    unsigned middle=natural_ms*(exit-entry)/1024;
+    if(approach>REEF_MAX_EDGE_MS) approach=REEF_MAX_EDGE_MS;
+    if(departure>REEF_MAX_EDGE_MS) departure=REEF_MAX_EDGE_MS;
+    return (reef_travel_t){approach,approach+middle,approach+middle+departure,entry,exit};
+}
+
+unsigned reef_travel_progress(reef_travel_t travel,unsigned age_ms) {
+    if(age_ms>=travel.total_ms) return 1024;
+    if(age_ms<travel.entry_ms) return age_ms*travel.entry_progress/travel.entry_ms;
+    if(age_ms<travel.exit_ms)
+        return travel.entry_progress+(age_ms-travel.entry_ms)*(travel.exit_progress-travel.entry_progress)/
+            (travel.exit_ms-travel.entry_ms);
+    return travel.exit_progress+(age_ms-travel.exit_ms)*(1024-travel.exit_progress)/
+        (travel.total_ms-travel.exit_ms);
 }
 
 /* Midpoint quantiles of N(0,1), scaled by 32. Sample each axis once per member. */

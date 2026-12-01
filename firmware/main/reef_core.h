@@ -80,6 +80,8 @@ uint16_t reef_game_minute(unsigned local_minutes);
 reef_mask_t reef_habitat_species(unsigned habitat);
 typedef struct { uint8_t foreground, shadows; } reef_encounter_plan_t;
 reef_encounter_plan_t reef_plan_encounters(uint32_t random);
+enum { REEF_MAX_EMPTY_MS = 15000, REEF_MAX_QUIET_MS = 8000, REEF_MAX_EDGE_MS = 3000,
+       REEF_EDGE_INSET = 8 };
 unsigned reef_quiet_ms(uint32_t random);
 uint8_t reef_draw_species(reef_rotation_t *rotation, reef_mask_t pool, reef_mask_t eligible,
                           reef_mask_t discovered, reef_mask_t large, unsigned minute, uint32_t random);
@@ -103,6 +105,11 @@ typedef struct {
 } reef_swim_t;
 
 typedef struct {
+    uint32_t entry_ms, exit_ms, total_ms;
+    uint16_t entry_progress, exit_progress;
+} reef_travel_t;
+
+typedef struct {
     int x, y;
     bool leftward;
 } reef_position_t;
@@ -121,6 +128,8 @@ reef_group_t reef_group_mode(unsigned species);
 unsigned reef_group_count(unsigned species, unsigned minute, uint32_t random);
 reef_swim_t reef_swim(unsigned species, uint32_t seed, unsigned travel);
 reef_position_t reef_swim_position(reef_swim_t swim, unsigned progress, int height);
+reef_travel_t reef_travel(reef_swim_t swim, unsigned natural_ms);
+unsigned reef_travel_progress(reef_travel_t travel, unsigned age_ms);
 reef_member_t reef_group_member(unsigned species, unsigned member, uint32_t seed, unsigned age_ms);
 int reef_near_zoom(int width, int height);
 reef_camera_t reef_camera_blend(reef_camera_t from, reef_camera_t to, unsigned progress);

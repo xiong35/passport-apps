@@ -23,18 +23,20 @@ enum { VIEW_WIDTH=REEF_W, VIEW_HEIGHT=320, NO_CLOCK=1440, GRID_COUNT=REEF_GRID_C
        SHADOW_BUBBLE_LIFE_MS=16400, SHADOW_BUBBLE_STAGGER_MS=520 };
 typedef struct {
     uint8_t species, count;
-    uint32_t seed, stay_ms;
+    uint32_t seed;
     int64_t born_ms, next_bubble;
     int height;
     reef_swim_t swim;
+    reef_travel_t travel;
 } visitor_t;
 typedef struct {
     uint8_t species, count;
     uint32_t seed;
     int64_t born_ms;
-    unsigned stay_ms, size;
+    unsigned size;
     int height;
     reef_swim_t swim;
+    reef_travel_t travel;
 } silhouette_t;
 typedef struct {
     int64_t born_ms;
@@ -258,7 +260,8 @@ static void spawn(unsigned slot,unsigned id,unsigned room) {
     if(s.order_count) s.order_until=0;
     s.reveal[slot]=0;
     s.visitors[slot]=(visitor_t){
-        .species=id,.count=count,.seed=seed,.stay_ms=stay,.born_ms=s.live_ms,.height=y,.swim=swim,
+        .species=id,.count=count,.seed=seed,.born_ms=s.live_ms,.height=y,.swim=swim,
+        .travel=reef_travel(swim,stay),
         .next_bubble=s.live_ms+3000+seed%7501,
     };
 }
@@ -279,7 +282,10 @@ static void spawn_silhouette(unsigned slot,unsigned id,unsigned minute) {
     int top=s.window.saved.habitat==REEF_OPEN_SEA?114:72;
     int height=a->bottom?246:top+(int)(seed%96);
     if(surface_anchor(id)>=0) height=92;
-    s.silhouettes[slot]=(silhouette_t){id,count,seed,s.live_ms,stay,size,height,swim};
+    s.silhouettes[slot]=(silhouette_t){
+        .species=id,.count=count,.seed=seed,.born_ms=s.live_ms,.size=size,.height=height,
+        .swim=swim,.travel=reef_travel(swim,stay),
+    };
 }
 
 static reef_mask_t visitor_pool(void) {
@@ -311,7 +317,7 @@ static void reset_visitors(void) {
     }
     for(unsigned i=0;i<REEF_SHADOW_SLOTS;i++) s.silhouettes[i].species=REEF_NONE;
     s.arrivals=(reef_encounter_plan_t){0};
-    s.next_arrival=s.live_ms+3000+esp_random()%7001;
+    s.next_arrival=s.live_ms+3000+esp_random()%(REEF_MAX_QUIET_MS-3000+1);
 }
 
 static bool update_encounters(bool draining) {
@@ -320,7 +326,7 @@ static bool update_encounters(bool draining) {
     unsigned front_slot=REEF_SLOTS, shadow_slot=REEF_SHADOW_SLOTS, used=0;
     for(unsigned i=0;i<REEF_SLOTS;i++) {
         visitor_t *v=&s.visitors[i];
-        if(v->species!=REEF_NONE && s.live_ms-v->born_ms>=v->stay_ms) v->species=REEF_NONE;
+        if(v->species!=REEF_NONE && s.live_ms-v->born_ms>=v->travel.total_ms) v->species=REEF_NONE;
         if(v->species==REEF_NONE) {
             if(front_slot==REEF_SLOTS) front_slot=i;
         } else {
@@ -332,7 +338,7 @@ static bool update_encounters(bool draining) {
     bool active=used!=0;
     for(unsigned i=0;i<REEF_SHADOW_SLOTS;i++) {
         silhouette_t *v=&s.silhouettes[i];
-        if(v->species!=REEF_NONE && s.live_ms-v->born_ms>=v->stay_ms) v->species=REEF_NONE;
+        if(v->species!=REEF_NONE && s.live_ms-v->born_ms>=v->travel.total_ms) v->species=REEF_NONE;
         if(v->species==REEF_NONE) {
             if(shadow_slot==REEF_SHADOW_SLOTS) shadow_slot=i;
         } else {
@@ -391,7 +397,7 @@ static unsigned current_frame(const reef_species_asset_t *a,unsigned step) {
 
 static reef_position_t location(unsigned slot) {
     const visitor_t *v=&s.visitors[slot];
-    unsigned progress=(unsigned)((s.live_ms-v->born_ms)*1024/v->stay_ms);
+    unsigned progress=reef_travel_progress(v->travel,(unsigned)(s.live_ms-v->born_ms));
     return reef_swim_position(v->swim,progress,v->height);
 }
 
@@ -950,7 +956,7 @@ static void paint_silhouettes(void) {
         unsigned count=v->species==REEF_NONE?0:v->count;
         if(count) {
             unsigned age=(unsigned)(s.live_ms-v->born_ms);
-            reef_position_t center=reef_swim_position(v->swim,age*1024/v->stay_ms,v->height);
+            reef_position_t center=reef_swim_position(v->swim,reef_travel_progress(v->travel,age),v->height);
             const lv_image_dsc_t *mask=reef_species[v->species].silhouette;
             mask+=faces_opposite(v->species,center.leftward);
             unsigned scale=v->size*(REEF_FAR+(s.camera.zoom-REEF_FAR)/4)/256;
@@ -1013,7 +1019,7 @@ static unsigned paint_encounter(unsigned slot,unsigned sprite,int64_t now_ms) {
     const reef_species_asset_t *a=&reef_species[v->species];
     unsigned cycle=frame_cycle(a);
     unsigned age=(unsigned)(s.live_ms-v->born_ms);
-    unsigned progress=age*1024/v->stay_ms;
+    unsigned progress=reef_travel_progress(v->travel,age);
     reef_position_t center=location(slot);
     reef_group_t mode=reef_group_mode(v->species);
     if(s.live_ms>=v->next_bubble && reef_species_bubbles(v->species)) {
@@ -1077,7 +1083,7 @@ static void paint_marker(int64_t now_ms) {
         reef_position_t point=reef_project(s.camera,location(slot),256);
         unsigned age=(unsigned)(s.live_ms-v->born_ms);
         unsigned width=reef_species[v->species].frames[0].header.w*reef_species[v->species].scale;
-        bool early=age<(v->swim.travel-REEF_W+36u)*500u/v->swim.speed+3200;
+        bool early=age<v->travel.entry_ms+3200;
         shown=(selected||early) && point.x>=10 && point.x<=VIEW_WIDTH-10 &&
               point.y>=REEF_WATER_TOP && point.y<REEF_WATER_BOTTOM;
         if(shown) {
@@ -1150,7 +1156,7 @@ void reef_app_tick(int64_t now_ms) {
     if(s.page==REEF_VIEW) {
         if(s.focus!=REEF_NONE) {
             const visitor_t *v=&s.visitors[s.focus];
-            bool gone=v->species==REEF_NONE || s.live_ms-v->born_ms>=v->stay_ms;
+            bool gone=v->species==REEF_NONE || s.live_ms-v->born_ms>=v->travel.total_ms;
             if(!gone) {
                 const reef_species_asset_t *a=&reef_species[v->species];
                 int x=location(s.focus).x;
