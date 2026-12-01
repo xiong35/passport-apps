@@ -97,7 +97,7 @@ static bool launcher(void) {
     launcher_index = label(page, 14, 11, "PASSPORT // 01", 0x7fa4b2, true);
     launcher_battery=passport_battery_label(page,174,11,0x8ab0bc,battery);
     launcher_battery_shown=battery;
-    lv_obj_t *clock_label=label(page,126,11,"READY",0x5c7f8e,true);
+    lv_obj_t *clock_label=label(page,126,11,"",0x5c7f8e,true);
     lv_obj_set_width(clock_label,48);
     lv_obj_set_style_text_align(clock_label,LV_TEXT_ALIGN_RIGHT,0);
     time_t now = time(NULL);

@@ -43,7 +43,6 @@ static _Atomic page_t s_page;
 static char s_home_notice[160];
 static int s_selected;
 static int s_battery;
-static const char *HOME_HINT = "长按说话 " CHAT_RECORD_LIMIT_TEXT "   短按确定互动   长下键历史";
 static const char *const ARK_SETUP_HINT="先在设备设置里连好方舟，我们就能聊了。";
 
 static void memory_log(const char *phase) {
@@ -75,9 +74,9 @@ static void show_home(void) {
     s_page=HOME;
     s_mood.base=s_current.expression;
     chat_mood_touch(&s_mood,esp_timer_get_time(),false);
-    if(*s_home_notice) chat_ui_message(s_home_notice,s_mood.base,s_current.pose,HOME_HINT);
+    if(*s_home_notice) chat_ui_message(s_home_notice,s_mood.base,s_current.pose,NULL);
     else if(*s_current.text) chat_ui_result(&s_current,false);
-    else chat_ui_message("按住确定，就可以和我说话。",CHAT_NEUTRAL,s_current.pose,HOME_HINT);
+    else chat_ui_message("按住确定，就可以和我说话。",CHAT_NEUTRAL,s_current.pose,NULL);
 }
 
 static void show_home_notice(const char *notice) {
@@ -159,7 +158,7 @@ static void ask(void) {
 done:
     passport_net_stop();
     if(saved) show_home_notice(NULL);
-    else if(answer && *answer) chat_ui_show("这次没存下来",error,answer,HOME_HINT);
+    else if(answer && *answer) chat_ui_show("这次没存下来",error,answer,NULL);
     else show_home_notice(*error?error:"刚才没接上，再问一次就好。");
     /* No automatic paid retry. Remove local recording even after network errors. */
     if (wipe_audio() != ESP_OK) { s_audio_ok = false; chat_ui_status("临时录音没清理完，重启后再试试。"); }

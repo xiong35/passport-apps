@@ -18,6 +18,7 @@ static lv_obj_t *s_dot, *s_title, *s_battery, *s_panel, *s_body, *s_hint, *s_ava
 static lv_obj_t *s_tail_outer, *s_tail_inner, *s_mood_pill, *s_mood_label, *s_waves[WAVE_BARS];
 static lv_obj_t *s_menu_cards[MENU_ITEMS], *s_menu_titles[MENU_ITEMS], *s_menu_subs[MENU_ITEMS];
 static lv_obj_t *s_hist_head, *s_hist_dots[CHAT_HISTORY_LIMIT];
+static passport_keybar_t s_home_actions;
 static uint8_t s_face = 255, s_pose = 255;
 static chat_view_t s_view;
 
@@ -47,6 +48,12 @@ static lv_obj_t *box(lv_obj_t *parent, int x, int y, int w, int h, uint32_t colo
 static void visible(lv_obj_t *o, bool on) {
     if (on) lv_obj_remove_flag(o, LV_OBJ_FLAG_HIDDEN);
     else lv_obj_add_flag(o, LV_OBJ_FLAG_HIDDEN);
+}
+
+static void show_footer(const char *hint) {
+    visible(s_home_actions.row,hint==NULL);
+    visible(s_hint,hint!=NULL);
+    if(hint) lv_label_set_text(s_hint,hint);
 }
 
 static const char *mood_text(uint8_t expression) {
@@ -194,6 +201,12 @@ bool chat_ui_init(void) {
     }
 
     s_hint = passport_keybar(screen, 0x332924, 0xb49d88, "我准备一下，很快就好");
+    s_home_actions = passport_keybar_create(screen, 0, 0xf0c987, 0xb49d88);
+    passport_keybar_slot(&s_home_actions, 0, "○长", "说话", 0);
+    passport_keybar_slot(&s_home_actions, 1, "○", "互动", 0);
+    passport_keybar_slot(&s_home_actions, 2, "↓长", "历史", 0);
+    passport_keybar_slot(&s_home_actions, 3, "↑长", "菜单", 0);
+    visible(s_home_actions.row,false);
     set_view(VIEW_CHAT);
     set_accent(0xf0c987);
 
@@ -247,9 +260,7 @@ void chat_ui_result(const chat_answer_t *answer, bool history) {
     lv_label_set_text(s_title, history ? "CUBEE / LOG" : "CUBEE");
     set_body(answer->text);
     avatar(answer->expression, answer->pose);
-    lv_label_set_text(s_hint, history
-        ? "↑↓ 滚动   ○ 回历史   ↑长 回问答"
-        : "○长 说话   ↓长 历史   ↑长 菜单");
+    show_footer(history ? "↑↓ 滚动   ○ 回历史   ↑长 回问答" : NULL);
     lv_obj_scroll_to_y(s_panel, 0, LV_ANIM_OFF);
     bsp_lvgl_unlock();
 }
@@ -257,12 +268,12 @@ void chat_ui_result(const chat_answer_t *answer, bool history) {
 void chat_ui_message(const char *text, uint8_t expression, uint8_t pose, const char *hint) {
     if (!bsp_lvgl_lock(1000)) return;
     set_view(VIEW_CHAT);
-    bool recording = strstr(hint, "松开") != NULL;
+    bool recording = hint && strstr(hint, "松开") != NULL;
     set_accent(recording ? 0xe65c5c : 0xf0c987);
     lv_label_set_text(s_title, recording ? "CUBEE / REC" : expression == CHAT_INSPECTING ? "CUBEE / THINK" : "CUBEE");
     set_body(text);
     avatar(recording ? CHAT_SURPRISED : expression, pose);
-    lv_label_set_text(s_hint, hint);
+    show_footer(hint);
     lv_obj_scroll_to_y(s_panel, 0, LV_ANIM_OFF);
     bsp_lvgl_unlock();
 }
@@ -285,7 +296,7 @@ void chat_ui_menu(int selected) {
         lv_obj_set_style_text_color(s_menu_titles[i], lv_color_hex(sel ? 0x1a1516 : 0xefe7da), 0);
         lv_obj_set_style_text_color(s_menu_subs[i], lv_color_hex(sel ? 0x453524 : 0xb8a391), 0);
     }
-    lv_label_set_text(s_hint, "↑↓ 切换   ○ 进入   ↑长 返回");
+    show_footer("↑↓ 切换   ○ 进入   ↑长 返回");
     bsp_lvgl_unlock();
 }
 
@@ -315,7 +326,7 @@ void chat_ui_history(int index, int count, const char *body) {
         lv_obj_set_style_bg_color(s_hist_dots[i], lv_color_hex(sel ? 0xf0c987 : 0x3e3436), 0);
         x += w + 4;
     }
-    lv_label_set_text(s_hint, "↑↓ 切换   ○ 全文   ↑长 返回");
+    show_footer("↑↓ 切换   ○ 全文   ↑长 返回");
     lv_obj_scroll_to_y(s_panel, 0, LV_ANIM_OFF);
     bsp_lvgl_unlock();
 }
@@ -336,12 +347,14 @@ void chat_ui_show(const char *title, const char *status, const char *body, const
         set_body(body);
     }
     char one_line[256];
-    size_t size = strlen(hint);
-    if (size >= sizeof(one_line)) size = sizeof(one_line) - 1;
-    memcpy(one_line, hint, size);
-    one_line[size] = 0;
-    for (size_t i = 0; i < size; i++) if (one_line[i] == '\n') one_line[i] = ' ';
-    lv_label_set_text(s_hint, one_line);
+    if (hint) {
+        size_t size = strlen(hint);
+        if (size >= sizeof(one_line)) size = sizeof(one_line) - 1;
+        memcpy(one_line, hint, size);
+        one_line[size] = 0;
+        for (size_t i = 0; i < size; i++) if (one_line[i] == '\n') one_line[i] = ' ';
+    }
+    show_footer(hint ? one_line : NULL);
     lv_obj_scroll_to_y(s_panel, 0, LV_ANIM_OFF);
     bsp_lvgl_unlock();
 }

@@ -351,8 +351,8 @@ esp_err_t passport_portal_start(char *info, size_t cap) {
         (e=httpd_register_uri_handler(s_server,&post))!=ESP_OK ||
         (e=httpd_register_uri_handler(s_server,&status))!=ESP_OK) goto failure;
     ESP_LOGI(TAG,"Setup AP ready: HTTP " IPSTR " with DHCP",IP2STR(&assigned.ip));
-    snprintf(info,cap,"热点 %s\n密码 %s\n浏览器打开\nhttp://" IPSTR
-             "\n无互联网也保持连接",ssid,password,IP2STR(&assigned.ip));
+    snprintf(info,cap,"热点 %s\n密码 %s\n浏览器打开\nhttp://" IPSTR,
+             ssid,password,IP2STR(&assigned.ip));
     return ESP_OK;
 failure:
     ESP_LOGW(TAG,"Setup start failed: %s",esp_err_to_name(e));
