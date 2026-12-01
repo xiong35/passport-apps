@@ -137,21 +137,15 @@ these debug bundles; runner-local archives disappear when the runner is removed.
 Any additional retention/upload policy needs an explicit content and access review.
 No build/archive command flashes a device.
 
-The static gate also compiles the actual BSP and demo implementations against
-small platform stubs. These fault-injection tests cover task handoff and stop
-retries, recording failures, Wi-Fi/BLE startup rollback, button allocation and
-ADC failures, LVGL initialization locking/retry, and codec open/sleep/wake
-recovery. They need only a host C compiler and Python, not ESP-IDF or downloaded
-Managed Components. They do not establish real timing, electrical behavior or
-device compatibility; the firmware gate compiles against the pinned dependencies.
+Host tests cover the BSP, Reef rules, button input, Cubee storage and audio requests. Activate ESP-IDF 5.5.3 so the tests can use its cJSON and mbedTLS sources.
 
 To run an individual pure-logic test:
 
 ```bash
 cc -std=c11 -Wall -Wextra -Werror -Imain \
-  tests/test_ui_pixel_math.c main/ui_pixel_math.c \
-  -o /tmp/test_ui_pixel_math
-/tmp/test_ui_pixel_math
+  tests/test_reef_core.c main/reef_core.c \
+  -o /tmp/test_reef_core
+/tmp/test_reef_core
 ```
 
 Use the unified validation entry point:

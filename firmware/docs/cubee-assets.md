@@ -6,7 +6,7 @@ Cubee comes from [Bible Strong Avatar Lab](https://avatars.bible-strong.app/) an
 
 ## Files and cost
 
-The [asset directory](../assets/images/cubee/) retains cubee.avatar.json, 21 SVGs, 21 96-by-96 PNGs, and cubee_assets.c. PNG previews keep the original 96-by-96 canvas. The firmware crops fully transparent borders before packing the ARGB8888 pixels, then restores the original canvas offsets when displaying a pose. No 3D engine runs on the device. LVGL composites transparency into the RGB565 display buffer without allocating a RAM copy of all 21 images.
+The [asset directory](../assets/images/cubee/) retains cubee.avatar.json, 21 SVGs, 21 96-by-96 PNGs, and cubee_assets.c. PNG previews keep the original 96-by-96 canvas. The firmware stores three cropped neutral bases and the changed eye rectangle for each other expression. LVGL layers these ARGB8888 tiles at their original offsets. No 3D engine runs on the device. LVGL composites transparency into the RGB565 display buffer without allocating a RAM copy of all 21 images.
 
 Expression order: neutral, happy, surprised, sad, confused, inspecting, sleepy. Pose order: oblique, down, up; rotation values: [-8,-28,-8], [22,12,5], [-22,18,-12]. No frontal or mirrored left/right poses. The source model is unchanged; exports sample static poses and retain seven expressions. Each new response selects a pose different from the previous one.
 

@@ -1,46 +1,14 @@
-# 深海观察窗
+# 海洋观察窗
 
-一扇随身携带的海洋观察窗：生物自然来往，玩家通过**观察、缩放、记录**发现它们。
+打开观察窗，生物从屏幕边缘游过。上键靠近当前目标，下键拉远，确定键换目标。聚焦观察后，物种会记入本机图鉴。长按确定打开 4 × 4 图鉴，长按上键进入海洋菜单。
 
-设备版包含 101 个图鉴条目和三个观察场景。
+| 想了解什么 | 阅读入口 |
+| --- | --- |
+| 哪里能遇见，什么时候换场 | [三个海域与跨海域候选](docs/environment-switching.md) |
+| 昼夜、前景概率、空场与远处剪影 | [昼夜与遭遇规则](docs/rhythm-and-encounters.md) |
+| 群游、随流漂移、贴底与亲子站位 | [群聚与运动](docs/group-behavior.md) |
+| 看全套图鉴、动画和场景 | [101 条素材库与预览](assets/library-v3.0/README.md) |
+| 制作和验收新素材 | [像素规格与提示词](docs/design-standards-v2.md) · [首批物种研究](docs/animal-catalogue-v1.md) |
+| 把素材打进固件 | [打包命令](../../firmware/README.zh_CN.md) |
 
-## 已确定的首版
-
-- 具体物种自然进入、停留、离开；候选名录扩充为 101 个条目，真实生物按其栖地和习性设计。
-- 远看和近看两档；确定键换目标，镜头平滑靠近或拉远。
-- 聚焦观察几秒后点亮图鉴，图鉴掉电保存。
-- 现实 12 小时对应游戏一天；浅水色彩随昼夜变化，物种概率差仅采用有依据的活动规律。
-- 熄屏后按经过时间更新遭遇，亮屏时持续有生物来往。远景有剪影，前景按物种生成独行、鱼群或亲子同行。
-- 不做喂养维护、成长经济、签到、负面事件或跨屏。
-
-## 本轮设计草案
-
-视觉概念方向已获认可。[29 种动物图鉴](docs/animal-catalogue-v1.md)列出具体学名、真实栖地与习性、图鉴短句、动画建议及资料来源，名录已确认，已进入图片试制；新生成图仍需分别审阅。
-
-[完整设计 v2](docs/design-v2.md)保留此前导航、观察反馈、遭遇节奏和资源预算草案。其中旧 12 类泛称候选、未经核实的昼夜权重和动物点击回应，由新版图鉴的约束取代；其余具体数值仍待确定，不代表已实现。
-
-## 文档
-
-- [视觉与素材生成规范](docs/design-standards-v2.md)
-- [试制图片与实际提示词](assets/studies-20261127/prompt-study.md)
-
-- [初版 29 种动物图鉴](docs/animal-catalogue-v1.md)
-
-- [功能与交互](docs/product-plan.md)
-- [昼夜与遭遇规则](docs/rhythm-and-encounters.md)
-- [美术与动画方案](docs/art-direction.md)
-- [验收计划](docs/acceptance.md)
-- [参考仓库与文档](docs/references.md)
-- [资产目录](assets/README.md)
-
-回到[总体方案](../../README.md)。
-
-### 设备端首版
-
-启动器可进入海洋观察窗。设备端已接入三个场景及 [101 条图鉴素材](assets/library-v3.0/README.md)，升级时自动保留发现记录。物种详情有两句关于识别、栖地或习性的介绍。按键、退出和亮屏方式见[固件说明](../../firmware/README.zh_CN.md)。环境轮换使用[正式规则](docs/environment-switching.md)。实体屏幕、按键和掉电恢复仍待真机验收。
-
-## 素材规范与试跑记录（2026-11-27）
-
-- [规范 v2.1：侧视、体量、分层光效与连续帧](docs/design-standards-v2.md)
-- [无上下文冷启动试跑报告](assets/cold-trial-v2/review.md)：规范可执行，资产未达到生产标准，动态验收未完整完成。
-- [蝠鲼侧视放大修订](assets/manta-side-v2.1/README.md)与[独立预览](assets/manta-side-v2.1/index.html)：按后续反馈另行生成，不覆盖冷启动结果。
+[用户说明书](../../docs/passport-manual.html#reef) · [运行规则源码](../../firmware/main/reef_core.c) · [渲染与交互](../../firmware/main/reef_app.c)

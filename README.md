@@ -33,7 +33,7 @@
 
 ## 快速上手
 
-- **给到手直接用**：打开 **[AI Passport 在线用户说明书](https://tos.xiong35.cn/ai-passport/README.html)**（适配手机端分页阅读），包含：
+- **给到手直接用**：打开 **[AI Passport 在线用户说明书](https://tos.xiong35.cn/ai-passport/README.html)**或[仓库内的离线单页](docs/passport-manual.html)，包含：
   - [上手指南](https://tos.xiong35.cn/ai-passport/README.html#start)：开机、充电与三键基础操作
   - [配网与校时](https://tos.xiong35.cn/ai-passport/README.html#setup)：热点网页配置 Wi-Fi 与火山方舟 API Key
   - [Cubee 随身问答](https://tos.xiong35.cn/ai-passport/README.html#cubee) / [海洋观察窗](https://tos.xiong35.cn/ai-passport/README.html#reef)：按键速查与玩法说明
@@ -43,35 +43,13 @@
 
 ---
 
-## 仓库结构与设计原则
+## 开发与维护
 
-```text
-passport-apps/
-├── firmware/          # ESP32-C3 + LVGL 9 统一固件源码、字库、像素与角色素材、宿主测试
-├── apps/
-│   ├── chat/          # Cubee 语音问答产品方案、验收文档与本地 Web 测试页
-│   └── reef/          # 海洋观察窗设计文档、美术规范与像素素材库
-├── docs/              # 总体产品方案、架构切换、路线图与决策记录
-└── assets/            # 公共资产说明
-```
-
-- **一套固件、单一运行态**：一个轻量启动器承载多个应用，每次只运行一个 App，不引入动态插件或子仓库。
-- **共享底座、独立状态**：网络、时间、显示、按键与音频能力由底座复用，各应用分别维护自身存储与界面状态。
-- **面向实体小屏设计**：针对 240×320 竖屏与三键（上 / 确定 / 下）做原生交互，不直接拼接示例固件或沿用硬件测试菜单。
-
----
-
-## 设计与开发文档
-
-| 文档 | 内容 |
+| 要做的事 | 从这里开始 |
 | --- | --- |
-| [整体产品方案](docs/product-plan.md) | 两个 App 的核心定位与体验边界 |
-| [架构与应用切换](docs/architecture.md) | 启动器、共享能力与模块划分 |
-| [仓库与资产组织](docs/repositories.md) | 目录约定与素材归档规范 |
-| [实施阶段与验收](docs/roadmap.md) | 里程碑与真机验收清单 |
-| [决策与待定事项](docs/decisions.md) | 关键技术取舍与遗留问题 |
-| [参考资料](docs/references.md) | 硬件与外部接口参考链接 |
-
----
-
-> 本仓库为个人探索项目，与 FoloToy 或火山引擎没有官方隶属关系。文档中的性能与可行性说明仅作设计目标，实际表现以真机验证为准。
+| 理解启动器、时钟与数据归属 | [系统架构](docs/architecture.md) |
+| 调试语音请求或连续对话 | [Cubee](apps/chat/README.md) · [本地音频测试页](apps/chat/web-test/README.md) |
+| 修改遇见概率、场景或图鉴 | [海洋观察窗](apps/reef/README.md) |
+| 查看或更新动画素材 | [101 条素材预览与清单](apps/reef/assets/library-v3.0/README.md) |
+| 构建、测试或打包固件 | [固件开发说明](firmware/README.zh_CN.md) |
+| 核对上游实现、授权和研究来源 | [参考资料](docs/references.md) |

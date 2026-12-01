@@ -42,4 +42,4 @@ npm test
 - [方舟上下文管理](https://docs.volcengine.com/docs/ark/context-management?lang=zh)：`previous_response_id`。
 - [API Key 配置](https://docs.volcengine.com/docs/ark/api-key?lang=zh)。
 
-本页是本地接口验证工具，尚未移植到 AI Passport。早期计划文档中的“独立语音识别”是另一条路线，此工具专门验证直接音频问答。
+网页用于单独排查麦克风、模型和连续对话。设备上的录音时限、想法与阅读历史见 [Cubee 说明](../README.md)。

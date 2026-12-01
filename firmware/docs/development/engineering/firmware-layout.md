@@ -2,24 +2,16 @@
   <a href="firmware-layout.zh_CN.md">简体中文</a> · <strong>English</strong>
 </p>
 
-# Firmware Layout
+# Firmware layout
 
-This repository is a minimal base for user-defined firmware targeting an
-ESP32-C3 with 8 MB Flash. Its default does not reserve product-specific
-identity, OTA, or unused data partitions.
+The [partition table](../../../partitions.csv) defines the layout on the 8 MB device.
 
-## Default layout
-
-The default partition table contains exactly:
-
-| Partition | Type/subtype | Offset | Size | Purpose |
-| --- | --- | ---: | ---: | --- |
-| `nvs` | data/NVS | `0x9000` | `0x6000` | ESP-IDF and application key-value storage |
-| `phy_init` | data/PHY | `0xF000` | `0x1000` | PHY initialization data |
-| `factory` | app/factory | `0x10000` | `0x7F0000` | The single application image; all remaining Flash |
-
-The default has no OTA slots. This is a starting point, not a restriction on
-user firmware.
+| Partition | Offset | Size |
+| --- | --- | --- |
+| nvs | `0x9000` | 88 KiB |
+| phy_init | `0x1f000` | 4 KiB |
+| factory | `0x20000` | 7424 KiB |
+| audio_tmp | `0x760000` | 640 KiB |
 
 ## Custom layouts
 

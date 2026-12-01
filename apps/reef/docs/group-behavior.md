@@ -1,6 +1,6 @@
-# 29 种生物的同框与群聚
+# 群聚与运动
 
-游戏先按栖地挑选一次遭遇，再按下表抽取同种个体数。百分比是**该物种已经出现后的游戏参数**，不是野外观测频率。除沙丁鱼外，未抽中多只时均为 1 只。深水单独记录稀少、领地性明显或在当前栖地以独行为主的物种，按单只设计。
+游戏先选物种，再抽同种个体数。下表列出首批 29 种的设计参数。完整名录的行为以[固件规则](../../../firmware/main/reef_core.c)及[素材清单](../assets/library-v3.0/manifest.json)为准。百分比是**该物种已经出现后的游戏参数**，不是野外观测频率。除沙丁鱼外，未抽中多只时均为 1 只。深水单独记录稀少、领地性明显或在当前栖地以独行为主的物种，按单只设计。
 
 ## 观察窗如何表现
 
@@ -52,4 +52,4 @@
 | 29 | 雀尾螳螂虾 | 单只。表现洞穴附近的个体。 |
 | 30 | 蓝指海星 | 28% 出现 2–4 只。在同一片岩面各自缓慢移动。 |
 
-每种生物的栖地、习性和资料列在[动物图鉴](animal-catalogue-v1.md)。同一水域的独立同框是画面编排。与具体行为有关的补充依据包括[公子小丑鱼现场观察](https://www.sciencedirect.com/science/article/abs/pii/S000334720400449X)、[NOAA 对巨型蝠鲼聚集的记录](https://www.fisheries.noaa.gov/species/giant-manta-ray/science)、[雌幼抹香鲸资料](https://www.fisheries.noaa.gov/species/sperm-whale)和[座头鲸母幼现场观察](https://www.fisheries.noaa.gov/feature-story/winter-sea-reveals-seasonal-habits-whales-dolphins-and-seabirds-hawaii)。
+表中物种的栖地、习性和资料列在[动物图鉴](animal-catalogue-v1.md)。同一水域的独立同框是画面编排。与具体行为有关的补充依据包括[公子小丑鱼现场观察](https://www.sciencedirect.com/science/article/abs/pii/S000334720400449X)、[NOAA 对巨型蝠鲼聚集的记录](https://www.fisheries.noaa.gov/species/giant-manta-ray/science)、[雌幼抹香鲸资料](https://www.fisheries.noaa.gov/species/sperm-whale)和[座头鲸母幼现场观察](https://www.fisheries.noaa.gov/feature-story/winter-sea-reveals-seasonal-habits-whales-dolphins-and-seabirds-hawaii)。

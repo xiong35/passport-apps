@@ -2,13 +2,13 @@
 
 # Passport Apps firmware
 
-ESP32-C3 / 8 MB / ESP-IDF 5.5.3. The launcher offers Cubee voice Q&A, the offline Reef observation window, and Device Settings. Device acceptance is pending.
+ESP32-C3 / 8 MB / ESP-IDF 5.5.3. The launcher offers Cubee voice Q&A, the offline Reef observation window, and Device Settings.
 
-The compiled entry point is `main/passport_main.c`; the original `main/main.c` and demos remain uncompiled reference/test fixtures. Reused BSP and tools come from [FoloToy/ai-passport](https://github.com/FoloToy/ai-passport/tree/c1edee11d69904eb9ff5040f368ad4980f40eeb5), under [MIT](LICENSE).
+The launcher starts in [main/passport_main.c](main/passport_main.c). The BSP and tooling derive from the [FoloToy snapshot](https://github.com/FoloToy/ai-passport/tree/c1edee11d69904eb9ff5040f368ad4980f40eeb5) under [MIT](LICENSE).
 
-Activate ESP-IDF 5.5.3, then run `./tools/validate.sh`. This retains all upstream gates and adds `tools/test-chat.sh` (host compiler with ASan/UBSan; exact SDK cJSON). Build outputs remain ignored. Do not infer device acceptance from a build.
+Activate ESP-IDF 5.5.3 and run `./tools/validate.sh` here for repository checks, BSP and app host tests, and a verified merged firmware build. Outputs are written under `build/`.
 
-See the [application specification](../apps/chat/docs/product-plan.md), [integration](../apps/chat/docs/integration.md), [acceptance plan](../apps/chat/docs/acceptance.md), [references](../apps/chat/docs/references.md), and [font provenance](docs/chat-font.md).
+[Cubee](../apps/chat/README.md) · [Reef](../apps/reef/README.md) · [ESP-IDF / BSP](docs/README.md)
 
 The partition table differs from upstream: NVS 88 KiB, PHY 4 KiB, factory at `0x20000` (7424 KiB), audio scratch at `0x760000` (640 KiB, up to 20 seconds). Only flash a verified merged image at `0x0` after authorization. It can reset stored settings/answers. For an earlier Passport layout, upgrade the application first and the partition table second, preserving the NVS and PHY sectors. Subsequent updates with the same layout can update the application only at `0x20000`.
 

@@ -45,17 +45,17 @@ flowchart LR
 
 配置页在本地 WPA2 热点上使用 HTTP；API Key 保存在设备 NVS，未启用 Flash/NVS 加密，不能视为硬件保险箱。没有把凭据编译进代码、写日志或放入仓库。
 
-具体代码：`firmware/main/chat_*.c`；验证：`firmware/tools/validate.sh`；参考见 [来源清单](references.md)。
+具体代码：`firmware/main/chat_*.c`；验证：`firmware/tools/validate.sh`；参考见 [来源清单](../../../docs/references.md)。
 
 ## Cubee 结构化回复与想法
 
-正常语音回答的系统指令要求 JSON `{ "text": "简短回答", "expression": "neutral" }`。不是依赖模型专用 JSON Schema 模式；设备验证格式、长度和表达枚举，普通纯文本兼容为平静。原来成功的 Web 实测不能证明新提示词已经在真实设备和模型上验收。
+正常语音回答的系统指令要求 JSON `{ "text": "简短回答", "expression": "neutral" }`。不是依赖模型专用 JSON Schema 模式；设备验证格式、长度和表达枚举，普通纯文本兼容为平静。
 
 启动和手动想法都使用同一个 Responses 端点和 Key，但请求 `input_text`、`store:false`、`max_output_tokens:180`，没有 `previous_response_id`。输入附加 `esp_random()` 生成的种子，并明确要求种子不重要、只增加变化，禁止在回答中提及种子。这里是提示词中的随机种子，不是假设该模型支持 API 的 `seed` 参数。
 
 每次想法请求发出前都写入 NVS，手动刷新也会推迟下一次自动尝试。重启会遵守自动冷却。v2 快照在同一 blob 中保存正常回答及其 ID、唯一想法、尝试时间、上次姿态。失败保存不推进 ID/姿态；连接失败或生成失败直接显示原因，原有的本地想法缓存继续保留。
 
-设备不运行 3D 引擎。官方 Cubee 模型在开发时导出七表情 × 三姿态的 21 张 96×96 图片，LVGL 原生 ARGB8888 像素常量约 756 KiB Flash。来源、MIT 许可和再生成命令见 [资源文档](../../../firmware/docs/cubee-assets.zh_CN.md)。
+设备不运行 3D 引擎。开发时导出七种表情、三个姿态的预览图。固件共享三张姿态底图，按表情叠加裁切后的眼部图块。来源、MIT 许可和再生成命令见 [资源文档](../../../firmware/docs/cubee-assets.zh_CN.md)。
 
 从启动器进入「设备设置 → 配网与方舟」。设备会显示热点及其实际 HTTP 地址。网页分别保存 Wi-Fi 和方舟配置，也可以同步浏览器所在设备的时间。单独修改 Wi-Fi 会保留问答的会话 ID 和阅读记录。客户端收到 DHCP 地址后，可以打开同一地址下的 `/health` 检查服务是否可达。该路径只返回 `ok`，不包含配置。出现「没有互联网」提示时需保持连接热点，并用设备显示的 `http://` 地址直接访问。
 

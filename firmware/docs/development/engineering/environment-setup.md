@@ -481,7 +481,7 @@ idf.py -p <port> monitor
 ```
 
 The ordinary `build/FoloToy-AI-Passport.bin` is application-only and belongs at
-`0x10000`; it must not be written to `0x0`. Use `idf.py flash` only for an
+`0x20000`; it must not be written to `0x0`. Use `idf.py flash` only for an
 intentional incremental development flash, not as the default delivery or
 acceptance path.
 

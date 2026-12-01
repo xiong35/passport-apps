@@ -42,14 +42,7 @@ Natural-language requirement
               └─ bsp_pins.h       Single source of truth for pins and hardware parameters
 ```
 
-维护基线硬件测试 demo、添加测试页面时，创建 `main/demo_<feature>.c` 并实现 `enter`、`exit`、`key` 接口，然后同步修改：
-
-- `main/demo.h` 中的声明；
-- `main/CMakeLists.txt` 中的源文件；
-- `main/main.c` 的 `DEMOS[]` 注册；
-- 若有新的可选外设，菜单的初始化状态与失败降级。
-
-上述注册方式仅用于基线测试 demo，不是二次开发应用必须采用的 UI 结构。
+启动器入口为 `main/passport_main.c`。界面和应用逻辑由 `main/CMakeLists.txt` 注册。
 
 只有多个应用都会使用的硬件能力才进入 `components/bsp`。BSP API 需要说明阻塞性、线程上下文、内存所有权、失败值和初始化顺序；引脚或 I2C 地址只能加入 `bsp_pins.h`。
 

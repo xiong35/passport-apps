@@ -21,7 +21,9 @@
 
 编号 102 是深海中低概率出现的海绵宝宝和派大星。两人用为本项目单独绘制的六帧像素贴图共用一个图鉴格，角色外观参考 [海绵宝宝](https://www.nick.com/info-page/xe31fl/spongebob-squarepants) 和 [派大星](https://www.nick.com/info-page/8hz5p5/patrick-star) 的官方介绍。角色归原权利方所有。
 
-## 验收
+## 首批 100 条的验收记录
+
+以下报告对应加入 102 号条目前的版本。当前资源数以本页清单为准。
 
 [技术测量](evidence/validation.json)逐张重新读取了成品 PNG。71 张新增图集累计 426 帧，每张都有六种实际画面、统一像素格、共享调色板和至少 2 像素的透明间距。32 张深海远看图集也分别检查了六帧和透明度。远景亮度按实际海底背景的左、中、右位置与补光开关测量，见[远景对比验收](evidence/contrast-report.json)和[调整前后对照](evidence/deep-far-comparison.png)。旧条目沿用原文件，保留其既有验收记录。
 

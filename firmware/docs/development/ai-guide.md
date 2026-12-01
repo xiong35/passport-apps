@@ -37,7 +37,7 @@ requirement
               └─ bsp_pins.h       pin and hardware-parameter source of truth
 ```
 
-When maintaining the baseline hardware-test demo, a new test page implements the `enter`, `exit`, and `key` interface in `main/demo_<feature>.c`, is declared in `main/demo.h`, added to `main/CMakeLists.txt`, and registered in `main.c`. Extend demo-menu initialization and failure degradation for new optional peripherals. This registration pattern is not the required UI structure for derivative applications.
+The launcher starts in `main/passport_main.c`. Application sources are registered in `main/CMakeLists.txt`.
 
 Only reusable hardware capabilities belong in the BSP. Document blocking behavior, task context, ownership, failures, and initialization order. Pins and I2C addresses belong only in `bsp_pins.h`.
 
