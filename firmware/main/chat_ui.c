@@ -14,7 +14,7 @@ LV_FONT_DECLARE(passport_cjk_16);
 enum { AVATAR_X = 14, AVATAR_Y = 194, MENU_ITEMS = 4, WAVE_BARS = 5 };
 typedef enum { VIEW_CHAT, VIEW_TEXT, VIEW_MENU, VIEW_HISTORY } chat_view_t;
 
-static lv_obj_t *s_dot, *s_title, *s_battery, *s_panel, *s_body, *s_hint, *s_avatar;
+static lv_obj_t *s_dot, *s_title, *s_battery, *s_panel, *s_body, *s_hint, *s_avatar, *s_eyes;
 static lv_obj_t *s_tail_outer, *s_tail_inner, *s_mood_pill, *s_mood_label, *s_waves[WAVE_BARS];
 static lv_obj_t *s_menu_cards[MENU_ITEMS], *s_menu_titles[MENU_ITEMS], *s_menu_subs[MENU_ITEMS];
 static lv_obj_t *s_hist_head, *s_hist_dots[CHAT_HISTORY_LIMIT];
@@ -168,6 +168,7 @@ bool chat_ui_init(void) {
 
     /* Cubee avatar + right-side wave bars & mood pill */
     s_avatar = lv_image_create(screen);
+    s_eyes = lv_image_create(s_avatar);
     for (int i = 0; i < WAVE_BARS; i++) {
         s_waves[i] = box(screen, 195 + i * 6, 234, 3, 6, 0x5c4c47, 1);
     }
@@ -246,11 +247,11 @@ static void avatar(uint8_t expression, uint8_t pose) {
     if (pose > 2) pose = 0;
     lv_label_set_text(s_mood_label, mood_text(expression));
     if (s_face == expression && s_pose == pose) return;
-    const cubee_image_t *frame = &cubee_images[expression][pose];
+    const cubee_image_t *body = &cubee_bodies[pose];
     s_face = expression;
     s_pose = pose;
-    lv_image_set_src(s_avatar, frame->image);
-    lv_obj_set_pos(s_avatar, AVATAR_X + frame->x, AVATAR_Y + frame->y);
+    cubee_set_face(s_avatar, s_eyes, expression, pose);
+    lv_obj_set_pos(s_avatar, AVATAR_X + body->x, AVATAR_Y + body->y);
 }
 
 void chat_ui_result(const chat_answer_t *answer, bool history) {

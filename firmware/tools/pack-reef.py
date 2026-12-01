@@ -157,6 +157,26 @@ def pack_a8(name, rows, width, height):
     return descriptor(name,width,height,data,'LV_COLOR_FORMAT_A8',1,stride)
 
 
+def cropped_frame(rows, pixel_bytes):
+    # Keep the origin in the original animation canvas for the scaled camera and UI.
+    if len(rows)>255 or len(rows[0])//pixel_bytes>255:
+        raise ValueError('Animation canvas exceeds 8-bit frame geometry')
+    occupied = [(x,y) for y,row in enumerate(rows)
+                for x,alpha in enumerate(row[pixel_bytes-1::pixel_bytes]) if alpha]
+    if occupied:
+        xs,ys = zip(*occupied)
+        x0,x1,y0,y1 = min(xs),max(xs)+1,min(ys),max(ys)+1
+    else:
+        x0,y0,x1,y1 = 0,0,1,1
+    cut = [row[x0*pixel_bytes:x1*pixel_bytes] for row in rows[y0:y1]]
+    cw,ch = x1-x0,y1-y0
+    if pixel_bytes==4:
+        image = sprite(cut,cw,ch)
+    else:
+        image = pack_a8('dimmed',cut,cw,ch)
+    return f'{{.image={image},.x={x0},.y={y0},.canvas_w={len(rows[0])//pixel_bytes},.canvas_h={len(rows)}}}'
+
+
 def light_mask(key, rgba, w, h):
     # Only opacity is sampled from the source. Hue is supplied at render time.
     # Expand to device pixels here to avoid resampling a translucent RGB image.
@@ -250,30 +270,30 @@ for animal in entries:
     for frame in range(6):
         x,y = x0+frame%3*w,y0+frame//3*h
         rows = [atlas[(row*w*3+x)*4:(row*w*3+x+width)*4] for row in range(y,y+height)]
-        frames.append(sprite(rows,width,height))
+        frames.append(cropped_frame(rows,4))
         if directional:
-            mirrors.append(sprite(mirror_sprite(rows),width,height))
+            mirrors.append(cropped_frame(mirror_sprite(rows),4))
         if far is not None or strengths is not None:
             if far is not None:
                 cell_x, cell_y = frame%3*w, frame//3*h
                 filtered = far_mask(far,w,h,cell_x,cell_y,x,y,width,height)
             else:
                 filtered = dimmed_sprite(rows,width,height,strengths)
-            dimmed.append(pack_a8('dimmed',filtered,width+2,height+2))
+            dimmed.append(cropped_frame(filtered,1))
             if directional:
-                dimmed_mirrors.append(pack_a8('dimmed', [row[::-1] for row in filtered],width+2,height+2))
+                dimmed_mirrors.append(cropped_frame([row[::-1] for row in filtered],1))
     frame_name = f'frames_{i+1:02d}'
     mirror_name = f'mirror_{i+1:02d}' if directional else 'NULL'
-    definitions.append(f'static const lv_image_dsc_t {frame_name}[6] = {{\n    '+',\n    '.join(frames)+'\n};')
+    definitions.append(f'static const reef_frame_t {frame_name}[6] = {{\n    '+',\n    '.join(frames)+'\n};')
     if directional:
-        definitions.append(f'static const lv_image_dsc_t {mirror_name}[6] = {{\n    '+',\n    '.join(mirrors)+'\n};')
+        definitions.append(f'static const reef_frame_t {mirror_name}[6] = {{\n    '+',\n    '.join(mirrors)+'\n};')
     dimmed_name, dimmed_mirror_name = 'NULL', 'NULL'
     if dimmed:
         dimmed_name = f'dimmed_{i+1:02d}'
-        definitions.append(f'static const lv_image_dsc_t {dimmed_name}[6] = {{\n    '+',\n    '.join(dimmed)+'\n};')
+        definitions.append(f'static const reef_frame_t {dimmed_name}[6] = {{\n    '+',\n    '.join(dimmed)+'\n};')
     if dimmed_mirrors:
         dimmed_mirror_name = f'dimmed_mirror_{i+1:02d}'
-        definitions.append(f'static const lv_image_dsc_t {dimmed_mirror_name}[6] = {{\n    '+',\n    '.join(dimmed_mirrors)+'\n};')
+        definitions.append(f'static const reef_frame_t {dimmed_mirror_name}[6] = {{\n    '+',\n    '.join(dimmed_mirrors)+'\n};')
     # Tiny alpha-only silhouettes are cheaper to draw than tinted ARGB atlases.
     mask_name = f'silhouette_{i+1:02d}'
     shrink = max(1, (max(width,height)+33)//34)
@@ -287,8 +307,9 @@ for animal in entries:
     masks = []
     for reverse in range(2 if directional else 1):
         data = b''.join((row[::-1] if reverse else row).ljust(stride,b'\x00') for row in rows)
-        masks.append(descriptor(mask_name,sw,sh,data,'LV_COLOR_FORMAT_A8',1,stride))
-    definitions.append(f'static const lv_image_dsc_t {mask_name}[] = {{'+', '.join(masks)+'};')
+        image = descriptor(mask_name,sw,sh,data,'LV_COLOR_FORMAT_A8',1,stride)
+        masks.append(f'{{.image={image},.canvas_w={sw},.canvas_h={sh}}}')
+    definitions.append(f'static const reef_frame_t {mask_name}[] = {{'+', '.join(masks)+'};')
     string = lambda s: json.dumps(s,ensure_ascii=False)
     duration = ', '.join(map(str,animal['durations_ms']))
     first = boxes[0]

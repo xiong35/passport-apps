@@ -17,14 +17,19 @@ const faces=['neutral','happy','surprised','sad','confused','inspecting','sleepy
 const poses=['oblique','down','up'];
 let code='#include "cubee_assets.h"\n';
 const offsets={};
+const bodies=new Map();
 for(const face of faces)for(const pose of poses){
  const name=`cubee_${face}_${pose}`;
  const svg=fs.readFileSync(`${out}/${face}-${pose}.svg`);
  const rendered=new Resvg(svg,{fitTo:{mode:'width',value:96},font:{loadSystemFonts:false}}).render();
  const {width,height,pixels:rgba}=rendered;
+ const body=bodies.get(pose);
+ if(!body) bodies.set(pose,Buffer.from(rgba));
  let x0=width,y0=height,x1=0,y1=0;
  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
-  if(!rgba[4*(y*width+x)+3])continue;
+  const pixel=4*(y*width+x);
+  const changed=body ? rgba.readUInt32LE(pixel)!==body.readUInt32LE(pixel) : rgba[pixel+3]!==0;
+  if(!changed)continue;
   x0=Math.min(x0,x);y0=Math.min(y0,y);
   x1=Math.max(x1,x+1);y1=Math.max(y1,y+1);
  }
@@ -33,6 +38,8 @@ for(const face of faces)for(const pose of poses){
  const bgra=Buffer.alloc(w*h*4);
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const src=4*((y+y0)*width+x+x0),dst=4*(y*w+x);
+  // Eye tiles replace the matching opaque rectangle on the neutral pose.
+  if(body && rgba[src+3]!==255)throw new Error(`Translucent eye tile: ${name}`);
   bgra[dst]=rgba[src+2];bgra[dst+1]=rgba[src+1];
   bgra[dst+2]=rgba[src];bgra[dst+3]=rgba[src+3];
  }
@@ -42,9 +49,15 @@ for(const face of faces)for(const pose of poses){
  for(let i=0;i<bgra.length;i+=24)code+=Array.from(bgra.subarray(i,i+24),x=>'0x'+x.toString(16).padStart(2,'0')).join(',')+',\n';
  code+=`};\nstatic const lv_image_dsc_t ${name} = {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_ARGB8888,.w=${w},.h=${h},.stride=${w*4}},.data_size=sizeof(${name}_data),.data=${name}_data};\n`;
 }
-code+='const cubee_image_t cubee_images[7][3] = {\n';
+code+='const cubee_image_t cubee_bodies[3] = {\n';
+for(const pose of poses){
+ const name=`cubee_neutral_${pose}`;
+ code+=`    {&${name},${offsets[name].join(',')}},\n`;
+}
+code+='};\nconst cubee_image_t cubee_eyes[7][3] = {\n';
 for(const face of faces){
  const row=poses.map(pose=>{
+  if(face==='neutral')return '{0}';
   const name=`cubee_${face}_${pose}`;
   return `{&${name},${offsets[name].join(',')}}`;
  });
@@ -52,14 +65,4 @@ for(const face of faces){
 }
 code+='};\n';
 fs.writeFileSync(`${out}/cubee_assets.c`,code);
-fs.writeFileSync(path.join(base,'main/cubee_assets.h'),`#pragma once
-#include "lvgl.h"
-
-typedef struct {
-    const lv_image_dsc_t *image;
-    uint8_t x, y;
-} cubee_image_t;
-
-extern const cubee_image_t cubee_images[7][3];
-`);
-console.log('Exported 21 Cubee assets.');
+console.log('Exported three bodies and eighteen eye tiles.');
