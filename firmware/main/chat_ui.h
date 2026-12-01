@@ -9,4 +9,4 @@ void chat_ui_message(const char *text, uint8_t expression, uint8_t pose, const c
 void chat_ui_avatar(uint8_t expression, uint8_t pose);
 void chat_ui_status(const char *status);
 void chat_ui_scroll(int delta);
-void chat_ui_battery(int soc);
+bool chat_ui_battery(int soc);

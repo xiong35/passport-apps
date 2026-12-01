@@ -42,7 +42,7 @@ enum { MENU_HOME, MENU_THOUGHT, MENU_NEW_CHAT, MENU_EXIT, MENU_COUNT };
 static _Atomic page_t s_page;
 static char s_home_notice[160];
 static int s_selected;
-static int64_t s_battery_at;
+static int s_battery;
 static const char *HOME_HINT = "长按说话 " CHAT_RECORD_LIMIT_TEXT "   短按确定互动   长下键历史";
 static const char *const ARK_SETUP_HINT="先在设备设置里连好方舟，我们就能聊了。";
 
@@ -75,7 +75,7 @@ static void show_home(void) {
     s_page=HOME;
     s_mood.base=s_current.expression;
     chat_mood_touch(&s_mood,esp_timer_get_time(),false);
-    if(*s_home_notice) chat_ui_show("Cubee","",s_home_notice,HOME_HINT);
+    if(*s_home_notice) chat_ui_message(s_home_notice,s_mood.base,s_current.pose,HOME_HINT);
     else if(*s_current.text) chat_ui_result(&s_current,false);
     else chat_ui_message("按住确定，就可以和我说话。",CHAT_NEUTRAL,s_current.pose,HOME_HINT);
 }
@@ -333,7 +333,7 @@ bool chat_app_open(void) {
     if (!s_jobs || !chat_ui_init()) return false;
     xQueueReset(s_jobs);
     s_page=HOME;
-    s_battery_at=0;
+    s_battery=-2;
     s_home_notice[0]=0;
     atomic_store(&s_ok_held,false);
     atomic_store(&s_released,false);
@@ -363,10 +363,7 @@ bool chat_app_can_blank(void) {
 }
 
 void chat_app_tick(int64_t now, bool blank, int battery) {
-    if (!atomic_load(&s_busy) && now-s_battery_at>=60000000) {
-        chat_ui_battery(battery);
-        s_battery_at=now;
-    }
+    if (!blank && battery!=s_battery && chat_ui_battery(battery)) s_battery=battery;
     if (!atomic_load(&s_busy) && s_page==HOME && !blank)
         chat_ui_avatar(chat_mood_at(&s_mood,now),s_current.pose);
 }

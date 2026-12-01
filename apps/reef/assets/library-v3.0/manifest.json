@@ -1,6 +1,6 @@
 {
   "version": "3.0",
-  "target_count": 100,
+  "target_count": 101,
   "retired_ids": [
     28
   ],
@@ -31120,6 +31120,131 @@
       "measurement_status": "technical measurements complete; anatomical landmarks and motion reviewed separately",
       "description": "一颗带着完整纤维外壳的椰子从海面漂过。外壳能帮助它浮在水上，过一个小浪时，椰子会慢慢翻过来。",
       "size_metric_zh": "带壳果长"
+    },
+    {
+      "id": 102,
+      "name": "海绵宝宝和派大星",
+      "scientific_name": "",
+      "fictional": true,
+      "size_display": "体型 · 动画角色",
+      "tier": "M",
+      "scale": 1,
+      "display_scale": 1,
+      "cell": [
+        48,
+        34
+      ],
+      "anchor": [
+        24,
+        17
+      ],
+      "durations_ms": [
+        135,
+        155,
+        165,
+        150,
+        135,
+        160
+      ],
+      "source_urls": [
+        "https://www.nick.com/info-page/xe31fl/spongebob-squarepants",
+        "https://www.nick.com/info-page/8hz5p5/patrick-star"
+      ],
+      "source_access_date": "2026-12-01",
+      "motion": "两人结伴穿过海底，错开摆手和迈步。",
+      "phase_plan": [
+        "两人并肩前行",
+        "海绵宝宝抬手",
+        "派大星举起一只手",
+        "两人交错迈步",
+        "派大星放下手",
+        "海绵宝宝换脚"
+      ],
+      "phases": [
+        "两人并肩前行",
+        "海绵宝宝抬手",
+        "派大星举起一只手",
+        "两人交错迈步",
+        "派大星放下手",
+        "海绵宝宝换脚"
+      ],
+      "description": "海绵宝宝和派大星是来自比奇堡的动画角色。偶尔能看见他们结伴走过这片深海。",
+      "frame_count": 6,
+      "columns": 3,
+      "rows": 2,
+      "scene": "deep",
+      "environment": "deep-seafloor",
+      "bottom": true,
+      "directional": true,
+      "sprite": "creatures/102-spongebob-and-patrick.png",
+      "far_sprite": "far/102-spongebob-and-patrick.png",
+      "source_file": "creatures/102-spongebob-and-patrick.png",
+      "source_sha256": "4a97eeea3a68c54d44dcf389bb3913adf1185276dbbf4f44688f6ec5d9bb5c63",
+      "output_px": [
+        144,
+        68
+      ],
+      "output_boxes": [
+        {
+          "x": 2,
+          "y": 4,
+          "w": 45,
+          "h": 27,
+          "n": 679
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "w": 45,
+          "h": 27,
+          "n": 679
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "w": 45,
+          "h": 28,
+          "n": 676
+        },
+        {
+          "x": 2,
+          "y": 3,
+          "w": 45,
+          "h": 27,
+          "n": 680
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "w": 45,
+          "h": 27,
+          "n": 683
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "w": 45,
+          "h": 28,
+          "n": 682
+        }
+      ],
+      "colors": 12,
+      "colors_measured": 12,
+      "palette": [
+        "#f7cd46",
+        "#4c2f36",
+        "#be912e",
+        "#fff0c6",
+        "#834f30",
+        "#cf4545",
+        "#356b90",
+        "#b84e64",
+        "#f58285",
+        "#a4c760",
+        "#9c5ca8",
+        "#ffaaa1"
+      ],
+      "point": "为观察窗单独绘制的像素图，角色设定参考 Nickelodeon 官方页面。"
     }
   ],
   "environments": [

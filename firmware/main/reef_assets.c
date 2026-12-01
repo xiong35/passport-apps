@@ -2335,6 +2335,44 @@ static const lv_image_dsc_t frames_101[6] = {
 
 static const lv_image_dsc_t silhouette_101[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=19,.h=14,.stride=20},.data_size=280,.data=reef_images_bin_start+2949392}};
 
+static const lv_image_dsc_t frames_102[6] = {
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=45,.h=29,.stride=92},.data_size=4002,.data=reef_images_bin_start+2949672},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=45,.h=29,.stride=92},.data_size=4002,.data=reef_images_bin_start+2960656},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=45,.h=29,.stride=92},.data_size=4002,.data=reef_images_bin_start+2971640},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=45,.h=29,.stride=92},.data_size=4002,.data=reef_images_bin_start+2982624},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=45,.h=29,.stride=92},.data_size=4002,.data=reef_images_bin_start+2993608},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=45,.h=29,.stride=92},.data_size=4002,.data=reef_images_bin_start+3004592}
+};
+
+static const lv_image_dsc_t mirror_102[6] = {
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=45,.h=29,.stride=92},.data_size=4002,.data=reef_images_bin_start+2953676},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=45,.h=29,.stride=92},.data_size=4002,.data=reef_images_bin_start+2964660},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=45,.h=29,.stride=92},.data_size=4002,.data=reef_images_bin_start+2975644},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=45,.h=29,.stride=92},.data_size=4002,.data=reef_images_bin_start+2986628},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=45,.h=29,.stride=92},.data_size=4002,.data=reef_images_bin_start+2997612},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565A8,.w=45,.h=29,.stride=92},.data_size=4002,.data=reef_images_bin_start+3008596}
+};
+
+static const lv_image_dsc_t dimmed_102[6] = {
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=47,.h=31,.stride=48},.data_size=1488,.data=reef_images_bin_start+2957680},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=47,.h=31,.stride=48},.data_size=1488,.data=reef_images_bin_start+2968664},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=47,.h=31,.stride=48},.data_size=1488,.data=reef_images_bin_start+2979648},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=47,.h=31,.stride=48},.data_size=1488,.data=reef_images_bin_start+2990632},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=47,.h=31,.stride=48},.data_size=1488,.data=reef_images_bin_start+3001616},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=47,.h=31,.stride=48},.data_size=1488,.data=reef_images_bin_start+3012600}
+};
+
+static const lv_image_dsc_t dimmed_mirror_102[6] = {
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=47,.h=31,.stride=48},.data_size=1488,.data=reef_images_bin_start+2959168},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=47,.h=31,.stride=48},.data_size=1488,.data=reef_images_bin_start+2970152},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=47,.h=31,.stride=48},.data_size=1488,.data=reef_images_bin_start+2981136},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=47,.h=31,.stride=48},.data_size=1488,.data=reef_images_bin_start+2992120},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=47,.h=31,.stride=48},.data_size=1488,.data=reef_images_bin_start+3003104},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=47,.h=31,.stride=48},.data_size=1488,.data=reef_images_bin_start+3014088}
+};
+
+static const lv_image_dsc_t silhouette_102[] = {{.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=23,.h=15,.stride=24},.data_size=360,.data=reef_images_bin_start+3015576}, {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=23,.h=15,.stride=24},.data_size=360,.data=reef_images_bin_start+3015936}};
+
 const reef_species_asset_t reef_species[REEF_SPECIES] = {
     [0]={"公子小丑鱼", "公子小丑鱼常在浅礁的海葵旁活动。它很少游得太远，察觉危险时就钻回触手间，让海葵为它挡住来客。", frames_01, mirror_01, silhouette_01, {145, 145, 145, 145, 145, 145}, 1, false, {0,0,20,12}, NULL, NULL, "参考体长 · 8 厘米"},
     [1]={"叶海龙", "叶海龙生活在澳大利亚南部的凉水里。它靠薄薄的小鳍慢慢游，身上的叶状附肢让它混在海藻间也难被发现。", frames_02, mirror_02, silhouette_02, {155, 155, 155, 155, 155, 155}, 1, false, {0,0,24,14}, NULL, NULL, "参考全长 · 35 厘米"},
@@ -2435,14 +2473,15 @@ const reef_species_asset_t reef_species[REEF_SPECIES] = {
     [97]={"皮划艇", "一位女划手穿着救生衣，驾着细长的皮划艇掠过海面。她交替下桨，从水下能看到桨叶贴着艇侧划过。", frames_98, mirror_98, silhouette_98, {160, 160, 160, 160, 160, 160}, 1, false, {0,0,40,19}, NULL, NULL, "参考艇长 · 4.6 米"},
     [98]={"漂流瓶", "一只塞好瓶口的玻璃瓶随水流慢慢漂过，里面还卷着一小张纸。浪把瓶身轻轻托起时，偶尔能照亮那张纸。", frames_99, NULL, silhouette_99, {160, 160, 160, 160, 160, 160}, 1, false, {1,1,20,8}, NULL, NULL, "参考瓶长 · 24 厘米"},
     [99]={"载人科考潜水艇", "红顶白舷的科考潜水艇参考蛟龙号。远处只能瞥见几小块亮面，靠近后能看清圆舷窗和尾部缓慢转动的推进器。", frames_100, mirror_100, silhouette_100, {160, 160, 160, 160, 160, 160}, 2, false, {0,0,96,37}, dimmed_100, dimmed_mirror_100, "参考艇全长 · 8.2 米"},
-    [100]={"一颗路过的椰子", "一颗带着完整纤维外壳的椰子从海面漂过。外壳能帮助它浮在水上，过一个小浪时，椰子会慢慢翻过来。", frames_101, NULL, silhouette_101, {160, 160, 160, 160, 160, 160}, 1, false, {0,0,19,14}, NULL, NULL, "参考带壳长度 · 25 厘米"}
+    [100]={"一颗路过的椰子", "一颗带着完整纤维外壳的椰子从海面漂过。外壳能帮助它浮在水上，过一个小浪时，椰子会慢慢翻过来。", frames_101, NULL, silhouette_101, {160, 160, 160, 160, 160, 160}, 1, false, {0,0,19,14}, NULL, NULL, "参考带壳长度 · 25 厘米"},
+    [101]={"海绵宝宝和派大星", "海绵宝宝和派大星是来自比奇堡的动画角色。偶尔能看见他们结伴走过这片深海。", frames_102, mirror_102, silhouette_102, {135, 155, 165, 150, 135, 160}, 1, true, {0,1,45,27}, dimmed_102, dimmed_mirror_102, "体型 · 动画角色"}
 };
 const lv_image_dsc_t reef_backgrounds[REEF_HABITATS] = {
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+2949672},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+2988072},
-    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+3026472}
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+3016296},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+3054696},
+    {.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_RGB565,.w=120,.h=160,.stride=240},.data_size=38400,.data=reef_images_bin_start+3093096}
 };
 const reef_light_asset_t reef_lights[2] = {
-    {.image={.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=155,.h=214,.stride=156},.data_size=33384,.data=reef_images_bin_start+3064872},.x=1,.y=0},
-    {.image={.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=140,.h=166,.stride=140},.data_size=23240,.data=reef_images_bin_start+3098256},.x=56,.y=74}
+    {.image={.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=155,.h=214,.stride=156},.data_size=33384,.data=reef_images_bin_start+3131496},.x=1,.y=0},
+    {.image={.header={.magic=LV_IMAGE_HEADER_MAGIC,.cf=LV_COLOR_FORMAT_A8,.w=140,.h=166,.stride=140},.data_size=23240,.data=reef_images_bin_start+3164880},.x=56,.y=74}
 };

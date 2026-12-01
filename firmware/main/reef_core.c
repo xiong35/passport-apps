@@ -2,13 +2,13 @@
 
 #define LEGACY_SPECIES_MASK UINT32_C(0x3fffffff)
 #define ALL_HABITATS ((1u << REEF_HABITATS) - 1u)
-static const reef_mask_t all_species={{UINT32_C(0xf7ffffff), UINT32_C(0xffffffff), UINT32_C(0xffffffff), UINT32_C(0x0000001f)}};
+static const reef_mask_t all_species={{UINT32_C(0xf7ffffff), UINT32_C(0xffffffff), UINT32_C(0xffffffff), UINT32_C(0x0000003f)}};
 
 /* Atlas IDs, including the retired slot, match the v3.0 catalogue. */
 static const reef_mask_t pools[REEF_HABITATS] = {
     [REEF_NEARSHORE]={{UINT32_C(0xf131a007), UINT32_C(0x001fffff), UINT32_C(0x00000000), UINT32_C(0x00000001)}},
     [REEF_OPEN_SEA]={{UINT32_C(0x00c074f8), UINT32_C(0xffe00000), UINT32_C(0x000001ff), UINT32_C(0x00000016)}},
-    [REEF_DEEP_SEA]={{UINT32_C(0x060e0b00), UINT32_C(0x00000000), UINT32_C(0xfffffe00), UINT32_C(0x00000008)}},
+    [REEF_DEEP_SEA]={{UINT32_C(0x060e0b00), UINT32_C(0x00000000), UINT32_C(0xfffffe00), UINT32_C(0x00000028)}},
 };
 
 static reef_mask_t intersect(reef_mask_t lhs, reef_mask_t rhs) {
@@ -77,17 +77,17 @@ static uint32_t game_day(uint32_t epoch) {
     return ((uint64_t)epoch+LOCAL_OFFSET_SEC)/REEF_GAME_DAY_SEC;
 }
 
-reef_habitat_t reef_habitat_at(uint32_t epoch) {
-    if(!epoch) return REEF_DEEP_SEA;
-    /* The game day beginning on 2026-11-30 at 12:00 (UTC+8) is deep sea. */
-    unsigned anchor_slot=game_day(UINT32_C(1796011200))%REEF_HABITATS;
-    unsigned slot=game_day(epoch)%REEF_HABITATS;
-    return (slot+REEF_HABITATS-anchor_slot+REEF_DEEP_SEA)%REEF_HABITATS;
-}
-
 reef_habitat_t reef_window_target_habitat(reef_window_t *w,uint32_t epoch) {
-    if(w->manual_habitat_set && w->manual_day!=game_day(epoch)) w->manual_habitat_set=false;
-    return w->manual_habitat_set?w->manual_habitat:reef_habitat_at(epoch);
+    uint32_t day=game_day(epoch);
+    if(!epoch) {
+        if(w->manual_habitat_set) return w->manual_habitat;
+        return w->saved.first_game_day && w->saved.habitat<REEF_HABITATS
+            ?w->saved.habitat:REEF_NEARSHORE;
+    }
+    if(w->manual_habitat_set && w->manual_day!=day) w->manual_habitat_set=false;
+    if(w->manual_habitat_set) return w->manual_habitat;
+    uint32_t first=w->saved.first_game_day;
+    return first && day>=first?(day-first)%REEF_HABITATS:REEF_NEARSHORE;
 }
 
 reef_habitat_t reef_window_next_habitat(reef_window_t *w,uint32_t epoch) {
@@ -101,6 +101,7 @@ reef_habitat_t reef_window_next_habitat(reef_window_t *w,uint32_t epoch) {
 
 bool reef_window_select_habitat(reef_window_t *w,uint32_t epoch) {
     reef_habitat_t habitat=reef_window_target_habitat(w,epoch);
+    if(epoch && !w->saved.first_game_day) w->saved.first_game_day=game_day(epoch);
     if(w->saved.habitat==habitat) return false;
     w->saved.habitat=habitat;
     w->saved.entered_at=epoch;
@@ -155,7 +156,7 @@ static const uint8_t encounter_weight[REEF_SPECIES]={
     9,6,5,2,4,4,6,4,7,9,
     5,6,5,6,5,7,6,6,10,5,
     7,8,7,6,6,6,3,3,2,1,
-    2,
+    2,1,
 };
 
 static unsigned visitor_weight(unsigned id,const reef_rotation_t *rotation,
@@ -266,7 +267,7 @@ static const struct { uint8_t speed, sway, waves, turn; } motion[REEF_SPECIES] =
     {9,17,2,0}, {7,20,2,0}, {8,23,2,0}, {5,4,2,0}, {8,21,3,0},
     {7,5,2,13}, {5,3,2,6}, {4,3,2,0}, {4,3,2,0}, {7,17,2,0},
     {6,20,2,0}, {12,17,2,5}, {22,3,2,0}, {9,3,2,0}, {11,10,2,0},
-    {8,3,2,0},
+    {8,3,2,0}, {11,3,2,0},
 };
 
 /* Sorted by catalogue ID. Patch is independent individuals in the same
@@ -373,7 +374,29 @@ static const struct { reef_group_t mode; uint8_t chance, min, max; } groups[REEF
     {REEF_SOLO, 0, 1, 1},  /* 99 漂流瓶 */
     {REEF_SOLO, 0, 1, 1},  /* 100 载人科考潜水艇 */
     {REEF_SOLO, 0, 1, 1},  /* 101 一颗路过的椰子 */
+    {REEF_SOLO, 0, 1, 1},  /* 102 海绵宝宝和派大星 */
 };
+
+bool reef_species_bubbles(unsigned species) {
+    /* Stylized bubbles for bony fish and the scuba diver. Leave sharks,
+       rays, mammals, jellyfish, bottom invertebrates and props quiet. */
+    switch(species+1) {
+        case 1: case 2: case 3: case 4: case 5: case 9: case 10:
+        case 32: case 35: case 36: case 37: case 40: case 41: case 42:
+        case 43: case 47: case 49: case 51: case 52:
+        case 56: case 57: case 58: case 61: case 70: case 71: case 72:
+        case 73: case 74: case 76: case 77: case 79: case 80: case 81:
+        case 91: case 97:
+            return true;
+        default:
+            return false;
+    }
+}
+
+unsigned reef_bubble_diameter(unsigned creature_width) {
+    unsigned size=3+creature_width/22;
+    return size>9?9:size;
+}
 
 reef_group_t reef_group_mode(unsigned species) {
     return groups[species].mode;

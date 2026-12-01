@@ -4,10 +4,10 @@
 #include <stdint.h>
 
 typedef enum { REEF_NEARSHORE, REEF_OPEN_SEA, REEF_DEEP_SEA, REEF_HABITATS } reef_habitat_t;
-enum { REEF_SPECIES = 101, REEF_SLOTS = 3, REEF_SHADOW_SLOTS = 2, REEF_NONE = 255 };
+enum { REEF_SPECIES = 102, REEF_SLOTS = 3, REEF_SHADOW_SLOTS = 2, REEF_NONE = 255 };
 enum { REEF_GRID_COLUMNS = 4, REEF_GRID_ROWS = 4, REEF_GRID_COUNT = REEF_GRID_COLUMNS * REEF_GRID_ROWS };
 /* Keep the retired species' stored ID out of the display order. */
-enum { REEF_RETIRED_SPIDER_CRAB = 27, REEF_CATALOGUE_COUNT = REEF_SPECIES-1 };
+enum { REEF_RETIRED_SPIDER_CRAB = 27, REEF_CARTOON_DUO = 101, REEF_CATALOGUE_COUNT = REEF_SPECIES-1 };
 enum { REEF_AWAY_SEC = 180, REEF_GAME_DAY_SEC = 12 * 60 * 60, REEF_DISCOVERY_MS = 2000 };
 typedef enum { REEF_VIEW, REEF_CATALOGUE, REEF_DETAIL, REEF_MENU } reef_page_t;
 typedef enum { REEF_RESUME, REEF_REFRESH, REEF_FIRST, REEF_ROTATE } reef_arrival_t;
@@ -57,6 +57,7 @@ typedef struct {
     reef_rotation_t visitors;
     uint8_t habitat;
     uint8_t bag;
+    uint32_t first_game_day;
 } reef_saved_t;
 
 typedef struct {
@@ -71,7 +72,6 @@ void reef_saved_migrate(reef_saved_t *out, const reef_saved_v1_t *old);
 void reef_saved_migrate_v2(reef_saved_t *out, const reef_saved_v2_t *old);
 void reef_window_init(reef_window_t *window, const reef_saved_t *saved);
 reef_arrival_t reef_window_open(reef_window_t *window, int64_t now_ms, uint32_t epoch);
-reef_habitat_t reef_habitat_at(uint32_t epoch);
 reef_habitat_t reef_window_target_habitat(reef_window_t *window, uint32_t epoch);
 reef_habitat_t reef_window_next_habitat(reef_window_t *window, uint32_t epoch);
 bool reef_window_select_habitat(reef_window_t *window, uint32_t epoch);
@@ -115,6 +115,8 @@ typedef struct {
 typedef struct { int x, y, zoom; } reef_camera_t;
 
 typedef enum { REEF_SOLO, REEF_HOME, REEF_SCHOOL, REEF_PATCH, REEF_DRIFT, REEF_CALF } reef_group_t;
+bool reef_species_bubbles(unsigned species);
+unsigned reef_bubble_diameter(unsigned creature_width);
 reef_group_t reef_group_mode(unsigned species);
 unsigned reef_group_count(unsigned species, unsigned minute, uint32_t random);
 reef_swim_t reef_swim(unsigned species, uint32_t seed, unsigned travel);

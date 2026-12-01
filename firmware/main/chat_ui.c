@@ -3,6 +3,7 @@
 #include "bsp_display.h"
 #include "lvgl.h"
 #include "passport_footer.h"
+#include "passport_battery_ui.h"
 #include "passport_geometry.h"
 #include <stdlib.h>
 #include <stdio.h>
@@ -129,9 +130,7 @@ bool chat_ui_init(void) {
     s_title = label(screen, 25, 10, 148, 0xf0c987, true);
     lv_obj_set_style_text_align(s_title, LV_TEXT_ALIGN_LEFT, 0);
     lv_label_set_text(s_title, "CUBEE");
-    s_battery = label(screen, 174, 10, 52, 0xa89381, true);
-    lv_obj_set_style_text_align(s_battery, LV_TEXT_ALIGN_RIGHT, 0);
-    lv_label_set_text(s_battery, "--%");
+    s_battery = passport_battery_label(screen, 174, 10, 0xa89381, -1);
 
     /* Rounded dark-warm speech bubble (Variant C1-a) */
     s_panel = box(screen, 13, 34, 214, 152, 0x262022, 12);
@@ -249,8 +248,8 @@ void chat_ui_result(const chat_answer_t *answer, bool history) {
     set_body(answer->text);
     avatar(answer->expression, answer->pose);
     lv_label_set_text(s_hint, history
-        ? "↑↓ 滚动   ● 回历史   ↑长 回问答"
-        : "●长 说话   ↓长 历史   ↑长 菜单");
+        ? "↑↓ 滚动   ○ 回历史   ↑长 回问答"
+        : "○长 说话   ↓长 历史   ↑长 菜单");
     lv_obj_scroll_to_y(s_panel, 0, LV_ANIM_OFF);
     bsp_lvgl_unlock();
 }
@@ -286,7 +285,7 @@ void chat_ui_menu(int selected) {
         lv_obj_set_style_text_color(s_menu_titles[i], lv_color_hex(sel ? 0x1a1516 : 0xefe7da), 0);
         lv_obj_set_style_text_color(s_menu_subs[i], lv_color_hex(sel ? 0x453524 : 0xb8a391), 0);
     }
-    lv_label_set_text(s_hint, "↑↓ 切换   ● 进入   ↑长 返回");
+    lv_label_set_text(s_hint, "↑↓ 切换   ○ 进入   ↑长 返回");
     bsp_lvgl_unlock();
 }
 
@@ -316,7 +315,7 @@ void chat_ui_history(int index, int count, const char *body) {
         lv_obj_set_style_bg_color(s_hist_dots[i], lv_color_hex(sel ? 0xf0c987 : 0x3e3436), 0);
         x += w + 4;
     }
-    lv_label_set_text(s_hint, "↑↓ 切换   ● 全文   ↑长 返回");
+    lv_label_set_text(s_hint, "↑↓ 切换   ○ 全文   ↑长 返回");
     lv_obj_scroll_to_y(s_panel, 0, LV_ANIM_OFF);
     bsp_lvgl_unlock();
 }
@@ -363,9 +362,9 @@ void chat_ui_scroll(int delta) {
     bsp_lvgl_unlock();
 }
 
-void chat_ui_battery(int soc) {
-    if (!bsp_lvgl_lock(1000)) return;
-    if (soc < 0) lv_label_set_text(s_battery, "--%");
-    else lv_label_set_text_fmt(s_battery, "%d%%", soc);
+bool chat_ui_battery(int soc) {
+    if (!bsp_lvgl_lock(50)) return false;
+    passport_battery_text(s_battery,soc);
     bsp_lvgl_unlock();
+    return true;
 }

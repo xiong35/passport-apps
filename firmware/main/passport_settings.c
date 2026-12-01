@@ -92,7 +92,7 @@ static void cards(void) {
         passport_keybar_slot(&s_actions, 2, "", "", 0);
     } else {
         passport_keybar_slot(&s_actions, 0, "↑↓", "选择", 0xf4fbf9);
-        passport_keybar_slot(&s_actions, 1, "●", "确认", 0xff8c5a);
+        passport_keybar_slot(&s_actions, 1, "○", "确认", 0xff8c5a);
         passport_keybar_slot(&s_actions, 2, "↑长", "返回", 0xf4fbf9);
     }
 }

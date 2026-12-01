@@ -13,6 +13,7 @@
 #include "reef_app.h"
 #include "reef_assets.h"
 #include "passport_footer.h"
+#include "passport_battery_ui.h"
 #include "passport_input.h"
 #include "passport_settings.h"
 #include <stdatomic.h>
@@ -28,6 +29,8 @@ typedef struct { bsp_btn_t button; bsp_btn_ev_t event; } key_event_t;
 static atomic_int active;
 static QueueHandle_t keys;
 static unsigned selection;
+static int battery=-1, launcher_battery_shown=-1;
+static lv_obj_t *launcher_battery;
 static lv_obj_t *launcher_index, *launcher_stage, *launcher_slides[LAUNCHER_ITEMS];
 static lv_obj_t *launcher_title, *launcher_sub, *launcher_dots[LAUNCHER_ITEMS];
 static passport_keybar_t launcher_actions;
@@ -82,7 +85,7 @@ static void paint_selection(void) {
     }
 
     passport_keybar_slot(&launcher_actions, 0, "↑↓", "切换", 0xf4fbf9);
-    passport_keybar_slot(&launcher_actions, 1, "●", selection == 1 ? "进入 · 长按常亮" : "进入", 0xf4fbf9);
+    passport_keybar_slot(&launcher_actions, 1, "○", selection == 1 ? "进入 · 长按常亮" : "进入", 0xf4fbf9);
 }
 
 static bool launcher(void) {
@@ -92,15 +95,15 @@ static bool launcher(void) {
 
     /* Top status bar */
     launcher_index = label(page, 14, 11, "PASSPORT // 01", 0x7fa4b2, true);
-    lv_obj_t *right_meta = label(page, 156, 11, "240x320", 0x5c7f8e, true);
-    lv_obj_set_width(right_meta, 70);
-    lv_obj_set_style_text_align(right_meta, LV_TEXT_ALIGN_RIGHT, 0);
+    launcher_battery=passport_battery_label(page,174,11,0x8ab0bc,battery);
+    launcher_battery_shown=battery;
+    lv_obj_t *clock_label=label(page,126,11,"READY",0x5c7f8e,true);
+    lv_obj_set_width(clock_label,48);
+    lv_obj_set_style_text_align(clock_label,LV_TEXT_ALIGN_RIGHT,0);
     time_t now = time(NULL);
     struct tm local;
     if (now >= 1700000000LL && localtime_r(&now, &local)) {
-        lv_label_set_text_fmt(right_meta, "%02d:%02d", local.tm_hour, local.tm_min);
-    } else {
-        lv_label_set_text(right_meta, "READY");
+        lv_label_set_text_fmt(clock_label, "%02d:%02d", local.tm_hour, local.tm_min);
     }
 
     /* Hero preview stage (10px rounded frame, border drawn on top of clipped slides) */
@@ -215,7 +218,6 @@ void app_main(void) {
     }
     bsp_display_backlight(75);
     bool blank = false, keep_awake = false;
-    int battery = -1;
     passport_press_t press = {0};
     int64_t battery_at = 0, last_input = esp_timer_get_time() / 1000;
     for (;;) {
@@ -264,14 +266,20 @@ void app_main(void) {
             }
         }
         app = atomic_load(&active);
-        if (app == APP_CHAT) {
-            if (battery_ok && now >= battery_at && chat_app_can_blank()) {
-                battery = bsp_battery_soc();
-                battery_at = now + 60000;
-            }
+        if (battery_ok && !blank && now >= battery_at &&
+            (app != APP_CHAT || chat_app_can_blank())) {
+            battery = bsp_battery_soc();
+            battery_at = now + (battery < 0 ? 1000 : 60000);
+        }
+        if (app == APP_LAUNCHER && !blank && battery != launcher_battery_shown && bsp_lvgl_lock(50)) {
+            passport_battery_text(launcher_battery,battery);
+            launcher_battery_shown=battery;
+            bsp_lvgl_unlock();
+        } else if (app == APP_CHAT) {
             chat_app_tick(now * 1000, blank, battery);
             if (!chat_app_can_blank()) last_input = now;
         } else if (app == APP_REEF && !blank) {
+            reef_app_battery(battery);
             reef_app_tick(now);
         } else if (app == APP_SETTINGS && !blank) {
             passport_settings_tick(now);
