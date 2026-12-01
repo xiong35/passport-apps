@@ -17,7 +17,7 @@ static bool send_all(esp_http_client_handle_t h, const char *p, size_t len, int6
     return true;
 }
 static esp_err_t request(const chat_config_t *cfg, const char *previous,
-                      const esp_partition_t *audio, size_t pcm_bytes, uint32_t seed,
+                      const esp_partition_t *audio, size_t pcm_bytes, uint32_t seed, chat_occasion_t occasion,
                       char answer[CHAT_TEXT_CAP], char id[CHAT_ID_CAP], char error[160]) {
     esp_err_t result = ESP_FAIL;
     answer[0] = id[0] = 0;
@@ -25,7 +25,7 @@ static esp_err_t request(const chat_config_t *cfg, const char *previous,
     if (!chat_config_valid(cfg) || (audio && (!pcm_bytes || pcm_bytes > CHAT_MAX_PCM))) return ESP_ERR_INVALID_ARG;
     char head[2048], auth[CHAT_KEY_CAP + 8];
     int head_len = audio ? chat_request_head(head, sizeof(head), cfg->model, previous) :
-        chat_thought_request(head, sizeof(head), cfg->model, seed);
+        chat_thought_request(head, sizeof(head), cfg->model, seed, occasion);
     if (head_len < 0) return ESP_ERR_INVALID_ARG;
     snprintf(auth, sizeof(auth), "Bearer %s", cfg->api_key);
     esp_http_client_config_t hc = {
@@ -97,9 +97,10 @@ done:
 esp_err_t chat_ark_ask(const chat_config_t *cfg, const char *previous, const esp_partition_t *audio, size_t pcm_bytes,
                       char answer[CHAT_TEXT_CAP], char id[CHAT_ID_CAP], char error[160]) {
     if (!audio) return ESP_ERR_INVALID_ARG;
-    return request(cfg, previous, audio, pcm_bytes, 0, answer, id, error);
+    return request(cfg, previous, audio, pcm_bytes, 0, CHAT_OCCASION_NONE, answer, id, error);
 }
-esp_err_t chat_ark_think(const chat_config_t *cfg, uint32_t seed, char answer[CHAT_TEXT_CAP], char error[160]) {
+esp_err_t chat_ark_think(const chat_config_t *cfg, uint32_t seed, chat_occasion_t occasion,
+                         char answer[CHAT_TEXT_CAP], char error[160]) {
     char ignored_id[CHAT_ID_CAP];
-    return request(cfg, "", NULL, 0, seed, answer, ignored_id, error);
+    return request(cfg, "", NULL, 0, seed, occasion, answer, ignored_id, error);
 }

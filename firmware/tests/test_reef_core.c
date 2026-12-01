@@ -154,7 +154,7 @@ static void test_encounter_plan(void) {
     unsigned totals[6]={0}, lone_shadows=0;
     for(unsigned mix=0;mix<25;mix++) {
         for(unsigned roll=0;roll<1000;roll++) {
-            reef_encounter_plan_t plan=reef_plan_encounters(mix*1000+roll);
+            reef_encounter_plan_t plan=reef_plan_encounters(REEF_OPEN_SEA,mix*1000+roll);
             unsigned count=plan.foreground+plan.shadows;
             assert(count>=1 && count<=5);
             assert(plan.foreground<=REEF_SLOTS && plan.shadows<=REEF_SHADOW_SLOTS);
@@ -168,12 +168,32 @@ static void test_encounter_plan(void) {
     uint32_t sum=0;
     unsigned immediate=0;
     for(unsigned r=0;r<DRAWS;r++) {
-        unsigned quiet=reef_quiet_ms(r);
+        unsigned quiet=reef_quiet_ms(REEF_DEEP_SEA,r);
         assert(quiet==0 || (quiet>=4000 && quiet<=REEF_MAX_QUIET_MS));
         immediate+=quiet==0;
         sum+=quiet;
     }
     assert(immediate==DRAWS/5 && sum/DRAWS==4800);
+    unsigned coral_counts[6]={0};
+    for(unsigned mix=0;mix<25;mix++) {
+        for(unsigned roll=0;roll<1000;roll++) {
+            reef_encounter_plan_t plan=reef_plan_encounters(REEF_NEARSHORE,mix*1000+roll);
+            assert(plan.foreground<=REEF_SLOTS && plan.shadows<=REEF_SHADOW_SLOTS);
+            assert(plan.foreground+plan.shadows>=1 && plan.foreground+plan.shadows<=5);
+            coral_counts[plan.foreground+plan.shadows]++;
+        }
+    }
+    assert(coral_counts[1]==18000 && coral_counts[2]==5125 && coral_counts[3]==1375);
+    assert(coral_counts[4]==400 && coral_counts[5]==100);
+    uint32_t coral_sum=0;
+    unsigned coral_immediate=0;
+    for(unsigned r=0;r<9003;r++) {
+        unsigned quiet=reef_quiet_ms(REEF_NEARSHORE,r);
+        assert(quiet==0 || (quiet>=2000 && quiet<=5000));
+        coral_immediate+=quiet==0;
+        coral_sum+=quiet;
+    }
+    assert(coral_immediate==3001 && coral_sum/9003==2333);
 }
 
 static void test_manual_habitat(void) {

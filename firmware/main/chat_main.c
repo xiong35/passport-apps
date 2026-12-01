@@ -61,8 +61,17 @@ static esp_err_t wipe_audio(void) {
     }
     s_dirty = 0; return ESP_OK;
 }
+static chat_occasion_t occasion_at(time_t timestamp) {
+    struct tm local;
+    if(timestamp<CHAT_VALID_TIME || !localtime_r(&timestamp,&local)) return CHAT_OCCASION_NONE;
+    return chat_thought_occasion((unsigned)local.tm_mon+1,(unsigned)local.tm_mday);
+}
+
 static void select_home(void) {
-    const chat_answer_t *recent = chat_recent_home(&s_history, time(NULL));
+    time_t now=time(NULL);
+    const chat_answer_t *recent = chat_recent_home(&s_history, now);
+    if(recent==&s_history.thought && occasion_at((time_t)recent->timestamp)!=occasion_at(now))
+        recent=NULL;
     if (recent) s_current = *recent;
     else {
         memset(&s_current,0,sizeof(s_current));
@@ -195,7 +204,8 @@ static void generate_thought(bool manual) {
     }
 
     chat_ui_message("我想到一点小事。",CHAT_INSPECTING,s_current.pose,"");
-    esp_err_t result=chat_ark_think(&s_config,esp_random(),text,error);
+    chat_occasion_t occasion=occasion_at((time_t)now);
+    esp_err_t result=chat_ark_think(&s_config,esp_random(),occasion,text,error);
     passport_net_stop();
     if(result!=ESP_OK) {
         notice=*error?error:"刚才没接上，可以再换一句。";

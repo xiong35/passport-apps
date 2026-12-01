@@ -60,5 +60,10 @@ const char *chat_expression_name(uint8_t expression);
 uint8_t chat_expression_parse(const char *name);
 void chat_mood_touch(chat_mood_t *m, int64_t now, bool pet);
 uint8_t chat_mood_at(const chat_mood_t *m, int64_t now);
-int chat_thought_request(char *out, size_t cap, const char *model, uint32_t seed);
+typedef enum {
+    CHAT_OCCASION_NONE, CHAT_OCCASION_NEW_YEAR, CHAT_OCCASION_BIRTHDAY,
+    CHAT_OCCASION_LABOUR_DAY, CHAT_OCCASION_NATIONAL_DAY, CHAT_OCCASION_CHRISTMAS
+} chat_occasion_t;
+chat_occasion_t chat_thought_occasion(unsigned month, unsigned day);
+int chat_thought_request(char *out, size_t cap, const char *model, uint32_t seed, chat_occasion_t occasion);
 bool chat_decode_reply(char text[CHAT_TEXT_CAP], uint8_t *expression);

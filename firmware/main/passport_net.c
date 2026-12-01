@@ -320,13 +320,23 @@ static esp_err_t save(httpd_req_t *r) {
     return httpd_resp_sendstr(r,message);
 }
 
+enum { PORTAL_PASSWORD_LEN=8 };
+static void make_portal_password(char password[PORTAL_PASSWORD_LEN+1]) {
+    static const char alphabet[]="23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
+    _Static_assert(sizeof(alphabet)==33,"Expected 32 characters for uniform selection");
+    uint8_t random[PORTAL_PASSWORD_LEN];
+    esp_fill_random(random,sizeof(random));
+    for(unsigned i=0;i<PORTAL_PASSWORD_LEN;i++) password[i]=alphabet[random[i]&31u];
+    password[PORTAL_PASSWORD_LEN]='\0';
+}
+
 esp_err_t passport_portal_start(char *info, size_t cap) {
     passport_portal_stop();
     esp_err_t e = wifi_init(); if (e != ESP_OK) return e;
     wifi_config_t cfg = {0};
-    char password[13], ssid[32];
+    char password[PORTAL_PASSWORD_LEN+1], ssid[32];
     snprintf(ssid, sizeof(ssid), "Passport-%04X", (unsigned)(esp_random() & 0xffff));
-    snprintf(password, sizeof(password), "%08X%04X", (unsigned)esp_random(), (unsigned)(esp_random() & 0xffff));
+    make_portal_password(password);
     snprintf(s_token, sizeof(s_token), "%08X%08X%08X%08X", (unsigned)esp_random(), (unsigned)esp_random(), (unsigned)esp_random(), (unsigned)esp_random());
     strcpy((char *)cfg.ap.ssid,ssid);
     strcpy((char *)cfg.ap.password,password);

@@ -92,11 +92,27 @@ int main(void) {
     strcpy(answer, "{broken"); assert(!chat_decode_reply(answer,&mood));
     strcpy(answer, "```json\n{}"); assert(!chat_decode_reply(answer,&mood));
     strcpy(answer, "纯文本旧模型回复。"); assert(chat_decode_reply(answer,&mood) && mood == CHAT_NEUTRAL);
-    char thought_request[2048]; assert(chat_thought_request(thought_request,sizeof(thought_request),CHAT_DEFAULT_MODEL,1234)>0);
+    char thought_request[2048]; assert(chat_thought_request(thought_request,sizeof(thought_request),CHAT_DEFAULT_MODEL,1234,CHAT_OCCASION_NONE)>0);
     assert(strstr(thought_request,"随机种子1234") && strstr(thought_request,"不要在回答中出现种子"));
     root = cJSON_Parse(thought_request); assert(root);
     assert(cJSON_IsFalse(cJSON_GetObjectItem(root,"store")) && !cJSON_GetObjectItem(root,"previous_response_id"));
     assert(!strstr(thought_request,"resp_1") && !strstr(thought_request,"先做两分钟")); cJSON_Delete(root);
+    const struct { unsigned month, day; const char *prompt; } special_days[] = {
+        {1,1,"今天是元旦"}, {1,5,"今天是收礼人的生日"}, {5,1,"今天是劳动节"},
+        {10,1,"今天是国庆节"}, {12,25,"今天是圣诞节"},
+    };
+    assert(chat_thought_occasion(1,4)==CHAT_OCCASION_NONE && chat_thought_occasion(1,6)==CHAT_OCCASION_NONE);
+    assert(chat_thought_occasion(12,24)==CHAT_OCCASION_NONE && chat_thought_occasion(12,26)==CHAT_OCCASION_NONE);
+    assert(chat_thought_occasion(4,5)==CHAT_OCCASION_NONE && chat_thought_occasion(5,2)==CHAT_OCCASION_NONE);
+    for(unsigned i=0;i<sizeof(special_days)/sizeof(special_days[0]);i++) {
+        chat_occasion_t occasion=chat_thought_occasion(special_days[i].month,special_days[i].day);
+        assert(occasion!=CHAT_OCCASION_NONE);
+        assert(chat_thought_request(thought_request,sizeof(thought_request),CHAT_DEFAULT_MODEL,1234,occasion)>0);
+        assert(strstr(thought_request,special_days[i].prompt) && strstr(thought_request,"随机种子1234"));
+        root=cJSON_Parse(thought_request);
+        assert(root && !cJSON_GetObjectItem(root,"previous_response_id"));
+        cJSON_Delete(root);
+    }
     chat_mood_t m = {.base=CHAT_INSPECTING}; chat_mood_touch(&m, 0, false);
     assert(chat_mood_at(&m, CHAT_SLEEPY_US-1) == CHAT_INSPECTING && chat_mood_at(&m,CHAT_SLEEPY_US) == CHAT_SLEEPY);
     chat_mood_touch(&m,CHAT_SLEEPY_US,true);

@@ -73,11 +73,11 @@ int main(void) {
     assert(chat_ark_ask(&cfg,"resp_old",&p,p.size,answer,id,error) != ESP_OK && cleaned == 1 && !*id);
     assert(!strstr(error,"test-key"));
     http_status=200;
-    assert(chat_ark_think(&cfg,123,answer,error)==ESP_OK && cleaned==1);
+    assert(chat_ark_think(&cfg,123,CHAT_OCCASION_BIRTHDAY,answer,error)==ESP_OK && cleaned==1);
     cJSON *thought = cJSON_Parse(wire); assert(thought);
     assert(cJSON_IsFalse(cJSON_GetObjectItem(thought,"store")));
     assert(!cJSON_GetObjectItem(thought,"previous_response_id"));
-    assert(!strstr(wire,"input_audio") && strstr(wire,"input_text"));
+    assert(!strstr(wire,"input_audio") && strstr(wire,"input_text") && strstr(wire,"今天是收礼人的生日"));
     cJSON_Delete(thought);
     free(wire); free(pcm);
     puts("Chat upload: PASS (real Base64, 20s WAV byte match, short writes/reads, TLS policy, cleanup on failure)");

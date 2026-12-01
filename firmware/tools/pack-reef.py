@@ -18,7 +18,7 @@ catalogue = args.catalogue.read_text()
 retired_ids = {28}
 # The species that use the deep-water foreground treatment. IDs are catalogue IDs.
 deep_ids = {9, 10, 12, 18, 19, 20, 26, 27}
-habitats = ['temperate-rocky', 'surface-margin', 'deep-seafloor']
+habitats = ['tropical-reef', 'surface-margin', 'deep-seafloor']
 intros = [
     '它常住在热带浅礁的海葵旁。遇到危险时，海葵能为它提供庇护。',
     '它生活在澳大利亚南部的凉水里。身上的叶片帮它藏进海藻。',

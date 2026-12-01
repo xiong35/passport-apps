@@ -47,7 +47,7 @@ typedef struct { uint8_t r,g,b,opacity,sun; } reef_tone_t;
 enum { MENU_OBSERVE, MENU_CATALOGUE, MENU_EXIT, MENU_COUNT };
 
 static const char *const names[] = {
-    "近岸礁区", "外海", "深海"
+    "珊瑚礁", "外海", "深海"
 };
 static int battery=-1;
 static const reef_camera_t far_camera={REEF_CENTER_X,REEF_CENTER_Y,REEF_FAR};
@@ -317,7 +317,10 @@ static void reset_visitors(void) {
     }
     for(unsigned i=0;i<REEF_SHADOW_SLOTS;i++) s.silhouettes[i].species=REEF_NONE;
     s.arrivals=(reef_encounter_plan_t){0};
-    s.next_arrival=s.live_ms+3000+esp_random()%(REEF_MAX_QUIET_MS-3000+1);
+    bool coral=s.window.saved.habitat==REEF_NEARSHORE;
+    unsigned min_wait=coral?1800:3000;
+    unsigned max_wait=coral?4800:REEF_MAX_QUIET_MS;
+    s.next_arrival=s.live_ms+min_wait+esp_random()%(max_wait-min_wait+1);
 }
 
 static bool update_encounters(bool draining) {
@@ -356,10 +359,10 @@ static bool update_encounters(bool draining) {
     if(!planned) {
         if(active) return false;
         /* Start the quiet interval after the last group has left. */
-        if(!s.next_arrival) s.next_arrival=s.live_ms+reef_quiet_ms(esp_random());
+        if(!s.next_arrival) s.next_arrival=s.live_ms+reef_quiet_ms(s.window.saved.habitat,esp_random());
     }
     if(s.live_ms<s.next_arrival) return false;
-    if(!planned) s.arrivals=reef_plan_encounters(esp_random());
+    if(!planned) s.arrivals=reef_plan_encounters(s.window.saved.habitat,esp_random());
 
     unsigned minute=game_time();
     if(s.arrivals.foreground) {

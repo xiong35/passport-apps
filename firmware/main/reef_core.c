@@ -128,9 +128,12 @@ uint16_t reef_game_minute(unsigned local_minutes) {
     return (uint16_t)((2u * (local_minutes % 1440u)) % 1440u);
 }
 
-reef_encounter_plan_t reef_plan_encounters(uint32_t random) {
+reef_encounter_plan_t reef_plan_encounters(reef_habitat_t habitat,uint32_t random) {
+    static const uint16_t cutoff[][4]={{900,975,992,997},{720,925,980,996}};
+    const uint16_t *weights=cutoff[habitat==REEF_NEARSHORE];
     unsigned roll=random%1000;
-    unsigned count=roll<900?1:roll<975?2:roll<992?3:roll<997?4:5;
+    unsigned count=1;
+    while(count<=4 && roll>=weights[count-1]) count++;
     unsigned mix=random/1000;
     if(count==1) {
         return mix%5==0?(reef_encounter_plan_t){0,1}:(reef_encounter_plan_t){1,0};
@@ -141,7 +144,9 @@ reef_encounter_plan_t reef_plan_encounters(uint32_t random) {
     return (reef_encounter_plan_t){foreground,count-foreground};
 }
 
-unsigned reef_quiet_ms(uint32_t random) {
+unsigned reef_quiet_ms(reef_habitat_t habitat,uint32_t random) {
+    if(habitat==REEF_NEARSHORE)
+        return random%3==0?0:2000+(random/3)%3001;
     return random%5==0?0:4000+(random/5)%(REEF_MAX_QUIET_MS-4000+1);
 }
 

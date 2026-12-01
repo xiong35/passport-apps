@@ -538,7 +538,7 @@
       },
       "source_sha256": "27773c945caf8521fc773fbb8bcefb69bfeef6a0edc0c4c1f0723b9cd29fdcdf",
       "sprite": "creatures/02-phycodurus-eques.png",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": false,
       "actual_raw_px": [
         1536,
@@ -5206,7 +5206,7 @@
       ],
       "source_sha256": "4b59caff85fc6ab748fdc4ecdbd0ef7eb0d4e3267d365882c855a96109a80e5a",
       "sprite": "creatures/17-enteroctopus-dofleini.png",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": true,
       "actual_raw_px": [
         2170,
@@ -6519,7 +6519,7 @@
       ],
       "source_sha256": "bf60a2e20be313a896883af1b7004fccede20bec727d7f05327b088da38a3b55",
       "sprite": "creatures/22-sepia-officinalis.png",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": false,
       "actual_raw_px": [
         1470,
@@ -7302,7 +7302,7 @@
       "original_raw": "25-raw.png",
       "source_sha256": "fdadb019e1aff86c87706d6be17284c7938197b48b4118adbdb7810b84160e6c",
       "sprite": "creatures/25-chrysaora-fuscescens.png",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": false,
       "actual_raw_px": [
         1024,
@@ -8675,7 +8675,7 @@
         7
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": true,
       "directional": true,
       "sprite": "creatures/31-taeniura-lymma.png",
@@ -8983,7 +8983,7 @@
         12
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": false,
       "directional": true,
       "sprite": "creatures/32-pterois-volitans.png",
@@ -9291,7 +9291,7 @@
         10
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": false,
       "directional": true,
       "sprite": "creatures/33-enhydra-lutris.png",
@@ -9601,7 +9601,7 @@
         10
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": true,
       "directional": true,
       "sprite": "creatures/34-orectolobus-maculatus.png",
@@ -9911,7 +9911,7 @@
         7
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": false,
       "directional": true,
       "sprite": "creatures/35-gymnomuraena-zebra.png",
@@ -10231,7 +10231,7 @@
         12
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": false,
       "directional": true,
       "sprite": "creatures/36-hippocampus-abdominalis.png",
@@ -10515,7 +10515,7 @@
         20
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": true,
       "directional": true,
       "sprite": "creatures/37-heteroconger-hassi.png",
@@ -10798,7 +10798,7 @@
         9
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": true,
       "directional": true,
       "sprite": "creatures/38-ascarosepion-pfefferi.png",
@@ -11079,7 +11079,7 @@
         12
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": true,
       "directional": true,
       "sprite": "creatures/39-hapalochlaena-lunulata.png",
@@ -11359,7 +11359,7 @@
         11
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": false,
       "directional": true,
       "sprite": "creatures/40-rhinecanthus-aculeatus.png",
@@ -11626,7 +11626,7 @@
         8
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": false,
       "directional": true,
       "sprite": "creatures/41-paracanthurus-hepatus.png",
@@ -11892,7 +11892,7 @@
         8
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": false,
       "directional": true,
       "sprite": "creatures/42-synchiropus-splendidus.png",
@@ -12158,7 +12158,7 @@
         9
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": false,
       "directional": true,
       "sprite": "creatures/43-lactoria-cornuta.png",
@@ -12425,7 +12425,7 @@
         8
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": true,
       "directional": true,
       "sprite": "creatures/44-lysmata-amboinensis.png",
@@ -12692,7 +12692,7 @@
         5
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": true,
       "directional": true,
       "sprite": "creatures/45-camposcia-retusa.png",
@@ -12958,7 +12958,7 @@
         8
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": false,
       "directional": true,
       "sprite": "creatures/46-hexabranchus-sanguineus.png",
@@ -13225,7 +13225,7 @@
         8
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": true,
       "directional": true,
       "sprite": "creatures/47-stonogobiops-nematodes.png",
@@ -13490,7 +13490,7 @@
         7
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": true,
       "directional": true,
       "sprite": "creatures/48-alpheus-randalli.png",
@@ -13755,7 +13755,7 @@
         9
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": true,
       "directional": true,
       "sprite": "creatures/49-opistognathus-aurifrons.png",
@@ -14021,7 +14021,7 @@
         8
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": true,
       "directional": true,
       "sprite": "creatures/50-chromodoris-annae.png",
@@ -14288,7 +14288,7 @@
         16
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": false,
       "directional": true,
       "sprite": "creatures/51-platax-pinnatus.png",
@@ -14554,7 +14554,7 @@
         10
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": true,
       "directional": true,
       "sprite": "creatures/52-antennarius-maculatus.png",
@@ -14821,7 +14821,7 @@
         9
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": true,
       "directional": true,
       "sprite": "creatures/53-charonia-tritonis.png",
@@ -29704,7 +29704,7 @@
         13
       ],
       "anchor_measurement": "computed image-registration reference point; anatomical landmark pending human measurement",
-      "environment": "temperate-rocky",
+      "environment": "tropical-reef",
       "bottom": false,
       "directional": true,
       "sprite": "creatures/97-scuba-diver.png",
@@ -31249,11 +31249,12 @@
   ],
   "environments": [
     {
-      "id": "temperate-rocky",
-      "name": "温带岩礁",
+      "id": "tropical-reef",
+      "name": "珊瑚礁",
       "type": "base",
       "overlay": "daylight-mask",
-      "path": "environments/temperate-rocky.png",
+      "path": "environments/tropical-reef.png",
+      "source_file": "sources/env/tropical-reef.png",
       "raw_px": [
         1086,
         1448
@@ -31264,13 +31265,13 @@
       ],
       "pixel_stats": {
         "alpha_levels": 1,
-        "visible_colors": 4741,
+        "visible_colors": 5947,
         "partial": 0,
         "transparent": 0
       },
-      "prompt": "Use case: stylized-concept. Generate one full-bleed portrait 3:4 OPAQUE ocean pixel-art environment base texture for a 120×160 logical canvas displayed at 2×. Exact coarse square pixels, detailed layered water and restrained fine pixel dithering; calm ocean documentary, no outlines, no exaggerated stylization. Keep the middle relatively quiet for independent creature sprites, overall low contrast with enough value separating dark animals. Only static water, silhouette terrain and incidental vegetation where specified. NO animals, obvious bright bloom, halo, spotlights, light rays or diagonal light shafts, caustics, gradients that suggest shafts, illuminated cones, surface glare, starry particles, text, frames, UI, split screen. Lighting and transparency overlays added separately.\nCool temperate rocky reef and kelp. Muted blue green water, slate rocks and sparse kelp fronds at the lower sides, central space and upper half for swimmers. Layer distant kelp silhouettes subtly, without any bright patches.\n",
+      "prompt": "Use case: stylized-concept. Generate one full-bleed portrait 3:4 OPAQUE ocean pixel-art environment base texture for a 120×160 logical canvas displayed at 2×. Exact coarse square pixels, detailed layered water and restrained fine pixel dithering; calm ocean documentary, no outlines, no exaggerated stylization. Keep the middle relatively quiet for independent creature sprites, overall low contrast with enough value separating dark animals. Only static water, silhouette terrain and incidental vegetation where specified. NO animals, obvious bright bloom, halo, spotlights, light rays or diagonal light shafts, caustics, gradients that suggest shafts, illuminated cones, surface glare, starry particles, text, frames, UI, split screen. Lighting and transparency overlays added separately.\nWarm teal-blue tropical shallow reef. Muted coral bommies and sandy crevices along bottom and edges, subtle dark indigo rocks, empty open blue water above. Only tiny low-contrast reef formations, no individual collectable animals, no beam.\n",
       "source_library": "library-v2.2",
-      "original_source_file": "sources/env/temperate-rocky.png",
+      "original_source_file": "sources/env/tropical-reef.png",
       "existing": true
     },
     {

@@ -132,12 +132,35 @@ uint8_t chat_mood_at(const chat_mood_t *m, int64_t now) {
     if (now < m->happy_until) return CHAT_HAPPY;
     return now >= m->touched_at && now-m->touched_at >= CHAT_SLEEPY_US ? CHAT_SLEEPY : m->base;
 }
-int chat_thought_request(char *out, size_t cap, const char *model, uint32_t seed) {
+chat_occasion_t chat_thought_occasion(unsigned month, unsigned day) {
+    if (day > 31 || month > 12) return CHAT_OCCASION_NONE;
+    switch(month * 100 + day) {
+        case 101: return CHAT_OCCASION_NEW_YEAR;
+        case 105: return CHAT_OCCASION_BIRTHDAY;
+        case 501: return CHAT_OCCASION_LABOUR_DAY;
+        case 1001: return CHAT_OCCASION_NATIONAL_DAY;
+        case 1225: return CHAT_OCCASION_CHRISTMAS;
+        default: return CHAT_OCCASION_NONE;
+    }
+}
+
+static const char *thought_theme(chat_occasion_t occasion) {
+    switch(occasion) {
+        case CHAT_OCCASION_NEW_YEAR: return "今天是元旦，围绕新一年的开始说一句温柔的话。";
+        case CHAT_OCCASION_BIRTHDAY: return "今天是收礼人的生日。像朋友一样送上一句真诚、亲切的生日祝福。";
+        case CHAT_OCCASION_LABOUR_DAY: return "今天是劳动节，可以围绕忙碌过后松一口气说一句。";
+        case CHAT_OCCASION_NATIONAL_DAY: return "今天是国庆节，围绕假日里的一个小片刻说一句。";
+        case CHAT_OCCASION_CHRISTMAS: return "今天是圣诞节，围绕冬日里的一点暖意说一句。";
+        default: return "";
+    }
+}
+
+int chat_thought_request(char *out, size_t cap, const char *model, uint32_t seed, chat_occasion_t occasion) {
     if (!chat_identifier(model, CHAT_MODEL_CAP, true)) return -1;
     int n = snprintf(out, cap,
         "{\"model\":\"%s\",\"instructions\":\"%s\",\"store\":false,\"stream\":false,"
         "\"thinking\":{\"type\":\"disabled\"},\"max_output_tokens\":180,"
         "\"input\":[{\"role\":\"user\",\"content\":[{\"type\":\"input_text\","
-        "\"text\":\"分享一个日常里小小的念头，用温和自然的语气说一句，12到24字，最多40字。可以有一点俏皮，不提问，不谈实时消息。随机种子%u。这个种子不重要，只用于带来一些变化；不要解读种子，不要在回答中出现种子、随机数或任何与种子相关的内容。仍用text和expression的JSON对象。\"}]}]}", model, CHAT_INSTRUCTIONS, (unsigned)seed);
+        "\"text\":\"分享一个日常里小小的念头，用温和自然的语气说一句，12到24字，最多40字。可以有一点俏皮，不提问，不谈实时消息。%s随机种子%u。这个种子不重要，只用于带来一些变化；不要解读种子，不要在回答中出现种子、随机数或任何与种子相关的内容。仍用text和expression的JSON对象。\"}]}]}", model, CHAT_INSTRUCTIONS, thought_theme(occasion), (unsigned)seed);
     return n < 0 || (size_t)n >= cap ? -1 : n;
 }

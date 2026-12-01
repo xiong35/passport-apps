@@ -76,7 +76,7 @@ const load = (path) => new Promise((resolve, reject) => {
 });
 const params = new URLSearchParams(location.search);
 const clock = { animal: 0, light: 0, running: true, lit: true, distance: params.get('distance') === 'far' ? 'far' : 'near' };
-const sceneEnvironments = { reef: 'temperate-rocky', open: 'surface-margin', deep: 'deep-seafloor' };
+const sceneEnvironments = { reef: 'tropical-reef', open: 'surface-margin', deep: 'deep-seafloor' };
 const surfaceAnchors = new Map([[24,0], [98,.68], [99,.5], [101,.5]]);
 const periods = {
   night: {label:'深夜', minute:0, daylight:0.10, top:[6,13,46,.72], bottom:[3,10,29,.61], animal:.76},

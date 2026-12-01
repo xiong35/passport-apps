@@ -8,4 +8,5 @@ esp_err_t chat_ark_ask(const chat_config_t *cfg, const char *previous,
 /* Pure response validation, shared with host tests. */
 bool chat_parse_response(const char *json, char answer[CHAT_TEXT_CAP], char id[CHAT_ID_CAP]);
 
-esp_err_t chat_ark_think(const chat_config_t *cfg, uint32_t seed, char answer[CHAT_TEXT_CAP], char error[160]);
+esp_err_t chat_ark_think(const chat_config_t *cfg, uint32_t seed, chat_occasion_t occasion,
+                         char answer[CHAT_TEXT_CAP], char error[160]);

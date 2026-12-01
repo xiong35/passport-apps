@@ -4,7 +4,7 @@
 
 | 场景 | 可遇见的条目 | 底图 | 独立光层 |
 | --- | ---: | --- | --- |
-| 近岸礁区 | 35 | temperate-rocky | daylight-mask |
+| 珊瑚礁 | 35 | tropical-reef | daylight-mask |
 | 外海 | 34 | surface-margin | daylight-mask |
 | 深海 | 33 | deep-seafloor | observation-mask |
 
