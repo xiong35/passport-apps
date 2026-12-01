@@ -68,13 +68,12 @@ static struct {
     bool recorded_focus, near, via_wide;
     uint8_t reveal[REEF_SLOTS];
     int64_t live_ms, last_ms, next_arrival, focused_at, visible_since;
-    reef_encounter_plan_t arrivals;
+    unsigned arrivals;
     int64_t stamp_until, mark_until, message_until, scale_until, last_light;
     int64_t move_started, order_until;
     unsigned move_ms;
     int64_t fast_turn_at, manual_switch_until;
-    reef_rotation_t shadows;
-    reef_mask_t large_species;
+    int64_t next_shadow_check;
     reef_camera_t camera, camera_from;
     visitor_t visitors[REEF_SLOTS];
     silhouette_t silhouettes[REEF_SHADOW_SLOTS];
@@ -336,78 +335,66 @@ static void reset_visitors(void) {
     s.mark_until=0;
     s.message_until=0;
     s.scale_until=0;
-    s.shadows=(reef_rotation_t){.last=REEF_NONE};
-    reef_mask_t pool=visitor_pool();
-    s.large_species=(reef_mask_t){0};
-    for(unsigned id=0;id<REEF_SPECIES;id++) {
-        if(reef_has(pool,id) && is_large(id)) reef_mark(&s.large_species,id,true);
-    }
+    s.next_shadow_check=s.live_ms+8000;
     for(unsigned i=0;i<REEF_SHADOW_SLOTS;i++) s.silhouettes[i].species=REEF_NONE;
-    s.arrivals=(reef_encounter_plan_t){0};
+    s.arrivals=0;
     bool coral=s.window.saved.habitat==REEF_NEARSHORE;
     unsigned min_wait=coral?1800:3000;
     unsigned max_wait=coral?4800:REEF_MAX_QUIET_MS;
     s.next_arrival=s.live_ms+min_wait+esp_random()%(max_wait-min_wait+1);
 }
 
-static bool update_encounters(bool draining) {
-    reef_mask_t pool=visitor_pool(), eligible=pool;
-    bool large_in_front=false;
-    unsigned front_slot=REEF_SLOTS, shadow_slot=REEF_SHADOW_SLOTS, used=0;
-    for(unsigned i=0;i<REEF_SLOTS;i++) {
-        visitor_t *v=&s.visitors[i];
-        if(v->species!=REEF_NONE && s.live_ms-v->born_ms>=v->travel.total_ms) v->species=REEF_NONE;
-        if(v->species==REEF_NONE) {
-            if(front_slot==REEF_SLOTS) front_slot=i;
-        } else {
-            reef_mark(&eligible,v->species,false);
-            large_in_front|=reef_has(s.large_species,v->species);
-            used+=v->count;
-        }
-    }
-    bool active=used!=0;
+/* One independent ambient roll every eight seconds, including when both slots are busy. */
+static bool update_shadows(bool draining) {
+    unsigned free_slot=REEF_SHADOW_SLOTS,active=0;
     for(unsigned i=0;i<REEF_SHADOW_SLOTS;i++) {
         silhouette_t *v=&s.silhouettes[i];
         if(v->species!=REEF_NONE && s.live_ms-v->born_ms>=v->travel.total_ms) v->species=REEF_NONE;
-        if(v->species==REEF_NONE) {
-            if(shadow_slot==REEF_SHADOW_SLOTS) shadow_slot=i;
-        } else {
+        if(v->species!=REEF_NONE) active++;
+        else free_slot=i;
+    }
+    if(!draining && s.live_ms>=s.next_shadow_check) {
+        s.next_shadow_check=s.live_ms+8000;
+        if(esp_random()%8==0 && free_slot<REEF_SHADOW_SLOTS) {
+            uint8_t id=reef_draw_silhouette(s.window.saved.habitat,esp_random());
+            if(id!=REEF_NONE) {
+                spawn_silhouette(free_slot,id,game_time());
+                active++;
+            }
+        }
+    }
+    return active!=0;
+}
+
+static bool update_visitors(bool draining) {
+    reef_mask_t eligible=visitor_pool();
+    unsigned used=0,free_slot=REEF_SLOTS;
+    for(unsigned i=0;i<REEF_SLOTS;i++) {
+        visitor_t *v=&s.visitors[i];
+        if(v->species!=REEF_NONE && s.live_ms-v->born_ms>=v->travel.total_ms) v->species=REEF_NONE;
+        if(v->species==REEF_NONE) free_slot=i;
+        else {
             reef_mark(&eligible,v->species,false);
-            active=true;
+            used+=v->count;
         }
     }
     if(draining) {
-        s.arrivals=(reef_encounter_plan_t){0};
+        s.arrivals=0;
         s.next_arrival=0;
-        return !active;
+        return used==0;
     }
-
-    bool planned=s.arrivals.foreground || s.arrivals.shadows;
-    if(!planned) {
-        if(active) return false;
-        /* Start the quiet interval after the last group has left. */
+    if(!s.arrivals) {
+        if(used) return false;
         if(!s.next_arrival) s.next_arrival=s.live_ms+reef_quiet_ms(s.window.saved.habitat,esp_random());
     }
     if(s.live_ms<s.next_arrival) return false;
-    if(!planned) s.arrivals=reef_plan_encounters(s.window.saved.habitat,esp_random());
-
-    unsigned minute=game_time();
-    if(s.arrivals.foreground) {
-        if(large_in_front) {
-            for(unsigned w=0;w<REEF_MASK_WORDS;w++) eligible.words[w]&=~s.large_species.words[w];
-        }
-        uint8_t id=reef_draw_species(&s.window.saved.visitors,pool,eligible,s.window.saved.discovered,
-                                     s.large_species,minute,esp_random());
-        /* Reserve one foreground sprite for each still-planned encounter. */
-        if(id!=REEF_NONE && front_slot<REEF_SLOTS && used+s.arrivals.foreground<=FOREGROUND_COUNT)
-            spawn(front_slot,id,FOREGROUND_COUNT-used-s.arrivals.foreground+1);
-        s.arrivals.foreground--;
-    } else {
-        uint8_t id=reef_draw_silhouette(&s.shadows,pool,eligible,s.large_species,minute,esp_random());
-        if(id!=REEF_NONE && shadow_slot<REEF_SHADOW_SLOTS) spawn_silhouette(shadow_slot,id,minute);
-        s.arrivals.shadows--;
-    }
-    s.next_arrival=s.arrivals.foreground || s.arrivals.shadows?s.live_ms+2000+esp_random()%2001:0;
+    if(!s.arrivals) s.arrivals=reef_plan_visitors(s.window.saved.habitat,esp_random());
+    uint8_t id=reef_draw_species(&s.window.saved.visitors,s.window.saved.habitat,eligible,
+                                 s.window.saved.discovered,game_time(),esp_random());
+    if(id!=REEF_NONE && free_slot<REEF_SLOTS && used+s.arrivals<=FOREGROUND_COUNT)
+        spawn(free_slot,id,FOREGROUND_COUNT-used-s.arrivals+1);
+    s.arrivals--;
+    s.next_arrival=s.arrivals?s.live_ms+2000+esp_random()%2001:0;
     return false;
 }
 
@@ -1205,7 +1192,9 @@ void reef_app_tick(int64_t now_ms) {
             (void)reef_window_select_habitat(&s.window,now);
             (void)save();
         }
-        if(update_encounters(draining) && redraw_observation_scene(now_ms,now,false)) return;
+        /* Keep front arrivals live while old shadows finish crossing at a day boundary. */
+        bool shadows_active=update_shadows(draining);
+        if(update_visitors(draining && !shadows_active) && redraw_observation_scene(now_ms,now,false)) return;
         update_camera(now_ms,(unsigned)(elapsed>1000?1000:elapsed));
     }
     bool discovery=s.page==REEF_VIEW && s.focus!=REEF_NONE && !s.recorded_focus && !s.move_ms &&

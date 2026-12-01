@@ -4,11 +4,11 @@
 
 | 场景 | 可遇见的条目 | 底图 | 独立光层 |
 | --- | ---: | --- | --- |
-| 珊瑚礁 | 35 | tropical-reef | daylight-mask |
-| 外海 | 34 | surface-margin | daylight-mask |
+| 珊瑚礁 | 39 | tropical-reef | daylight-mask |
+| 外海 | 36 | surface-margin | daylight-mask |
 | 深海 | 33 | deep-seafloor | observation-mask |
 
-绿海龟跨两个场景，图鉴记一格。图鉴 ID 28 保留为旧存档的退役编号。
+7 种生物跨两个场景，各记一格。详见[跨海域名单](../../docs/environment-switching.md)。图鉴 ID 28 保留为旧存档的退役编号。
 
 ## 打开和使用
 

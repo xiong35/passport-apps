@@ -95,53 +95,54 @@ static void test_encounter_weights(void) {
     reef_mask_t shore=reef_habitat_species(REEF_NEARSHORE);
     reef_mask_t sea=reef_habitat_species(REEF_OPEN_SEA);
     reef_mask_t deep=reef_habitat_species(REEF_DEEP_SEA);
-    assert(reef_seen_count(shore)==35 && reef_seen_count(sea)==34 && reef_seen_count(deep)==33);
+    assert(reef_seen_count(shore)==39 && reef_seen_count(sea)==36 && reef_seen_count(deep)==33);
     for(unsigned id=0;id<REEF_SPECIES;id++) {
         unsigned pools=reef_has(shore,id)+reef_has(sea,id)+reef_has(deep,id);
-        assert(pools==(id==13?2u:id==REEF_RETIRED_SPIDER_CRAB?0u:1u));
+        bool shared=id==5 || id==6 || id==7 || id==11 || id==12 || id==13 || id==17;
+        assert(pools==(shared?2u:id==REEF_RETIRED_SPIDER_CRAB?0u:1u));
     }
     assert(!reef_seen_count(reef_habitat_species(REEF_HABITATS)));
     assert(reef_has(shore,96) && reef_has(sea,97) && reef_has(deep,99));
     reef_mask_t retired=legacy_bits(UINT32_C(1)<<REEF_RETIRED_SPIDER_CRAB);
     reef_rotation_t rotation={.last=REEF_NONE};
     reef_mask_t empty={0};
-    assert(reef_draw_species(&rotation,retired,retired,empty,empty,0,0)==REEF_NONE);
+    assert(reef_draw_species(&rotation,REEF_NEARSHORE,retired,empty,0,0)==REEF_NONE);
     reef_mask_t common=legacy_bits(UINT32_C(1)<<3);
     reef_mask_t both=legacy_bits((UINT32_C(1)<<3)|(UINT32_C(1)<<5));
     unsigned common_count=0, rare_count=0, recent_count=0;
     for(unsigned seed=0;seed<4096;seed++) {
         rotation=(reef_rotation_t){.last=REEF_NONE};
-        uint8_t id=reef_draw_species(&rotation,sea,both,empty,empty,720,seed);
+        uint8_t id=reef_draw_species(&rotation,REEF_OPEN_SEA,both,empty,720,seed*UINT32_C(2654435761));
         common_count+=id==3;
         rare_count+=id==5;
         rotation=(reef_rotation_t){.remaining=sea,.last=3};
         reef_mark(&rotation.remaining,3,false);
-        recent_count+=reef_draw_species(&rotation,sea,both,empty,empty,720,seed)==3;
+        recent_count+=reef_draw_species(&rotation,REEF_OPEN_SEA,both,empty,720,seed*UINT32_C(2654435761))==3;
     }
     assert(common_count>rare_count*4 && rare_count>0);
     assert(recent_count>0 && recent_count<common_count);
-    assert(reef_draw_species(&rotation,sea,common,empty,empty,720,0)==3);
+    assert(reef_draw_species(&rotation,REEF_OPEN_SEA,common,empty,720,0)==3);
     assert(reef_seen_count(rotation.remaining)!=0); /* Repeats do not require the rare species first. */
 
     reef_mask_t squid=legacy_bits((UINT32_C(1)<<20)|1u);
     unsigned day=0, night=0;
     for(unsigned seed=0;seed<4096;seed++) {
         rotation=(reef_rotation_t){.last=REEF_NONE};
-        day+=reef_draw_species(&rotation,shore,squid,empty,empty,720,seed)==20;
+        day+=reef_draw_species(&rotation,REEF_NEARSHORE,squid,empty,720,seed*UINT32_C(2654435761))==20;
         rotation=(reef_rotation_t){.last=REEF_NONE};
-        night+=reef_draw_species(&rotation,shore,squid,empty,empty,0,seed)==20;
+        night+=reef_draw_species(&rotation,REEF_NEARSHORE,squid,empty,0,seed*UINT32_C(2654435761))==20;
     }
     assert(day>0 && night>day*3);
     reef_mask_t only_coconut={0};
     reef_mark(&only_coconut,100,true);
-    assert(reef_draw_species(&rotation,sea,only_coconut,empty,empty,720,0)==100);
+    assert(reef_draw_species(&rotation,REEF_OPEN_SEA,only_coconut,empty,720,0)==100);
     assert(!reef_has(rotation.remaining,100));
-    assert(reef_draw_species(&rotation,shore,only_coconut,empty,empty,720,0)==REEF_NONE);
+    assert(reef_draw_species(&rotation,REEF_NEARSHORE,only_coconut,empty,720,0)==REEF_NONE);
 
     unsigned cameo=0;
     for(unsigned seed=0;seed<4096;seed++) {
         rotation=(reef_rotation_t){.last=REEF_NONE};
-        cameo+=reef_draw_species(&rotation,deep,deep,empty,empty,720,seed)==REEF_CARTOON_DUO;
+        cameo+=reef_draw_species(&rotation,REEF_DEEP_SEA,deep,empty,720,seed*UINT32_C(2654435761))==REEF_CARTOON_DUO;
     }
     assert(reef_has(deep,REEF_CARTOON_DUO) && cameo>0 && cameo<80);
     assert(!reef_species_bubbles(REEF_CARTOON_DUO));
@@ -152,19 +153,16 @@ static void test_encounter_weights(void) {
 }
 
 static void test_encounter_plan(void) {
-    unsigned totals[6]={0}, lone_shadows=0;
+    unsigned totals[6]={0};
     for(unsigned mix=0;mix<25;mix++) {
         for(unsigned roll=0;roll<1000;roll++) {
-            reef_encounter_plan_t plan=reef_plan_encounters(REEF_OPEN_SEA,mix*1000+roll);
-            unsigned count=plan.foreground+plan.shadows;
-            assert(count>=1 && count<=5);
-            assert(plan.foreground<=REEF_SLOTS && plan.shadows<=REEF_SHADOW_SLOTS);
+            unsigned count=reef_plan_visitors(REEF_OPEN_SEA,mix*1000+roll);
+            assert(count>=1 && count<=REEF_SLOTS);
             totals[count]++;
-            lone_shadows+=count==1 && plan.shadows==1;
         }
     }
     assert(totals[1]==22500 && totals[2]==1875 && totals[3]==425);
-    assert(totals[4]==125 && totals[5]==75 && lone_shadows==4500);
+    assert(totals[4]==125 && totals[5]==75);
     enum { DRAWS=5*(REEF_MAX_QUIET_MS-4000+1) };
     uint32_t sum=0;
     unsigned immediate=0;
@@ -178,10 +176,9 @@ static void test_encounter_plan(void) {
     unsigned coral_counts[6]={0};
     for(unsigned mix=0;mix<25;mix++) {
         for(unsigned roll=0;roll<1000;roll++) {
-            reef_encounter_plan_t plan=reef_plan_encounters(REEF_NEARSHORE,mix*1000+roll);
-            assert(plan.foreground<=REEF_SLOTS && plan.shadows<=REEF_SHADOW_SLOTS);
-            assert(plan.foreground+plan.shadows>=1 && plan.foreground+plan.shadows<=5);
-            coral_counts[plan.foreground+plan.shadows]++;
+            unsigned count=reef_plan_visitors(REEF_NEARSHORE,mix*1000+roll);
+            assert(count>=1 && count<=REEF_SLOTS);
+            coral_counts[count]++;
         }
     }
     assert(coral_counts[1]==18000 && coral_counts[2]==5125 && coral_counts[3]==1375);
@@ -216,23 +213,37 @@ static void test_manual_habitat(void) {
 }
 
 static void test_quiet_encounters(void) {
-    reef_mask_t empty={0}, large=legacy_bits(1u<<5);
-    reef_mask_t pair=legacy_bits((1u<<3)|(1u<<5));
-    reef_mask_t special_pair=legacy_bits(1u<<3);
-    reef_mark(&special_pair,97,true);
-    unsigned baseline=0, foreground=0, background=0, kayak=0;
-    for(unsigned seed=0;seed<8192;seed++) {
-        uint32_t random=UINT32_C(2654435761)*seed;
-        reef_rotation_t a={.last=REEF_NONE}, b={.last=REEF_NONE};
-        reef_rotation_t c={.last=REEF_NONE}, d={.last=REEF_NONE};
-        baseline+=reef_draw_silhouette(&a,pair,pair,empty,720,random)==5;
-        foreground+=reef_draw_species(&b,pair,pair,empty,large,720,random)==5;
-        background+=reef_draw_silhouette(&c,pair,pair,large,720,random)==5;
-        kayak+=reef_draw_silhouette(&d,special_pair,special_pair,empty,720,random)==97;
+    unsigned counts[REEF_SPECIES]={0};
+    /* One entire cycle of the underlying integer lottery. */
+    unsigned period=1;
+    /* The first species spans several consecutive tickets. Find the next cycle boundary. */
+    while(reef_draw_silhouette(REEF_OPEN_SEA,period)==reef_draw_silhouette(REEF_OPEN_SEA,0)) period++;
+    while(reef_draw_silhouette(REEF_OPEN_SEA,period)!=reef_draw_silhouette(REEF_OPEN_SEA,0)) period++;
+    for(unsigned r=0;r<period;r++) counts[reef_draw_silhouette(REEF_OPEN_SEA,r)]++;
+    assert(counts[3]==16 && counts[5]==3 && counts[97]==3 && counts[100]==2);
+    assert(reef_draw_silhouette(REEF_HABITATS,0)==REEF_NONE);
+
+}
+
+static unsigned samples_at(unsigned id,reef_habitat_t habitat,unsigned minute) {
+    reef_mask_t pair={0},empty={0};
+    reef_mark(&pair,id,true);
+    reef_mark(&pair,habitat==REEF_DEEP_SEA?8:habitat==REEF_OPEN_SEA?4:1,true);
+    unsigned hits=0;
+    for(unsigned i=0;i<5000;i++) {
+        reef_rotation_t rotation={.last=REEF_NONE};
+        hits+=reef_draw_species(&rotation,habitat,pair,empty,minute,i*UINT32_C(2654435761))==id;
     }
-    assert(foreground>0 && foreground<background && background<baseline);
-    /* Base sardine:kayak weights are 16:3, reduced to 16:1 for the kayak. */
-    assert(kayak>400 && kayak<580);
+    return hits;
+}
+
+static void test_diel_preferences(void) {
+    assert(samples_at(36,REEF_NEARSHORE,720)>samples_at(36,REEF_NEARSHORE,0));
+    assert(samples_at(31,REEF_NEARSHORE,360)>samples_at(31,REEF_NEARSHORE,720));
+    assert(samples_at(41,REEF_NEARSHORE,1080)>samples_at(41,REEF_NEARSHORE,360));
+    assert(samples_at(17,REEF_OPEN_SEA,0)>samples_at(17,REEF_OPEN_SEA,720));
+    assert(samples_at(17,REEF_DEEP_SEA,0)<samples_at(17,REEF_DEEP_SEA,720));
+    assert(samples_at(17,REEF_OPEN_SEA,1440)==samples_at(17,REEF_OPEN_SEA,360));
 }
 
 static void test_school_distribution(void) {
@@ -347,6 +358,7 @@ int main(void) {
     test_deep_reveal();
     test_encounter_weights();
     test_quiet_encounters();
+    test_diel_preferences();
     test_encounter_plan();
     test_manual_habitat();
     test_school_distribution();

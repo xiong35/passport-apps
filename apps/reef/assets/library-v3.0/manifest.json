@@ -2125,7 +2125,8 @@
       "original_source_file": "sources/a/06-raw.png",
       "scene": "open",
       "scenes": [
-        "open"
+        "open",
+        "reef"
       ],
       "existing": true,
       "legacy_measurement_status": "retained previously approved library raster; see source review",
@@ -2482,7 +2483,8 @@
       "original_source_file": "sources/a/07-raw.png",
       "scene": "open",
       "scenes": [
-        "open"
+        "open",
+        "reef"
       ],
       "existing": true,
       "legacy_measurement_status": "retained previously approved library raster; see source review",
@@ -2866,7 +2868,8 @@
       "original_source_file": "sources/a/08-retry.png",
       "scene": "open",
       "scenes": [
-        "open"
+        "open",
+        "reef"
       ],
       "existing": true,
       "legacy_measurement_status": "retained previously approved library raster; see source review",
@@ -4112,7 +4115,8 @@
       "original_source_file": "sources/b/12-sperm-whale.png",
       "scene": "deep",
       "scenes": [
-        "deep"
+        "deep",
+        "open"
       ],
       "existing": true,
       "legacy_measurement_status": "retained previously approved library raster; see source review",
@@ -4387,7 +4391,8 @@
       "original_source_file": "sources/v2.3/13-dolphin-raw.png",
       "scene": "open",
       "scenes": [
-        "open"
+        "open",
+        "reef"
       ],
       "existing": true,
       "legacy_measurement_status": "retained previously approved library raster; see source review",
@@ -5620,7 +5625,8 @@
       "original_source_file": "sources/b/18-retry.png",
       "scene": "deep",
       "scenes": [
-        "deep"
+        "deep",
+        "open"
       ],
       "existing": true,
       "legacy_measurement_status": "retained previously approved library raster; see source review",
