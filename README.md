@@ -38,6 +38,7 @@
   - [配网与校时](https://tos.xiong35.cn/ai-passport/README.html#setup)：热点网页配置 Wi-Fi 与火山方舟 API Key
   - [Cubee 随身问答](https://tos.xiong35.cn/ai-passport/README.html#cubee) / [海洋观察窗](https://tos.xiong35.cn/ai-passport/README.html#reef)：按键速查与玩法说明
   - [常见问题与重置](https://tos.xiong35.cn/ai-passport/README.html#faq)：连网排查与清除本机数据
+- **给设备更新固件**：下载[单文件升级页](https://github.com/xiong35/passport-apps/raw/refs/heads/main/docs/passport-update.html)，保存到电脑后用支持串口连接的浏览器打开。页面内含固件和更新日志。
 - **刷机与编译验证**：ESP32-C3 固件源码、校验脚本与设备验收状态见 [firmware/README.md](firmware/README.md)。
 - **方舟音频接口调试**：可使用 [本地音频问答测试页](apps/chat/web-test/README.md) 单独验证直接音频输入。
 
