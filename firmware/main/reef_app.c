@@ -235,6 +235,25 @@ static int surface_anchor(unsigned id) {
     }
 }
 
+static reef_layer_t water_layer(unsigned id) {
+    if(reef_species[id].bottom) return REEF_BOTTOM_BAND;
+    return surface_anchor(id)>=0?REEF_SURFACE_BAND:REEF_WATER_COLUMN;
+}
+
+/* Vertical shift to keep differently sized sprites on one waterline or substrate. */
+static int anchor_shift(int anchor,int height,unsigned size) {
+    if(anchor<0) return 0;
+    return (256-(int)size)*height*(anchor-50)/(256*100);
+}
+
+static reef_swim_t layer_swim(unsigned id,uint32_t seed,unsigned travel) {
+    reef_swim_t swim=reef_swim(id,seed,travel);
+    reef_layer_t layer=water_layer(id);
+    if(layer==REEF_SURFACE_BAND && swim.sway>1) swim.sway=1;
+    if(layer==REEF_BOTTOM_BAND && swim.sway>3) swim.sway=3;
+    return swim;
+}
+
 static void spawn(unsigned slot,unsigned id,unsigned room) {
     const reef_species_asset_t *a=&reef_species[id];
     uint32_t seed=esp_random();
@@ -244,16 +263,23 @@ static void spawn(unsigned slot,unsigned id,unsigned room) {
     int height=a->frames[0].canvas_h*a->scale;
     /* The maximum group offset, jitter, and largest member must start offscreen. */
     unsigned padding=count>1?112:12;
-    reef_swim_t swim=reef_swim(id,seed,VIEW_WIDTH+width+2*padding);
-    if(count>1) {
+    reef_swim_t swim=layer_swim(id,seed,VIEW_WIDTH+width+2*padding);
+    if(count>1 && water_layer(id)==REEF_WATER_COLUMN) {
         /* Keep schools cohesive and away from the bezel on their largest bends. */
         swim.sway=swim.sway*2/3;
     }
-    int margin=height/2+swim.sway+(count>1?36:0);
+    int extent=0;
+    reef_layer_t layer=water_layer(id);
+    for(unsigned i=1;i<count;i++) {
+        int dy=reef_group_member(id,layer,i,seed,0).dy;
+        int reach=abs_distance(dy)+8; /* Allow the full excursion of the local wobble. */
+        if(reach>extent) extent=reach;
+    }
+    int margin=height/2+swim.sway+extent;
     int water_top=s.window.saved.habitat==REEF_OPEN_SEA?82:REEF_WATER_TOP;
     int low=water_top+margin, high=REEF_WATER_BOTTOM-margin;
     int y=low<high?low+(seed>>12)%(high-low+1):(water_top+REEF_WATER_BOTTOM)/2;
-    if(a->bottom) y=REEF_WATER_BOTTOM-margin-3;
+    if(a->bottom) y=REEF_WATER_BOTTOM-height/2-swim.sway-6;
     int anchor=surface_anchor(id);
     if(anchor>=0) y=82+height*(50-anchor)/100;
     unsigned stay=(unsigned)swim.travel*1000/swim.speed;
@@ -274,14 +300,15 @@ static void spawn_silhouette(unsigned slot,unsigned id,unsigned minute) {
     if(count>SHADOW_MEMBERS) count=SHADOW_MEMBERS;
     unsigned width=(a->silhouette->canvas_w*size+255)/256;
     unsigned padding=count>1?64:12;
-    reef_swim_t swim=reef_swim(id,esp_random(),VIEW_WIDTH+width+2*padding);
+    reef_swim_t swim=layer_swim(id,esp_random(),VIEW_WIDTH+width+2*padding);
     swim.turn=false;
     swim.home=false;
     unsigned stay=(uint32_t)swim.travel*2400/swim.speed;
     if(stay>105000) stay=105000;
     int top=s.window.saved.habitat==REEF_OPEN_SEA?114:72;
     int height=a->bottom?246:top+(int)(seed%96);
-    if(surface_anchor(id)>=0) height=92;
+    int anchor=surface_anchor(id);
+    if(anchor>=0) height=82+(int)(a->silhouette->canvas_h*size/256)*(50-anchor)/100;
     s.silhouettes[slot]=(silhouette_t){
         .species=id,.count=count,.seed=seed,.born_ms=s.live_ms,.size=size,.height=height,
         .swim=swim,.travel=reef_travel(swim,stay),
@@ -965,11 +992,14 @@ static void paint_silhouettes(void) {
             const reef_frame_t *mask=reef_species[v->species].silhouette;
             mask+=faces_opposite(v->species,center.leftward);
             unsigned scale=v->size*(REEF_FAR+(s.camera.zoom-REEF_FAR)/4)/256;
+            reef_layer_t layer=water_layer(v->species);
+            int anchor=layer==REEF_BOTTOM_BAND?100:surface_anchor(v->species);
             for(unsigned member=0;member<count;member++) {
-                reef_member_t geometry=reef_group_member(v->species,member,v->seed,age);
+                reef_member_t geometry=reef_group_member(v->species,layer,member,v->seed,age);
                 reef_position_t point=center;
                 point.x+=(center.leftward?geometry.dx:-geometry.dx)/2;
                 point.y+=geometry.dy/2;
+                point.y+=anchor_shift(anchor,mask->canvas_h*v->size/256,geometry.size);
                 point=reef_project(s.camera,point,63);
                 paint_sprite(shadows[member],mask,point,scale*geometry.size/256);
             }
@@ -1025,8 +1055,9 @@ static unsigned paint_encounter(unsigned slot,unsigned sprite,int64_t now_ms) {
     unsigned cycle=frame_cycle(a);
     unsigned age=(unsigned)(s.live_ms-v->born_ms);
     unsigned progress=reef_travel_progress(v->travel,age);
-    reef_position_t center=location(slot);
-    reef_group_t mode=reef_group_mode(v->species);
+    reef_position_t center=reef_swim_position(v->swim,progress,v->height);
+    reef_layer_t layer=water_layer(v->species);
+    int anchor=layer==REEF_BOTTOM_BAND?100:surface_anchor(v->species);
     if(s.live_ms>=v->next_bubble && reef_species_bubbles(v->species)) {
         int width=a->frames[0].canvas_w*a->scale;
         int mouth_x=center.x+(center.leftward?-width:width)*2/5;
@@ -1038,21 +1069,13 @@ static unsigned paint_encounter(unsigned slot,unsigned sprite,int64_t now_ms) {
         } else v->next_bubble=s.live_ms+350;
     }
     for(unsigned i=0;i<v->count;i++) {
-        reef_member_t m=reef_group_member(v->species,i,v->seed,age);
+        reef_member_t m=reef_group_member(v->species,layer,i,v->seed,age);
         reef_position_t world=center;
-        if(i && (mode==REEF_PATCH || mode==REEF_DRIFT)) {
-            reef_swim_t local=v->swim;
-            local.waves+=i%2;
-            if(mode==REEF_PATCH && local.turn && i%2) local.turn=false;
-            if(mode==REEF_PATCH && a->bottom && i%2) local.leftward=!local.leftward;
-            world=reef_swim_position(local,progress,v->height);
-        }
         bool mirrored=faces_opposite(v->species,world.leftward);
         const reef_frame_t *frames=mirrored?a->mirrored:a->frames;
         world.x+=v->swim.leftward?m.dx:-m.dx;
         world.y+=m.dy;
-        if(a->bottom) world.y=limit(world.y,center.y-5,center.y+5);
-        if(surface_anchor(v->species)>=0) world.y=limit(world.y,v->height-2,v->height+2);
+        world.y+=anchor_shift(anchor,a->frames[0].canvas_h*a->scale,m.size);
         /* Independent frame rates and phase offsets break up identical tail beats. */
         unsigned step=(age*m.frame_rate/100+cycle*i/v->count+(i?31*i:0))%cycle;
         unsigned frame=current_frame(a,step);

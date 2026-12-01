@@ -2,6 +2,7 @@
 #include <stddef.h>
 #include <assert.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 static reef_mask_t legacy_bits(uint32_t bits) { return (reef_mask_t){{bits}}; }
 
@@ -39,9 +40,9 @@ static void test_swimming(void) {
         assert((max_group[id]>1)==(reef_group_mode(id)!=REEF_SOLO));
     reef_swim_t sardine=reef_swim(3,0,340), turtle=reef_swim(13,0,340);
     assert(sardine.speed>turtle.speed);
-    reef_member_t calf=reef_group_member(10,1,23,1000);
+    reef_member_t calf=reef_group_member(10,REEF_WATER_COLUMN,1,23,1000);
     assert(calf.size<180 && calf.dx>45);
-    reef_member_t member=reef_group_member(3,1,23,0), later=reef_group_member(3,1,23,1000);
+    reef_member_t member=reef_group_member(3,REEF_WATER_COLUMN,1,23,0), later=reef_group_member(3,REEF_WATER_COLUMN,1,23,1000);
     assert(member.size==later.size && (member.dx!=later.dx || member.dy!=later.dy));
 }
 
@@ -239,7 +240,7 @@ static void test_school_distribution(void) {
     long sx=0, sy=0, sqx=0, sqy=0;
     unsigned central=0, tails=0;
     for(unsigned seed=0;seed<SAMPLES;seed++) {
-        reef_member_t m=reef_group_member(3,1,seed,0);
+        reef_member_t m=reef_group_member(3,REEF_WATER_COLUMN,1,seed,0);
         assert(m.dx>=-68 && m.dx<=68 && m.dy>=-40 && m.dy<=40);
         sx+=m.dx;
         sy+=m.dy;
@@ -253,6 +254,27 @@ static void test_school_distribution(void) {
     assert(sqy/SAMPLES>150 && sqy/SAMPLES<280);
     assert(central>SAMPLES*2/3 && central<SAMPLES*4/5);
     assert(tails>100 && tails<300);
+}
+
+static void test_water_layer_formations(void) {
+    unsigned diagonal=0;
+    for(unsigned seed=0;seed<4096;seed++) {
+        int sx=0,sy=0,xx=0,yy=0,xy=0;
+        for(unsigned i=0;i<5;i++) {
+            reef_member_t m=reef_group_member(24,REEF_WATER_COLUMN,i,seed,0);
+            sx+=m.dx; sy+=m.dy; xx+=m.dx*m.dx; yy+=m.dy*m.dy; xy+=m.dx*m.dy;
+            reef_member_t later=reef_group_member(24,REEF_WATER_COLUMN,i,seed,3000);
+            assert(abs(m.dx-later.dx)<=10 && abs(m.dy-later.dy)<=6);
+            reef_member_t raft=reef_group_member(64,REEF_SURFACE_BAND,i,seed,3000);
+            reef_member_t pig=reef_group_member(88,REEF_BOTTOM_BAND,i,seed,3000);
+            assert(abs(raft.dy)<=2 && abs(pig.dy)<=5);
+            if(i) assert(abs(raft.dx)>=11 && abs(pig.dx)>=11);
+        }
+        int64_t cov=5*xy-sx*sy;
+        int64_t variance=(int64_t)(5*xx-sx*sx)*(5*yy-sy*sy);
+        if(variance>0 && 100*cov*cov>81*variance) diagonal++;
+    }
+    assert(diagonal<410);
 }
 
 static void test_expanded_save(void) {
@@ -328,6 +350,7 @@ int main(void) {
     test_encounter_plan();
     test_manual_habitat();
     test_school_distribution();
+    test_water_layer_formations();
     const uint32_t start=UINT32_C(1796011200);
     reef_window_t offline;
     reef_window_init(&offline,NULL);

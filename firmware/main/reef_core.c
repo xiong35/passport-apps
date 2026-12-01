@@ -515,35 +515,51 @@ static const int8_t normal_quantile[64]={
      38,  41,  44,  47,  51,  56,  64,  77,
 };
 
-reef_member_t reef_group_member(unsigned species,unsigned member,uint32_t seed,unsigned age_ms) {
+reef_member_t reef_group_member(unsigned species,reef_layer_t layer,unsigned member,uint32_t seed,unsigned age_ms) {
     if(!member) return (reef_member_t){0,0,256,100};
     uint32_t random=seed+UINT32_C(0x9e3779b9)*member;
     random^=random>>16;
     random*=UINT32_C(0x7feb352d);
     random^=random>>15;
-    int x=(int)(random%13)-6, y=(int)((random>>8)%9)-4;
-    /* Individual speed varies within a small area around the shared trajectory. */
-    unsigned beat=age_ms*(21+random%18)/100+(random>>20);
-    x+=wave(beat)*6/1024;
-    y+=wave(beat+256)*4/1024;
     reef_group_t mode=groups[species].mode;
-    if(mode==REEF_CALF) return (reef_member_t){66+x,28+y,141+random%28,88+random%18};
+    unsigned beat=age_ms*(21+random%18)/100+(random>>20);
+    int wobble_x=wave(beat), wobble_y=wave(beat+256);
+    int jitter_x=(int)(random%13)-6+wobble_x*6/1024;
+    unsigned size=205+random%55, rate=90+random%22;
+
+    if(mode==REEF_CALF)
+        return (reef_member_t){66+jitter_x,28+(int)((random>>8)%9)-4+wobble_y*4/1024,
+                               141+random%28,88+random%18};
+
+    if(layer!=REEF_WATER_COLUMN) {
+        /* A surface or substrate provides room sideways, very little vertically. */
+        int side=member%2?1:-1;
+        int rank=(int)(member+1)/2;
+        int band=layer==REEF_SURFACE_BAND?2:5;
+        int dy=normal_quantile[(random>>18)&63]*(band-1)/77+wobble_y/1024;
+        return (reef_member_t){side*rank*23+jitter_x,dy,size,rate};
+    }
+
+    /* Each axis uses separate hash bits. Only the gentle local motion changes with time. */
+    int spread_x=28, spread_y=28;
     if(mode==REEF_SCHOOL) {
         bool wide=species==6 || species==12 || species==55 || species==56;
-        int dx=normal_quantile[(random>>12)&63]*(wide?38:26)/32;
-        int dy=normal_quantile[(random>>18)&63]*(wide?20:15)/32;
-        return (reef_member_t){dx+wave(beat)*5/1024,dy+wave(beat+256)*3/1024,
-                               198+random%58,89+random%25};
+        spread_x=wide?38:26;
+        spread_y=wide?20:15;
+        size=198+random%58;
+        rate=89+random%25;
+    } else if(mode==REEF_HOME) {
+        spread_x=17;
+        spread_y=14;
     }
-    int direction=member&1?1:-1;
-    int space=mode==REEF_HOME?17:mode==REEF_DRIFT?23:31;
-    if(species==5 || species==7) space=75;
-    else if(species==13) space=42;
-    int level=13+(int)(member/2)*7;
-    if(species==23 || species==29) level=2;
-    else if(species==5 || species==7) level=34;
-    return (reef_member_t){direction*(space+(int)(member/2)*10)+x,
-                           direction*level+y,205+random%55,90+random%22};
+    int dx=normal_quantile[(random>>12)&63]*spread_x/32;
+    int dy=normal_quantile[(random>>18)&63]*spread_y/32;
+    /* Large independent visitors share a feeding area with space between bodies. */
+    if(species==5 || species==7 || species==13) {
+        int gap=species==13?35:65;
+        dx=(member%2?1:-1)*(gap+(dx<0?-dx:dx)/2);
+    }
+    return (reef_member_t){dx+wobble_x*5/1024,dy+wobble_y*3/1024,size,rate};
 }
 
 int reef_near_zoom(int width,int height) {
